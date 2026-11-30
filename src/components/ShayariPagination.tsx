@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { useGlobalLanguage } from '../context/GlobalLanguageContext';
 
 interface ShayariPaginationProps {
   currentPage: number;
@@ -45,6 +46,8 @@ export const ShayariPagination: React.FC<ShayariPaginationProps> = ({
   onPageChange,
   getPageHref
 }) => {
+  const { ui } = useGlobalLanguage();
+
   if (totalPages <= 1 || totalItems <= 0) {
     return null;
   }
@@ -67,8 +70,8 @@ export const ShayariPagination: React.FC<ShayariPaginationProps> = ({
       className="mt-8 pt-6 border-t-2 border-[#ffe4e8] flex flex-col items-center gap-4"
     >
       <p className="text-[15px] sm:text-[16px] font-bold text-slate-600 tabular-nums text-center">
-        Page {currentPage} of {totalPages} &bull; Shayari {startIndex + 1}&ndash;{endIndex} of{' '}
-        {totalItems}
+        {ui.paginationPage} {currentPage} {ui.paginationOf} {totalPages} &bull; {ui.shayariNoun}{' '}
+        {startIndex + 1}&ndash;{endIndex} {ui.paginationOf} {totalItems}
       </p>
 
       <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 w-full">
@@ -82,7 +85,7 @@ export const ShayariPagination: React.FC<ShayariPaginationProps> = ({
             className={prevClassName}
           >
             <ArrowLeft className="w-5 h-5" />
-            <span>Previous</span>
+            <span>{ui.paginationPrev}</span>
           </a>
         ) : (
           <button
@@ -92,7 +95,7 @@ export const ShayariPagination: React.FC<ShayariPaginationProps> = ({
             className={prevClassName}
           >
             <ArrowLeft className="w-5 h-5" />
-            <span>Previous</span>
+            <span>{ui.paginationPrev}</span>
           </button>
         )}
 
@@ -157,7 +160,7 @@ export const ShayariPagination: React.FC<ShayariPaginationProps> = ({
             }}
             className={nextClassName}
           >
-            <span>Next</span>
+            <span>{ui.paginationNext}</span>
             <ArrowRight className="w-5 h-5" />
           </a>
         ) : (
@@ -167,7 +170,7 @@ export const ShayariPagination: React.FC<ShayariPaginationProps> = ({
             onClick={() => handleSelectPage(currentPage + 1)}
             className={nextClassName}
           >
-            <span>Next</span>
+            <span>{ui.paginationNext}</span>
             <ArrowRight className="w-5 h-5" />
           </button>
         )}

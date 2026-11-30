@@ -26,7 +26,7 @@ import {
 import { PageSeoIntro } from './PageSeoIntro';
 import { OriginalDeclarationBox } from './OriginalDeclarationBox';
 import { PostReportTriggerAndDrawer, UgcSeoSafeFooter } from './PostReportAndFooter';
-import { useGlobalLanguage, TranslatedText } from '../context/GlobalLanguageContext';
+import { useGlobalLanguage, TranslatedText, useTranslatedText } from '../context/GlobalLanguageContext';
 import {
   ZQ_MOMENT_STYLISH_FONTS,
   MAX_MOMENT_CAPTION_WORDS,
@@ -143,6 +143,15 @@ const MomentCommentsDrawer: React.FC<MomentCommentsDrawerProps> = ({
   onSeedCommentAdded,
   onToast
 }) => {
+  const { globalLanguage, activeLanguageOption, isRtl } = useGlobalLanguage();
+  const isHinglishMode = globalLanguage === 'default' || globalLanguage === 'hinglish';
+  const errEnterName = useTranslatedText('कृपया टिप्पणी करने के लिए अपना नाम दर्ज करें।', 'Please enter your name to comment.');
+  const errWriteComment = useTranslatedText('पोस्ट करने से पहले कृपया टिप्पणी लिखें।', 'Please write a comment before posting.');
+  const errCouldNotPost = useTranslatedText('अभी टिप्पणी पोस्ट नहीं हो सकी। कृपया पुनः प्रयास करें।', 'Could not post comment right now. Please try again.');
+  const toastCommentPosted = useTranslatedText('टिप्पणी पोस्ट हो गई!', 'Comment posted!');
+  const yourNamePlaceholder = useTranslatedText('आपका नाम', 'Your Name');
+  const writeCommentPlaceholder = useTranslatedText('टिप्पणी लिखें...', 'Write a comment...');
+
   const [comments, setComments] = useState<ZqMomentComment[]>([]);
   const [loading, setLoading] = useState(true);
   const [commentAuthor, setCommentAuthor] = useState(defaultAuthorName);
@@ -191,11 +200,11 @@ const MomentCommentsDrawer: React.FC<MomentCommentsDrawerProps> = ({
     const trimmedText = commentText.trim();
 
     if (!trimmedName) {
-      setErrorMsg('Please enter your name to comment.');
+      setErrorMsg(isHinglishMode ? 'Comment karne ke liye apna naam likhein.' : errEnterName);
       return;
     }
     if (!trimmedText) {
-      setErrorMsg('Please write a comment before posting.');
+      setErrorMsg(isHinglishMode ? 'Post karne se pehle comment likhein.' : errWriteComment);
       return;
     }
     const filterCheck = validateZqMomentSubmission(trimmedText, trimmedName);
@@ -215,26 +224,39 @@ const MomentCommentsDrawer: React.FC<MomentCommentsDrawerProps> = ({
         await addZqMomentComment(momentId, trimmedName, trimmedText);
       }
       setCommentText('');
-      onToast('Comment posted!');
+      onToast(isHinglishMode ? 'Comment posted!' : toastCommentPosted);
     } catch {
-      setErrorMsg('Could not post comment right now. Please try again.');
+      setErrorMsg(isHinglishMode ? 'Abhi comment post nahi ho saka. Dobara koshish karein.' : errCouldNotPost);
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <div className="border-t border-slate-100 bg-slate-50/70 px-4 sm:px-5 py-4 space-y-4">
+    <div dir={isRtl ? 'rtl' : 'ltr'} className="border-t border-slate-100 bg-slate-50/70 px-4 sm:px-5 py-4 space-y-4">
       {/* Real-time Comments List */}
       <div className="max-h-64 overflow-y-auto space-y-3 pr-1">
         {loading ? (
           <div className="py-4 flex items-center justify-center gap-2 text-slate-500 text-[15px]">
             <Loader2 className="w-4 h-4 animate-spin text-[#d94f70]" />
-            <span>Loading comments...</span>
+            <span>
+              {isHinglishMode ? (
+                'Comments load ho rahe hain...'
+              ) : (
+                <TranslatedText text="टिप्पणियाँ लोड हो रही हैं..." english="Loading comments..." />
+              )}
+            </span>
           </div>
         ) : comments.length === 0 ? (
           <p className="text-[15px] text-slate-500 py-2 text-center">
-            No comments yet. Be the first to comment!
+            {isHinglishMode ? (
+              'Abhi koi comment nahi hai. Pehla comment aap karein!'
+            ) : (
+              <TranslatedText
+                text="अभी तक कोई टिप्पणी नहीं है। पहली टिप्पणी आप करें!"
+                english="No comments yet. Be the first to comment!"
+              />
+            )}
           </p>
         ) : (
           comments.map((cmt) => (
@@ -253,7 +275,7 @@ const MomentCommentsDrawer: React.FC<MomentCommentsDrawerProps> = ({
                     ·
                   </span>
                   <span className="text-[13px] text-slate-500 shrink-0">
-                    {formatTimeAgo(cmt.timestampMillis, nowMs)}
+                    {formatTimeAgo(cmt.timestampMillis, nowMs, activeLanguageOption?.apiCode || 'en')}
                   </span>
                 </div>
                 <p className="text-[16px] text-slate-800 leading-relaxed break-words mt-0.5">
@@ -286,8 +308,8 @@ const MomentCommentsDrawer: React.FC<MomentCommentsDrawerProps> = ({
               if (errorMsg) setErrorMsg(null);
             }}
             maxLength={60}
-            placeholder="Your Name"
-            aria-label="Your Name for Comment"
+            placeholder={isHinglishMode ? 'Your Name' : yourNamePlaceholder}
+            aria-label={isHinglishMode ? 'Your Name' : yourNamePlaceholder}
             className="sm:w-40 min-h-[44px] bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-[15px] font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#d94f70]"
           />
           <div className="flex-1 flex items-center gap-2">
@@ -299,8 +321,8 @@ const MomentCommentsDrawer: React.FC<MomentCommentsDrawerProps> = ({
                 if (errorMsg) setErrorMsg(null);
               }}
               maxLength={500}
-              placeholder="Write a comment..."
-              aria-label="Write a comment"
+              placeholder={isHinglishMode ? 'Comment likhein...' : writeCommentPlaceholder}
+              aria-label={isHinglishMode ? 'Comment likhein...' : writeCommentPlaceholder}
               className="flex-1 min-h-[44px] bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-[15px] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#d94f70]"
             />
             <button
@@ -313,7 +335,9 @@ const MomentCommentsDrawer: React.FC<MomentCommentsDrawerProps> = ({
               ) : (
                 <>
                   <Send className="w-4 h-4" />
-                  <span>Post</span>
+                  <span>
+                    {isHinglishMode ? 'Post' : <TranslatedText text="पोस्ट" english="Post" />}
+                  </span>
                 </>
               )}
             </button>
@@ -329,9 +353,48 @@ interface ZqMomentsPageProps {
 }
 
 export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
-  const { ui } = useGlobalLanguage();
+  const { globalLanguage, activeLanguageOption, ui, isRtl } = useGlobalLanguage();
+  const isHinglishMode = globalLanguage === 'default' || globalLanguage === 'hinglish';
   const visitorUserId = getOrCreateLocalUserId();
   const adminModerator = isCallerAdminModerator();
+
+  const yourNamePlaceholder = useTranslatedText('आपका नाम', 'Your Name');
+  const captionPlaceholder = useTranslatedText(
+    'अपने विचार, कहानी या शायरी साझा करें (अधिकतम 500 शब्द)...',
+    'Share your thoughts, story, or shayari (up to 500 words)...'
+  );
+  const errDeclText = useTranslatedText(
+    'पोस्ट लाइव करने से पहले ऊपर दिया गया मौलिक सामग्री बॉक्स टिक करना अनिवार्य है।',
+    'Please check the original content declaration box above before posting LIVE.'
+  );
+  const errNameText = useTranslatedText(
+    'शेयर करने से पहले कृपया अपना नाम दर्ज करें।',
+    'Please enter your name before sharing.'
+  );
+  const errPhotoText = useTranslatedText(
+    'कृपया कम से कम 1 मौलिक फ़ोटो (अधिकतम 9 फ़ोटो) अपलोड करें।',
+    'Please upload at least 1 original photo (up to 9 photos).'
+  );
+  const errPublishText = useTranslatedText(
+    'अभी आपकी पोस्ट प्रकाशित नहीं हो सकी। कृपया पुनः प्रयास करें।',
+    'Could not publish your post right now. Please try again.'
+  );
+  const msgPhotoCheck = useTranslatedText(
+    'ऑटो-फ़िल्टर फ़ोटो की मौलिकता और सुरक्षा जांच रहा है...',
+    'Auto-Filter checking photo originality & safety...'
+  );
+  const msgDeleted = useTranslatedText('पोस्ट हटाई गई', 'Post deleted');
+  const msgReportAutoDeleted = useTranslatedText(
+    '3 रिपोर्ट पूरी हुईं — पोस्ट स्वतः हटा दी गई!',
+    '3 Reports complete — Post Auto-Deleted!'
+  );
+  const msgReportRecorded = useTranslatedText(
+    'रिपोर्ट दर्ज हुई — 3 रिपोर्ट पर स्वतः डिलीट',
+    'Report recorded — Auto-deletes at 3 reports'
+  );
+  const msgFollow = useTranslatedText('फ़ॉलो किया', 'Following');
+  const msgUnfollow = useTranslatedText('अनफ़ॉलो किया', 'Unfollowed');
+  const tapCopyTitle = useTranslatedText('कॉपी करने के लिए टैप करें', 'Click to copy caption');
 
   // Create Post Box State
   const [posterName, setPosterName] = useState<string>(() => {
@@ -621,14 +684,16 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
     // RULE 1: Compulsory Original Declaration check
     if (!isOriginalDeclared) {
       setFormError(
-        'Post LIVE karne se pehle "Haan, ye mera khud ka original content hai" checkbox tick karna anivarya hai.'
+        isHinglishMode
+          ? 'Post LIVE karne se pehle "Haan, ye mera khud ka original content hai" checkbox tick karna anivarya hai.'
+          : errDeclText
       );
       return;
     }
 
     const trimmedName = posterName.trim();
     if (!trimmedName) {
-      setFormError('Please enter Your Name before sharing.');
+      setFormError(isHinglishMode ? 'Share karne se pehle apna naam likhein.' : errNameText);
       return;
     }
 
@@ -649,12 +714,16 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
     }
 
     if (draftPhotos.length < 1 || draftPhotos.length > 9) {
-      setFormError('Please upload at least 1 original photo (up to 9 photos).');
+      setFormError(
+        isHinglishMode ? 'Kam se kam 1 original photo (max 9 photos) upload karein.' : errPhotoText
+      );
       return;
     }
 
     setIsPosting(true);
-    setUploadStepText('Auto-Filter checking photo originality & safety...');
+    setUploadStepText(
+      isHinglishMode ? 'Auto-Filter checking photo originality & safety...' : msgPhotoCheck
+    );
 
     try {
       persistPosterName(trimmedName);
@@ -669,8 +738,8 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
         onUploadProgress: (done, total) => {
           setUploadStepText(
             done < total
-              ? `Uploading photos (${done}/${total})...`
-              : 'Going LIVE on ZQ-MOMENTS 💗...'
+              ? `(${done}/${total})...`
+              : 'ZQ-MOMENTS 💗...'
           );
         }
       });
@@ -681,14 +750,16 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
       setPlainCaption('');
       setIsOriginalDeclared(false);
       setUploadStepText('');
-      showToast('Auto-LIVE on ZQ-MOMENTS 💗!');
+      showToast('ZQ-MOMENTS 💗!');
     } catch (err) {
       if (err instanceof PhotoUploadValidationError) {
         setFormError(err.message);
       } else if (err instanceof Error && err.message && !err.message.trim().startsWith('{')) {
         setFormError(err.message);
       } else {
-        setFormError('Could not publish your post right now. Please try again.');
+        setFormError(
+          isHinglishMode ? 'Post publish nahi ho saka. Dobara koshish karein.' : errPublishText
+        );
       }
     } finally {
       setIsPosting(false);
@@ -701,7 +772,7 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
     try {
       await navigator.clipboard.writeText(post.caption);
       setCopiedPostId(post.id);
-      showToast('Copied!');
+      showToast(ui.copiedBtn);
       window.setTimeout(() => {
         setCopiedPostId((prev) => (prev === post.id ? null : prev));
       }, 1800);
@@ -771,7 +842,7 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
     setFollowingMap(nextMap);
     writeJsonSet(FOLLOWING_USERS_STORAGE_KEY, nextMap);
     showToast(
-      isNowFollowing ? `Following ${post.posterName}` : `Unfollowed ${post.posterName}`
+      isNowFollowing ? `${msgFollow}: ${post.posterName}` : `${msgUnfollow}: ${post.posterName}`
     );
   };
 
@@ -809,16 +880,16 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
       if (!adminModerator) return;
       markSeedPostDeleted(post.id);
       setDeletedSeedIds(getDeletedSeedIds());
-      showToast('Admin: Post deleted');
+      showToast(isHinglishMode ? 'Admin: Post deleted' : msgDeleted);
       return;
     }
 
     setDeletingMap((prev) => ({ ...prev, [post.id]: true }));
     try {
       await deleteZqMomentPost(post.id);
-      showToast('Post deleted');
+      showToast(isHinglishMode ? 'Post deleted' : msgDeleted);
     } catch {
-      showToast('Could not delete post');
+      showToast(errPublishText);
     } finally {
       setDeletingMap((prev) => {
         const next = { ...prev };
@@ -840,12 +911,18 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
         if (res.deleted) {
           setDeletedSeedIds(getDeletedSeedIds());
           showToast(
-            adminModerator
-              ? 'Admin 1-Report Power: Post Auto-Deleted!'
-              : '3 Reports complete — Post Auto-Deleted!'
+            isHinglishMode
+              ? adminModerator
+                ? 'Admin 1-Report Power: Post Auto-Deleted!'
+                : '3 Reports complete — Post Auto-Deleted!'
+              : msgReportAutoDeleted
           );
         } else {
-          showToast(`Report darj (${res.reportCount}/3) — 3 Report par Auto-Delete`);
+          showToast(
+            isHinglishMode
+              ? `Report darj (${res.reportCount}/3) — 3 Report par Auto-Delete`
+              : `${msgReportRecorded} (${res.reportCount}/3)`
+          );
         }
         return;
       }
@@ -853,15 +930,21 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
       const res = await reportZqMomentPost(post.id);
       if (res.deleted) {
         showToast(
-          adminModerator
-            ? 'Admin 1-Report Power: Post Auto-Deleted!'
-            : '3 Reports complete — Post Auto-Deleted!'
+          isHinglishMode
+            ? adminModerator
+              ? 'Admin 1-Report Power: Post Auto-Deleted!'
+              : '3 Reports complete — Post Auto-Deleted!'
+            : msgReportAutoDeleted
         );
       } else {
-        showToast(`Report darj (${res.reportCount}/3) — 3 Report par Auto-Delete`);
+        showToast(
+          isHinglishMode
+            ? `Report darj (${res.reportCount}/3) — 3 Report par Auto-Delete`
+            : `${msgReportRecorded} (${res.reportCount}/3)`
+        );
       }
     } catch {
-      showToast('Could not submit report right now');
+      showToast(errPublishText);
     } finally {
       setReportingMap((prev) => {
         const next = { ...prev };
@@ -877,7 +960,10 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
       : combinedPosts;
 
   return (
-    <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div
+      dir={isRtl ? 'rtl' : 'ltr'}
+      className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8"
+    >
       {/* Floating Toast Notification ("Copied!", etc.) */}
       {toastMessage && (
         <div
@@ -948,7 +1034,13 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
             <h2 className="text-[20px] font-bold text-slate-900">
               <TranslatedText text="Create Post" />
             </h2>
-            <span className="text-[14px] text-slate-500 font-medium">Public · Live</span>
+            <span className="text-[14px] text-slate-500 font-medium">
+              {isHinglishMode ? (
+                'Public · Live'
+              ) : (
+                <TranslatedText text="सार्वजनिक · लाइव" english="Public · Live" />
+              )}
+            </span>
           </div>
 
           {formError && (
@@ -979,7 +1071,7 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
                   if (formError) setFormError(null);
                 }}
                 maxLength={60}
-                placeholder="Your Name"
+                placeholder={isHinglishMode ? 'Your Name' : yourNamePlaceholder}
                 className="w-full min-h-[48px] bg-[#fff8f9] border border-[#ffe4e8] rounded-2xl px-4 py-2.5 text-[16px] font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#d94f70]"
               />
             </div>
@@ -1018,7 +1110,7 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
                   setPlainCaption(clamped.text);
                 }}
                 onChange={handleCaptionChange}
-                placeholder="Share your thoughts, story, or shayari (up to 500 words)..."
+                placeholder={isHinglishMode ? 'Apne vichar ya shayari likhein (max 500 words)...' : captionPlaceholder}
                 className={`w-full bg-[#fff8f9] border border-[#ffe4e8] rounded-2xl px-4 py-3 text-[18px] leading-[1.7] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#d94f70] resize-y ${activeFontDef.cssClass}`}
               />
             </div>
@@ -1027,7 +1119,7 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[14px] font-bold text-slate-700">
-                  Stylish Font ({ZQ_MOMENT_STYLISH_FONTS.length} Styles)
+                  {ui.stylishFontsLabel} ({ZQ_MOMENT_STYLISH_FONTS.length})
                 </span>
                 <span className="text-[13px] text-slate-500">{activeFontDef.label}</span>
               </div>
@@ -1063,10 +1155,18 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[15px] font-bold text-slate-800">
-                  Photos ({draftPhotos.length}/9)
+                  {isHinglishMode ? 'Photos' : <TranslatedText text="फ़ोटो" english="Photos" />} (
+                  {draftPhotos.length}/9)
                 </span>
                 <span className="text-[12px] text-slate-500 text-right">
-                  Sirf Photo upload karein, 10MB se kam ho
+                  {isHinglishMode ? (
+                    'Sirf Photo upload karein, 10MB se kam ho'
+                  ) : (
+                    <TranslatedText
+                      text="केवल फ़ोटो अपलोड करें, 10MB से कम हो"
+                      english="Photos only, under 10MB each"
+                    />
+                  )}
                 </span>
               </div>
 
@@ -1107,12 +1207,25 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
                     {isCheckingPhotos ? (
                       <>
                         <Loader2 className="w-5 h-5 animate-spin shrink-0" />
-                        <span>Scanning...</span>
+                        <span>
+                          {isHinglishMode ? (
+                            'Scanning...'
+                          ) : (
+                            <TranslatedText text="जांच हो रही है..." english="Scanning..." />
+                          )}
+                        </span>
                       </>
                     ) : (
                       <>
                         <ImagePlus className="w-5 h-5 shrink-0" />
-                        <span>Gallery ({draftPhotos.length}/9)</span>
+                        <span>
+                          {isHinglishMode ? (
+                            'Gallery'
+                          ) : (
+                            <TranslatedText text="गैलरी" english="Gallery" />
+                          )}{' '}
+                          ({draftPhotos.length}/9)
+                        </span>
                       </>
                     )}
                   </button>
@@ -1124,7 +1237,13 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
                     className="min-h-[52px] px-4 py-3 rounded-2xl border border-dashed border-[#d94f70]/60 bg-[#fff8f9] hover:bg-[#fff0f3] text-[#d94f70] text-[16px] font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
                   >
                     <Camera className="w-5 h-5 shrink-0" />
-                    <span>Camera</span>
+                    <span>
+                      {isHinglishMode ? (
+                        'Camera'
+                      ) : (
+                        <TranslatedText text="कैमरा" english="Camera" />
+                      )}
+                    </span>
                   </button>
                 </div>
               )}
@@ -1150,15 +1269,34 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
                 {isPosting ? (
                   <>
                     <Loader2 className="w-5 h-5 animate-spin shrink-0" />
-                    <span className="truncate">{uploadStepText || 'Going LIVE...'}</span>
+                    <span className="truncate">{uploadStepText || 'ZQ-MOMENTS...'}</span>
                   </>
                 ) : (
-                  <span>Share to ZQ-MOMENTS 💗 (Auto-LIVE)</span>
+                  <span>
+                    {isHinglishMode ? (
+                      'Share to ZQ-MOMENTS 💗 (Auto-LIVE)'
+                    ) : (
+                      <>
+                        <TranslatedText
+                          text="ZQ-MOMENTS पर शेयर करें"
+                          english="Share to ZQ-MOMENTS"
+                        />{' '}
+                        💗
+                      </>
+                    )}
+                  </span>
                 )}
               </button>
               {!isOriginalDeclared && (
                 <p className="text-[12px] font-semibold text-slate-600 text-center">
-                  * Post LIVE karne se pehle upar Original Content checkbox tick karein.
+                  {isHinglishMode ? (
+                    '* Post LIVE karne se pehle upar Original Content checkbox tick karein.'
+                  ) : (
+                    <TranslatedText
+                      text="* पोस्ट लाइव करने से पहले ऊपर मौलिक सामग्री बॉक्स टिक करें।"
+                      english="* Check the Original Content box above before posting LIVE."
+                    />
+                  )}
                 </p>
               )}
             </div>
@@ -1174,20 +1312,55 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
             <div className="bg-white border border-[#ffe4e8] rounded-3xl p-12 text-center space-y-3">
               <Loader2 className="w-8 h-8 text-[#d94f70] animate-spin mx-auto" />
               <p className="text-[17px] font-semibold text-slate-600">
-                Loading live ZQ-MOMENTS 💗 feed...
+                {isHinglishMode ? (
+                  'Loading live ZQ-MOMENTS 💗 feed...'
+                ) : (
+                  <TranslatedText
+                    text="लाइव ZQ-MOMENTS 💗 फ़ीड लोड हो रही है..."
+                    english="Loading live ZQ-MOMENTS 💗 feed..."
+                  />
+                )}
               </p>
             </div>
           ) : displayedPosts.length === 0 ? (
             <div className="bg-white border border-[#ffe4e8] rounded-3xl p-10 sm:p-12 text-center space-y-4">
               <h3 className="text-[22px] font-bold text-slate-900">
-                {feedFilter === 'following'
-                  ? 'No posts from people you follow yet'
-                  : 'Be the first to share on ZQ-MOMENTS 💗'}
+                {feedFilter === 'following' ? (
+                  isHinglishMode ? (
+                    'No posts from people you follow yet'
+                  ) : (
+                    <TranslatedText
+                      text="जिन्हें आप फ़ॉलो करते हैं उनकी अभी कोई पोस्ट नहीं है"
+                      english="No posts from people you follow yet"
+                    />
+                  )
+                ) : isHinglishMode ? (
+                  'Be the first to share on ZQ-MOMENTS 💗'
+                ) : (
+                  <TranslatedText
+                    text="ZQ-MOMENTS 💗 पर शेयर करने वाले पहले व्यक्ति बनें"
+                    english="Be the first to share on ZQ-MOMENTS 💗"
+                  />
+                )}
               </h3>
               <p className="text-[16px] text-slate-600 max-w-md mx-auto">
-                {feedFilter === 'following'
-                  ? 'Tap Follow on any creator in All Moments to see their posts here.'
-                  : 'Upload 1 to 9 clean original photos, pick your favorite stylish font, and share your moment live!'}
+                {feedFilter === 'following' ? (
+                  isHinglishMode ? (
+                    'All Moments me kisi bhi creator ko Follow karein unki posts dekhne ke liye.'
+                  ) : (
+                    <TranslatedText
+                      text="पोस्ट देखने के लिए सभी मोमेंट्स में किसी भी क्रिएटर को फ़ॉलो करें।"
+                      english="Tap Follow on any creator in All Moments to see their posts here."
+                    />
+                  )
+                ) : isHinglishMode ? (
+                  '1 se 9 clean original photos upload karein, stylish font chunein aur share karein!'
+                ) : (
+                  <TranslatedText
+                    text="1 से 9 साफ मौलिक फ़ोटो अपलोड करें, अपना पसंदीदा स्टाइलिश फ़ॉन्ट चुनें और अपना मोमेंट लाइव शेयर करें!"
+                    english="Upload 1 to 9 clean original photos, pick your favorite stylish font, and share your moment live!"
+                  />
+                )}
               </p>
               {feedFilter === 'following' ? (
                 <button
@@ -1195,7 +1368,11 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
                   onClick={() => setFeedFilter('all')}
                   className="min-h-[48px] px-6 py-2.5 rounded-2xl bg-[#d94f70] text-white text-[16px] font-bold cursor-pointer"
                 >
-                  View All Moments
+                  {isHinglishMode ? (
+                    'View All Moments'
+                  ) : (
+                    <TranslatedText text="सभी मोमेंट्स देखें" english="View All Moments" />
+                  )}
                 </button>
               ) : (
                 <button
@@ -1206,7 +1383,11 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
                   }}
                   className="min-h-[48px] px-6 py-2.5 rounded-2xl bg-[#d94f70] text-white text-[16px] font-bold cursor-pointer"
                 >
-                  Upload First Photo
+                  {isHinglishMode ? (
+                    'Upload First Photo'
+                  ) : (
+                    <TranslatedText text="पहली फ़ोटो अपलोड करें" english="Upload First Photo" />
+                  )}
                 </button>
               )}
             </div>
@@ -1248,7 +1429,7 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
                           {post.posterName}
                         </div>
                         <div className="flex items-center gap-1.5 text-[13px] text-slate-500">
-                          <span>{formatTimeAgo(post.timestampMillis, nowMs)}</span>
+                          <span>{formatTimeAgo(post.timestampMillis, nowMs, activeLanguageOption?.apiCode || 'en')}</span>
                           <span aria-hidden="true">·</span>
                           <span>ZQ-MOMENTS</span>
                         </div>
@@ -1268,12 +1449,24 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
                         {isFollowing ? (
                           <>
                             <UserCheck className="w-4 h-4 shrink-0" />
-                            <span>Following</span>
+                            <span>
+                              {isHinglishMode ? (
+                                'Following'
+                              ) : (
+                                <TranslatedText text="फ़ॉलो किया" english="Following" />
+                              )}
+                            </span>
                           </>
                         ) : (
                           <>
                             <UserPlus className="w-4 h-4 shrink-0" />
-                            <span>Follow</span>
+                            <span>
+                              {isHinglishMode ? (
+                                'Follow'
+                              ) : (
+                                <TranslatedText text="फ़ॉलो करें" english="Follow" />
+                              )}
+                            </span>
                           </>
                         )}
                       </button>
@@ -1283,8 +1476,8 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
                           type="button"
                           onClick={() => handleDeleteMoment(post)}
                           disabled={Boolean(deletingMap[post.id])}
-                          aria-label="Delete your post"
-                          title="Delete post"
+                          aria-label={ui.deleteLabel}
+                          title={ui.deleteLabel}
                           className="min-h-[44px] min-w-[44px] rounded-xl text-slate-400 hover:text-red-600 hover:bg-red-50 flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50"
                         >
                           {deletingMap[post.id] ? (
@@ -1310,7 +1503,7 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
                             void handleCopyCaption(post);
                           }
                         }}
-                        title="Click to copy caption"
+                        title={isHinglishMode ? 'Click to copy caption' : tapCopyTitle}
                         className="group relative rounded-2xl px-3 py-2 -mx-3 hover:bg-[#fff8f9] active:bg-[#fff0f3] transition-colors cursor-pointer"
                       >
                         <p
@@ -1322,12 +1515,12 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
                           {isCopied ? (
                             <>
                               <Check className="w-3.5 h-3.5 text-emerald-600" />
-                              <span className="text-emerald-600 font-semibold">Copied!</span>
+                              <span className="text-emerald-600 font-semibold">{ui.copiedBtn}</span>
                             </>
                           ) : (
                             <>
                               <Copy className="w-3.5 h-3.5" />
-                              <span>Tap caption to copy</span>
+                              <span>{isHinglishMode ? 'Tap caption to copy' : tapCopyTitle}</span>
                             </>
                           )}
                         </div>
@@ -1399,7 +1592,7 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
                       className="min-h-[46px] px-3 py-2 rounded-xl text-[16px] font-bold text-slate-700 hover:bg-slate-50 hover:text-slate-900 flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
                     >
                       <Share2 className="w-5 h-5 shrink-0" />
-                      <span>Share</span>
+                      <span>{ui.shareBtn}</span>
                     </button>
                   </div>
 

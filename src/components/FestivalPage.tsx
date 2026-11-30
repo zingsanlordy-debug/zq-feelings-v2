@@ -8,7 +8,7 @@ import {
 } from './Static35LanguageBar';
 import { getPaginatedSlice } from '../utils/pagination';
 import { Shayari, FontStyleId } from '../types/shayari';
-import { useGlobalLanguage, useTranslatedText } from '../context/GlobalLanguageContext';
+import { useGlobalLanguage, useTranslatedText, TranslatedText } from '../context/GlobalLanguageContext';
 import {
   VALENTINE_LANGUAGE_MAP,
   VALENTINE_LANGUAGES,
@@ -26,6 +26,8 @@ import {
   isStatic35LanguageReady
 } from '../data/static35/static35Loader';
 import { DIWALI_35_FAQS, DIWALI_35_SEO } from '../data/static35/diwali35Data';
+import { CHRISTMAS_35_FAQS, CHRISTMAS_35_SEO } from '../data/static35/christmas35Data';
+import { NEW_YEAR_35_FAQS, NEW_YEAR_35_SEO, hasNewYear35Lang } from '../data/static35/newYear35Data';
 import { DiwaliOfferBox } from './DiwaliOfferBox';
 import { AdsterraCategoryBanner } from './DiwaliAds';
 
@@ -180,14 +182,23 @@ export const FestivalPage: React.FC<FestivalPageProps> = ({
       ? 'rtl'
       : 'ltr';
 
-  const cardLanguage = globalLanguage === 'english' ? 'english' : 'hindi';
+  const cardLanguage =
+    globalLanguage === 'english' || globalLanguage === 'english-uk'
+      ? 'english'
+      : globalLanguage === 'urdu'
+        ? 'urdu'
+        : isHinglishMode
+          ? 'hinglish'
+          : 'hindi';
   const holidaySharePath = isStatic35Holiday
     ? buildHoliday35CleanPath(activeCategory, activeLang, pagination.currentPage)
     : undefined;
 
-  const [visibleFestCount, setVisibleFestCount] = useState<number>(10);
+  const [visibleFestCount, setVisibleFestCount] = useState<number>(
+    activeCategory === 'diwali' ? 10 : 25
+  );
   useEffect(() => {
-    setVisibleFestCount(10);
+    setVisibleFestCount(activeCategory === 'diwali' ? 10 : 25);
   }, [activeCategory, activeLang, currentPage]);
 
   useEffect(() => {
@@ -227,19 +238,23 @@ export const FestivalPage: React.FC<FestivalPageProps> = ({
               {activeFestObj ? `${activeFestObj.icon} ` : '🎉 '}
               {activeCategory === 'diwali'
                 ? (DIWALI_35_SEO[activeLang]?.h1 || '125 Happy Diwali Wishes, Status aur Messages in Hinglish')
-                : isStatic35Holiday
-                  ? staticHolidayHeading
-                  : isHinglishMode
-                    ? activeFestObj
-                      ? `${activeFestObj.name} Shayari`
-                      : 'Festival Shayari'
-                    : translatedActiveHeading}
+                : activeCategory === 'christmas'
+                  ? (CHRISTMAS_35_SEO[activeLang]?.h1 || staticHolidayHeading)
+                  : activeCategory === 'new-year'
+                    ? (hasNewYear35Lang(activeLang) ? NEW_YEAR_35_SEO[activeLang].h1 : staticHolidayHeading)
+                    : isStatic35Holiday
+                      ? staticHolidayHeading
+                      : isHinglishMode
+                        ? activeFestObj
+                          ? `${activeFestObj.name} Shayari`
+                          : 'Festival Shayari'
+                        : translatedActiveHeading}
             </h1>
           </div>
           <span className="px-3.5 py-1 rounded-full bg-[#fff0f3] text-[#d94f70] font-extrabold text-[14px] sm:text-[15px] border border-[#ffe4e8] tabular-nums">
             {isStatic35Holiday
-              ? `${categoryShayaris.length} Shayari • ${staticLangMeta.nativeLabel}`
-              : `${categoryShayaris.length} Shayari`}
+              ? `${categoryShayaris.length} ${ui.shayariNoun} • ${staticLangMeta.nativeLabel}`
+              : `${categoryShayaris.length} ${ui.shayariNoun}`}
           </span>
         </div>
 
@@ -250,12 +265,42 @@ export const FestivalPage: React.FC<FestivalPageProps> = ({
             </p>
           </div>
         )}
+
+        {activeCategory === 'christmas' && CHRISTMAS_35_SEO[activeLang]?.introText && (
+          <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#fff0f3] to-[#fff8f9] border-2 border-[#ffd6df] text-slate-800 shadow-2xs">
+            <p className="text-[15px] sm:text-[17px] font-bold text-[#d94f70] leading-relaxed">
+              🎄 {CHRISTMAS_35_SEO[activeLang].introText}
+            </p>
+          </div>
+        )}
+
+        {activeCategory === 'new-year' && NEW_YEAR_35_SEO[activeLang]?.introText && (
+          <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#fff0f3] to-[#fff8f9] border-2 border-[#ffd6df] text-slate-800 shadow-2xs">
+            <p className="text-[15px] sm:text-[17px] font-bold text-[#d94f70] leading-relaxed">
+              🎉 {NEW_YEAR_35_SEO[activeLang].introText}
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Diwali H2 Section Title above shayari cards */}
       {activeCategory === 'diwali' && (
         <h2 className="text-[22px] sm:text-[26px] font-bold text-slate-800 font-rozha text-center sm:text-left pt-2 pb-1">
           {DIWALI_35_SEO[activeLang]?.h1 || '125 Happy Diwali Wishes, Shayari aur Messages in Hindi'}
+        </h2>
+      )}
+
+      {/* Christmas H2 Section Title above shayari cards */}
+      {activeCategory === 'christmas' && (
+        <h2 className="text-[22px] sm:text-[26px] font-bold text-slate-800 font-rozha text-center sm:text-left pt-2 pb-1">
+          {CHRISTMAS_35_SEO[activeLang]?.h1 || staticHolidayHeading}
+        </h2>
+      )}
+
+      {/* New Year H2 Section Title above shayari cards */}
+      {activeCategory === 'new-year' && (
+        <h2 className="text-[22px] sm:text-[26px] font-bold text-slate-800 font-rozha text-center sm:text-left pt-2 pb-1">
+          {hasNewYear35Lang(activeLang) ? NEW_YEAR_35_SEO[activeLang].h1 : staticHolidayHeading}
         </h2>
       )}
 
@@ -274,7 +319,9 @@ export const FestivalPage: React.FC<FestivalPageProps> = ({
                     isStatic35Holiday
                       ? activeLang.startsWith('en')
                         ? 'english'
-                        : 'hindi'
+                        : activeLang === 'ur'
+                          ? 'urdu'
+                          : 'hindi'
                       : cardLanguage
                   }
                   staticLangCode={isStatic35Holiday ? activeLang : undefined}
@@ -299,9 +346,7 @@ export const FestivalPage: React.FC<FestivalPageProps> = ({
                 }
                 className="px-6 py-2.5 rounded-2xl bg-[#fff0f3] hover:bg-[#d94f70] text-[#d94f70] hover:text-white border border-[#ffd6df] font-bold text-[14px] transition-all cursor-pointer shadow-2xs"
               >
-                {isHinglishMode
-                  ? `Aur Shayari Load Karein (${pagination.pageItems.length - visibleFestCount} Baaki) ↓`
-                  : `और शायरी लोड करें (${pagination.pageItems.length - visibleFestCount} बाकी) ↓`}
+                {ui.loadMoreShayari} ({pagination.pageItems.length - visibleFestCount}) ↓
               </button>
             </div>
           )}
@@ -327,10 +372,67 @@ export const FestivalPage: React.FC<FestivalPageProps> = ({
             <section className="my-10 pt-6 border-t-2 border-[#ffe4e8] space-y-4">
               <h2 className="font-rozha text-[22px] sm:text-[26px] font-bold text-[#d94f70] flex items-center gap-2">
                 <span>❓</span>
-                <span>Diwali 2026 FAQ - Questions &amp; Answers</span>
+                <span>
+                  <TranslatedText
+                    text="दिवाली 2026 — अक्सर पूछे जाने वाले सवाल"
+                    english="Diwali 2026"
+                    defaultDisplay="Diwali 2026"
+                  />{' '}
+                  ({ui.faqHeading})
+                </span>
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {(DIWALI_35_FAQS[activeLang] || DIWALI_35_FAQS['hi']).map((faq, i) => (
+                  <div key={i} className="p-4 sm:p-5 rounded-2xl bg-[#fff8f9] border border-[#ffd6df] space-y-2">
+                    <h3 className="font-bold text-[16px] text-[#d94f70] flex items-start gap-2">
+                      <span className="shrink-0 text-amber-600 font-black">Q{i + 1}.</span>
+                      <span>{faq.question}</span>
+                    </h3>
+                    <p className="text-[14px] text-slate-700 leading-relaxed font-normal pl-6">
+                      {faq.answer}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Christmas 5 FAQs in 35 Languages */}
+          {activeCategory === 'christmas' && (
+            <section className="my-10 pt-6 border-t-2 border-[#ffe4e8] space-y-4">
+              <h2 className="font-rozha text-[22px] sm:text-[26px] font-bold text-[#d94f70] flex items-center gap-2">
+                <span>🎄</span>
+                <span>
+                  {CHRISTMAS_35_SEO[activeLang]?.h1 || staticHolidayHeading} — {ui.faqHeading}
+                </span>
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {(CHRISTMAS_35_FAQS[activeLang] || CHRISTMAS_35_FAQS['hi']).map((faq, i) => (
+                  <div key={i} className="p-4 sm:p-5 rounded-2xl bg-[#fff8f9] border border-[#ffd6df] space-y-2">
+                    <h3 className="font-bold text-[16px] text-[#d94f70] flex items-start gap-2">
+                      <span className="shrink-0 text-amber-600 font-black">Q{i + 1}.</span>
+                      <span>{faq.question}</span>
+                    </h3>
+                    <p className="text-[14px] text-slate-700 leading-relaxed font-normal pl-6">
+                      {faq.answer}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* New Year 5 FAQs */}
+          {activeCategory === 'new-year' && (
+            <section className="my-10 pt-6 border-t-2 border-[#ffe4e8] space-y-4">
+              <h2 className="font-rozha text-[22px] sm:text-[26px] font-bold text-[#d94f70] flex items-center gap-2">
+                <span>🎉</span>
+                <span>
+                  {(hasNewYear35Lang(activeLang) ? NEW_YEAR_35_SEO[activeLang].h1 : staticHolidayHeading)} — {ui.faqHeading}
+                </span>
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {(NEW_YEAR_35_FAQS[activeLang] || NEW_YEAR_35_FAQS['hi-Latn']).map((faq, i) => (
                   <div key={i} className="p-4 sm:p-5 rounded-2xl bg-[#fff8f9] border border-[#ffd6df] space-y-2">
                     <h3 className="font-bold text-[16px] text-[#d94f70] flex items-start gap-2">
                       <span className="shrink-0 text-amber-600 font-black">Q{i + 1}.</span>
@@ -364,7 +466,7 @@ export const FestivalPage: React.FC<FestivalPageProps> = ({
       {/* ALL FESTIVAL CATEGORIES */}
       <section className="pt-6 border-t-2 border-[#ffe4e8] space-y-5">
         <h2 className="font-rozha text-[22px] sm:text-[26px] font-bold text-[#d94f70]">
-          🎉 All Festival Shayari Categories
+          🎉 {ui.allFestivals}
         </h2>
 
         <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
@@ -399,7 +501,15 @@ export const FestivalPage: React.FC<FestivalPageProps> = ({
               >
                 <span className="text-lg shrink-0">{fest.icon}</span>
                 <span className="text-[13px] sm:text-[14px] font-extrabold whitespace-normal [word-break:normal] [overflow-wrap:normal] leading-tight">
-                  {fest.name}
+                  {isHinglishMode ? (
+                    fest.name
+                  ) : (
+                    <TranslatedText
+                      text={fest.hindiName}
+                      english={fest.name}
+                      defaultDisplay={fest.name}
+                    />
+                  )}
                 </span>
               </a>
             );

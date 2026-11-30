@@ -13,7 +13,7 @@ import { Shayari, GlobalShayariItem, FontStyleId } from '../types/shayari';
 import { ShayariCard } from './ShayariCard';
 import { PageSeoIntro } from './PageSeoIntro';
 import { OriginalDeclarationBox } from './OriginalDeclarationBox';
-import { useGlobalLanguage, useTranslatedText } from '../context/GlobalLanguageContext';
+import { useGlobalLanguage, useTranslatedText, TranslatedText } from '../context/GlobalLanguageContext';
 import {
   validateAutoApproveShayari,
   recordSuccessfulPost,
@@ -54,13 +54,13 @@ interface PublicWallProps {
 }
 
 const SHAYARI_CATEGORIES = [
-  { value: 'Love', label: 'Love (प्यार)', icon: '❤️' },
-  { value: 'Sad', label: 'Sad (दर्द)', icon: '🥺' },
-  { value: 'Attitude', label: 'Attitude (तेवर)', icon: '🔥' },
-  { value: 'Alone', label: 'Alone (तन्हाई)', icon: '🌙' },
-  { value: 'Motivational', label: 'Motivational (हौसला)', icon: '✨' },
-  { value: 'Festival', label: 'Festival (त्यौहार)', icon: '🎉' },
-  { value: 'Dosti', label: 'Dosti (दोस्ती)', icon: '🤝' }
+  { value: 'Love', labelHi: 'प्यार (Love)', labelEn: 'Love', icon: '❤️' },
+  { value: 'Sad', labelHi: 'दर्द (Sad)', labelEn: 'Sad', icon: '🥺' },
+  { value: 'Attitude', labelHi: 'तेवर (Attitude)', labelEn: 'Attitude', icon: '🔥' },
+  { value: 'Alone', labelHi: 'तन्हाई (Alone)', labelEn: 'Alone', icon: '🌙' },
+  { value: 'Motivational', labelHi: 'हौसला (Motivational)', labelEn: 'Motivational', icon: '✨' },
+  { value: 'Festival', labelHi: 'त्यौहार (Festival)', labelEn: 'Festival', icon: '🎉' },
+  { value: 'Dosti', labelHi: 'दोस्ती (Dosti)', labelEn: 'Friendship', icon: '🤝' }
 ] as const;
 
 const MOOD_EMOJIS = ['❤️', '🥺', '🔥', '🌙', '✨', '🎉', '🤝', '🌹', '😊', '🙏'];
@@ -77,10 +77,47 @@ export const PublicWall: React.FC<PublicWallProps> = ({
   onOpenFavorites,
   onOpenCardModal
 }) => {
-  const { globalLanguage, ui, isRtl } = useGlobalLanguage();
+  const { globalLanguage, activeLanguageOption, ui, isRtl } = useGlobalLanguage();
   const isHinglishMode = globalLanguage === 'default' || globalLanguage === 'hinglish';
-  const isEnglishMode = globalLanguage === 'english' || globalLanguage === 'english-uk';
   const writeHeading = useTranslatedText('अपनी शायरी लिखें', 'Write Your Shayari');
+  const yourNamePlaceholder = useTranslatedText('अपना नाम लिखें...', 'Enter your name...');
+  const textareaPlaceholder = useTranslatedText(
+    'अपनी 100% मौलिक दिल छू लेने वाली शायरी यहाँ लिखें (कम से कम 10 शब्द, बिना किसी लिंक या कॉपी-पेस्ट के)...',
+    'Write your 100% original heartfelt shayari here (minimum 10 words, no links or copy-paste)...'
+  );
+  const declErrMsg = useTranslatedText(
+    'पोस्ट करने से पहले ऊपर दिया गया मौलिक सामग्री बॉक्स टिक करना अनिवार्य है।',
+    'Please check the original content declaration box above before posting.'
+  );
+  const autoLiveSuccessMsg = useTranslatedText(
+    'आपकी मौलिक शायरी ऑटो-फ़िल्टर पास करके तुरंत लाइव हो गई है और पसंदीदा में भी सेव हो गई है ❤️',
+    'Your original shayari passed the Auto-Filter, went LIVE immediately, and was saved to Favorites ❤️'
+  );
+  const publishErrMsg = useTranslatedText(
+    'शायरी लाइव करते समय तकनीकी समस्या आई। कृपया दोबारा कोशिश करें।',
+    'Technical error while publishing shayari. Please try again.'
+  );
+  const deleteUnauthorizedMsg = useTranslatedText(
+    'केवल लेखक या एडमिन ही इस शायरी को हटा सकते हैं।',
+    'Only the author or an admin can delete this shayari.'
+  );
+  const deleteErrMsg = useTranslatedText(
+    'शायरी हटाई नहीं जा सकी। कृपया दोबारा कोशिश करें।',
+    'Could not delete shayari. Please try again.'
+  );
+  const deletedToastMsg = useTranslatedText('पोस्ट हटाई गई', 'Post deleted');
+  const reportAutoDeletedMsg = useTranslatedText(
+    '3 रिपोर्ट पूरी हुईं — पोस्ट तुरंत स्वतः हटा दी गई!',
+    '3 Reports reached — Post auto-deleted immediately!'
+  );
+  const reportRecordedMsg = useTranslatedText(
+    'रिपोर्ट दर्ज की गई — 3 रिपोर्ट होते ही पोस्ट स्वतः हट जाएगी',
+    'Report recorded — Post auto-deletes at 3 reports'
+  );
+  const reportErrMsg = useTranslatedText(
+    'अभी रिपोर्ट दर्ज नहीं हो सकी, कृपया दोबारा कोशिश करें।',
+    'Could not submit report right now. Please try again.'
+  );
 
   const [userName, setUserName] = useState('');
   const [category, setCategory] = useState<string>('Love');
@@ -169,7 +206,9 @@ export const PublicWall: React.FC<PublicWallProps> = ({
     // RULE 1: Compulsory Original Declaration check
     if (!isOriginalDeclared) {
       setFormError(
-        'Post karne se pehle "Haan, ye mera khud ka original content hai" checkbox tick karna anivarya hai.'
+        isHinglishMode
+          ? 'Post karne se pehle "Haan, ye mera khud ka original content hai" checkbox tick karna anivarya hai.'
+          : declErrMsg
       );
       return;
     }
@@ -223,10 +262,16 @@ export const PublicWall: React.FC<PublicWallProps> = ({
       setIsOriginalDeclared(false);
       setActiveTab('global');
       setSuccessMessage(
-        'Aapki original shayari Auto-Filter pass karke turant LIVE ho gayi hai aur Pasandida me bhi save ho gayi hai ❤️'
+        isHinglishMode
+          ? 'Aapki original shayari Auto-Filter pass karke turant LIVE ho gayi hai aur Pasandida me bhi save ho gayi hai ❤️'
+          : autoLiveSuccessMsg
       );
     } catch {
-      setFormError('Shayari LIVE karte samay takniki samasya aayi. Kripya dobara koshish karein.');
+      setFormError(
+        isHinglishMode
+          ? 'Shayari LIVE karte samay takniki samasya aayi. Kripya dobara koshish karein.'
+          : publishErrMsg
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -247,7 +292,11 @@ export const PublicWall: React.FC<PublicWallProps> = ({
     const currentVisitorId = getOrCreateLocalUserId();
     const isOwner = Boolean(currentVisitorId && item.userId === currentVisitorId);
     if (!isOwner && !adminModerator) {
-      setFormError('Sirf wahi vyakti ya Admin is shayari ko delete kar sakta hai.');
+      setFormError(
+        isHinglishMode
+          ? 'Sirf wahi vyakti ya Admin is shayari ko delete kar sakta hai.'
+          : deleteUnauthorizedMsg
+      );
       return;
     }
 
@@ -259,9 +308,13 @@ export const PublicWall: React.FC<PublicWallProps> = ({
         await deleteGlobalShayariAsAuthor(item.id);
       }
       onDeleteCustomShayari(item.id);
-      showToastNotice('Post deleted');
+      showToastNotice(isHinglishMode ? 'Post deleted' : deletedToastMsg);
     } catch {
-      setFormError('Shayari delete nahi ho saki. Kripya dobara koshish karein.');
+      setFormError(
+        isHinglishMode
+          ? 'Shayari delete nahi ho saki. Kripya dobara koshish karein.'
+          : deleteErrMsg
+      );
     } finally {
       setDeletingIds((prev) => {
         const next = { ...prev };
@@ -284,13 +337,17 @@ export const PublicWall: React.FC<PublicWallProps> = ({
           setDeletedSeedIds(getDeletedSeedIds());
           onDeleteCustomShayari(item.id);
           showToastNotice(
-            adminModerator
-              ? 'Admin 1-Report Power: Post turant Auto-Delete kar di gayi!'
-              : '3 Reports complete — Post turant Auto-Delete kar di gayi!'
+            isHinglishMode
+              ? adminModerator
+                ? 'Admin 1-Report Power: Post turant Auto-Delete kar di gayi!'
+                : '3 Reports complete — Post turant Auto-Delete kar di gayi!'
+              : reportAutoDeletedMsg
           );
         } else {
           showToastNotice(
-            `Report darj (${res.reportCount}/3) — 3 Report aate hi post turant Auto-Delete ho jayegi`
+            isHinglishMode
+              ? `Report darj (${res.reportCount}/3) — 3 Report aate hi post turant Auto-Delete ho jayegi`
+              : `${reportRecordedMsg} (${res.reportCount}/3)`
           );
         }
         return;
@@ -300,17 +357,25 @@ export const PublicWall: React.FC<PublicWallProps> = ({
       if (res.deleted) {
         onDeleteCustomShayari(item.id);
         showToastNotice(
-          adminModerator
-            ? 'Admin 1-Report Power: Post turant Auto-Delete kar di gayi!'
-            : '3 Reports complete — Post turant Auto-Delete kar di gayi!'
+          isHinglishMode
+            ? adminModerator
+              ? 'Admin 1-Report Power: Post turant Auto-Delete kar di gayi!'
+              : '3 Reports complete — Post turant Auto-Delete kar di gayi!'
+            : reportAutoDeletedMsg
         );
       } else {
         showToastNotice(
-          `Report darj (${res.reportCount}/3) — 3 Report aate hi post turant Auto-Delete ho jayegi`
+          isHinglishMode
+            ? `Report darj (${res.reportCount}/3) — 3 Report aate hi post turant Auto-Delete ho jayegi`
+            : `${reportRecordedMsg} (${res.reportCount}/3)`
         );
       }
     } catch {
-      showToastNotice('Abhi report nahi ho saki, kripya dobara koshish karein.');
+      showToastNotice(
+        isHinglishMode
+          ? 'Abhi report nahi ho saki, kripya dobara koshish karein.'
+          : reportErrMsg
+      );
     } finally {
       setReportingIds((prev) => {
         const next = { ...prev };
@@ -346,10 +411,18 @@ export const PublicWall: React.FC<PublicWallProps> = ({
           <Pencil className="w-8 h-8 text-[#d94f70]" />
         </div>
         <h2 className="font-rozha text-[26px] sm:text-[32px] font-bold text-[#d94f70] leading-[1.45] break-words">
-          {writeHeading} - <span className="zq-feelings-logo">ZQ FEELINGS</span>
+          {isHinglishMode ? 'Apni Shayari Likhein' : writeHeading} -{' '}
+          <span className="zq-feelings-logo">ZQ FEELINGS</span>
         </h2>
         <p className="text-[15px] text-slate-600 font-semibold">
-          100% Original Shayari · Smart Auto-Filter · Zero Pending · Turant Auto-LIVE
+          {isHinglishMode ? (
+            '100% Original Shayari · Smart Auto-Filter · Zero Pending · Turant Auto-LIVE'
+          ) : (
+            <TranslatedText
+              text="100% मौलिक शायरी · स्मार्ट ऑटो-फ़िल्टर · तुरंत ऑटो-लाइव"
+              english="100% Original Shayari · Smart Auto-Filter · Zero Pending · Instant Auto-LIVE"
+            />
+          )}
         </p>
       </div>
 
@@ -376,11 +449,7 @@ export const PublicWall: React.FC<PublicWallProps> = ({
               onClick={onOpenFavorites}
               className="min-h-[50px] px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[17px] font-bold cursor-pointer transition-colors shrink-0"
             >
-              {isHinglishMode
-                ? `Pasandida (${favoritesCount}) Dekhein →`
-                : isEnglishMode
-                  ? `View Favorites (${favoritesCount}) →`
-                  : `Pasandida (${favoritesCount}) देखें →`}
+              {isHinglishMode ? `Pasandida (${favoritesCount}) Dekhein →` : `${ui.btnPasandida} (${favoritesCount}) →`}
             </button>
           </div>
         )}
@@ -390,17 +459,15 @@ export const PublicWall: React.FC<PublicWallProps> = ({
             {/* Field 1: Aapka Naam (Your Name) */}
             <div>
               <label className="block text-[20px] font-bold text-slate-900 mb-2.5">
-                {isHinglishMode ? 'Aapka Naam' : isEnglishMode ? 'Your Name' : 'Aapka Naam (Your Name)'}
+                {isHinglishMode ? (
+                  'Aapka Naam'
+                ) : (
+                  <TranslatedText text="आपका नाम" english="Your Name" />
+                )}
               </label>
               <input
                 type="text"
-                placeholder={
-                  isHinglishMode
-                    ? 'Apna naam likhein...'
-                    : isEnglishMode
-                      ? 'Enter your name...'
-                      : 'अपना नाम लिखें...'
-                }
+                placeholder={isHinglishMode ? 'Apna naam likhein...' : yourNamePlaceholder}
                 value={userName}
                 onChange={(e) => {
                   setUserName(e.target.value);
@@ -414,7 +481,11 @@ export const PublicWall: React.FC<PublicWallProps> = ({
             {/* Field 2: Shayari Category */}
             <div>
               <label className="block text-[20px] font-bold text-slate-900 mb-2.5">
-                Shayari Category
+                {isHinglishMode ? (
+                  'Shayari Category'
+                ) : (
+                  <TranslatedText text="शायरी श्रेणी" english="Shayari Category" />
+                )}
               </label>
               <select
                 value={category}
@@ -423,7 +494,7 @@ export const PublicWall: React.FC<PublicWallProps> = ({
               >
                 {SHAYARI_CATEGORIES.map((cat) => (
                   <option key={cat.value} value={cat.value}>
-                    {cat.icon} {cat.value}
+                    {cat.icon} {isHinglishMode ? cat.value : <TranslatedText text={cat.labelHi} english={cat.labelEn} />}
                   </option>
                 ))}
               </select>
@@ -434,7 +505,11 @@ export const PublicWall: React.FC<PublicWallProps> = ({
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
               <label className="block text-[20px] font-bold text-slate-900">
-                Apni Shayari Yahan Likhein
+                {isHinglishMode ? (
+                  'Apni Shayari Yahan Likhein'
+                ) : (
+                  <TranslatedText text="अपनी शायरी यहाँ लिखें" english="Write Your Shayari Here" />
+                )}
               </label>
               <div className="flex items-center gap-3 text-[14px] sm:text-[15px] font-bold">
                 <span
@@ -446,7 +521,9 @@ export const PublicWall: React.FC<PublicWallProps> = ({
                         : 'text-emerald-700'
                   }
                 >
-                  Words: {liveWordCount} (Min {AUTO_FILTER_MIN_WORDS})
+                  {isHinglishMode ? 'Words' : <TranslatedText text="शब्द" english="Words" />}:{' '}
+                  {liveWordCount} ({isHinglishMode ? 'Min' : <TranslatedText text="न्यूनतम" english="Min" />}{' '}
+                  {AUTO_FILTER_MIN_WORDS})
                 </span>
                 <span className="text-slate-300">·</span>
                 <span className="text-slate-500">
@@ -459,9 +536,7 @@ export const PublicWall: React.FC<PublicWallProps> = ({
               placeholder={
                 isHinglishMode
                   ? 'Apni 100% original dil chhu lene wali shayari yahan likhein (kam se kam 10 words, bina kisi link ya copy-paste ke)...'
-                  : isEnglishMode
-                    ? 'Write your 100% original heartfelt shayari here (minimum 10 words, no links or copy-paste)...'
-                    : 'अपनी 100% मौलिक दिल छू लेने वाली शायरी यहाँ लिखें (कम से कम 10 शब्द, बिना किसी लिंक या कॉपी-पेस्ट के)...'
+                  : textareaPlaceholder
               }
               value={shayariText}
               onChange={(e) => {
@@ -477,7 +552,11 @@ export const PublicWall: React.FC<PublicWallProps> = ({
           {/* Field 4: Mood Emoji Selector */}
           <div>
             <label className="block text-[20px] font-bold text-slate-900 mb-3">
-              {isHinglishMode ? 'Mood Emoji chunein:' : isEnglishMode ? 'Select Mood Emoji:' : 'Mood Emoji चुनें:'}{' '}
+              {isHinglishMode ? (
+                'Mood Emoji chunein:'
+              ) : (
+                <TranslatedText text="मूड इमोजी चुनें:" english="Select Mood Emoji:" />
+              )}{' '}
               <span className="text-2xl ml-1 align-middle">{moodEmoji}</span>
             </label>
             <div className="flex flex-wrap items-center gap-3">
@@ -522,22 +601,43 @@ export const PublicWall: React.FC<PublicWallProps> = ({
               {isSubmitting ? (
                 <>
                   <Loader2 className="w-5 h-5 animate-spin shrink-0" />
-                  <span>Auto-Filter Checking &amp; Going LIVE...</span>
+                  <span>
+                    {isHinglishMode ? (
+                      'Auto-Filter Checking & Going LIVE...'
+                    ) : (
+                      <TranslatedText
+                        text="ऑटो-फ़िल्टर जांच और लाइव हो रहा है..."
+                        english="Auto-Filter Checking & Going LIVE..."
+                      />
+                    )}
+                  </span>
                 </>
               ) : (
                 <>
                   <Heart className="w-5 h-5 fill-white text-white shrink-0" />
-                  <span>Post Shayari (Instant Auto-LIVE)</span>
+                  <span>
+                    {isHinglishMode ? (
+                      'Post Shayari (Instant Auto-LIVE)'
+                    ) : (
+                      <TranslatedText
+                        text="शायरी पोस्ट करें (तुरंत ऑटो-लाइव)"
+                        english="Post Shayari (Instant Auto-LIVE)"
+                      />
+                    )}
+                  </span>
                 </>
               )}
             </button>
             {!isOriginalDeclared && (
               <p className="text-[13px] font-semibold text-slate-600">
-                {isHinglishMode
-                  ? '* Post LIVE karne ke liye upar diya gaya Original Content box tick karna zaroori hai.'
-                  : isEnglishMode
-                    ? '* Checking the Original Content box above is required before posting LIVE.'
-                    : '* पोस्ट LIVE करने के लिए ऊपर दिया गया Original Content बॉक्स टिक करना अनिवार्य है।'}
+                {isHinglishMode ? (
+                  '* Post LIVE karne ke liye upar diya gaya Original Content box tick karna zaroori hai.'
+                ) : (
+                  <TranslatedText
+                    text="* पोस्ट लाइव करने के लिए ऊपर दिया गया मौलिक सामग्री बॉक्स टिक करना अनिवार्य है।"
+                    english="* Checking the Original Content box above is required before posting LIVE."
+                  />
+                )}
               </p>
             )}
           </div>
@@ -548,11 +648,17 @@ export const PublicWall: React.FC<PublicWallProps> = ({
       <section className="space-y-6 pt-2">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-[#ffe4e8] pb-4">
           <h2 className="font-rozha text-[26px] font-bold text-[#d94f70] leading-[1.45] break-words py-1">
-            {isHinglishMode
-              ? '✍️ Readers Ki Original Shayariyan (Auto-LIVE Feed)'
-              : isEnglishMode
-                ? '✍️ Original Reader Shayaris (Auto-LIVE Feed)'
-                : '✍️ पाठकों की मौलिक शायरियाँ (Auto-LIVE Feed)'}
+            {isHinglishMode ? (
+              '✍️ Readers Ki Original Shayariyan (Auto-LIVE Feed)'
+            ) : (
+              <>
+                ✍️{' '}
+                <TranslatedText
+                  text="पाठकों की मौलिक शायरियाँ (ऑटो-लाइव फ़ीड)"
+                  english="Original Reader Shayaris (Auto-LIVE Feed)"
+                />
+              </>
+            )}
           </h2>
           <button
             type="button"
@@ -561,9 +667,7 @@ export const PublicWall: React.FC<PublicWallProps> = ({
           >
             {isHinglishMode
               ? `Sabhi Pasandida (${favoritesCount}) Dekhein →`
-              : isEnglishMode
-                ? `View All Favorites (${favoritesCount}) →`
-                : `सभी Pasandida (${favoritesCount}) देखें →`}
+              : `${ui.btnPasandida} (${favoritesCount}) →`}
           </button>
         </div>
 
@@ -579,7 +683,14 @@ export const PublicWall: React.FC<PublicWallProps> = ({
             }`}
           >
             <UserCheck className="w-5 h-5 shrink-0" />
-            <span>Meri Shayari ({myApprovedShayaris.length})</span>
+            <span>
+              {isHinglishMode ? (
+                'Meri Shayari'
+              ) : (
+                <TranslatedText text="मेरी शायरी" english="My Shayari" />
+              )}{' '}
+              ({myApprovedShayaris.length})
+            </span>
           </button>
 
           <button
@@ -592,7 +703,14 @@ export const PublicWall: React.FC<PublicWallProps> = ({
             }`}
           >
             <Globe className="w-5 h-5 shrink-0" />
-            <span>Sabki Shayari (Auto-LIVE) ({combinedCommunityShayaris.length})</span>
+            <span>
+              {isHinglishMode ? (
+                'Sabki Shayari (Auto-LIVE)'
+              ) : (
+                <TranslatedText text="सबकी शायरी (ऑटो-लाइव)" english="Everyone's Shayari (Auto-LIVE)" />
+              )}{' '}
+              ({combinedCommunityShayaris.length})
+            </span>
           </button>
         </div>
 
@@ -601,7 +719,14 @@ export const PublicWall: React.FC<PublicWallProps> = ({
           <div className="py-14 text-center bg-[#fff8f9] rounded-3xl border border-[#ffe4e8] p-6">
             <Loader2 className="w-8 h-8 text-[#d94f70] animate-spin mx-auto mb-3" />
             <p className="text-[19px] font-bold text-slate-700">
-              Global Shayariyan load ho rahi hain...
+              {isHinglishMode ? (
+                'Global Shayariyan load ho rahi hain...'
+              ) : (
+                <TranslatedText
+                  text="वैश्विक शायरियाँ लोड हो रही हैं..."
+                  english="Loading global shayaris..."
+                />
+              )}
             </p>
           </div>
         ) : displayedShayaris.length > 0 ? (
@@ -618,7 +743,7 @@ export const PublicWall: React.FC<PublicWallProps> = ({
                   currentLanguage={item.language || 'hindi'}
                   onlyCopyAndWhatsapp={true}
                   authorDisplayName={item.author}
-                  timeAgoLabel={formatTimeAgo(item.createdAtMillis, nowTick)}
+                  timeAgoLabel={formatTimeAgo(item.createdAtMillis, nowTick, activeLanguageOption?.apiCode || 'en')}
                   canDelete={canDelete}
                   isDeleting={Boolean(deletingIds[item.id])}
                   showDeleteLabel={activeTab === 'mine' || adminModerator}
@@ -636,12 +761,33 @@ export const PublicWall: React.FC<PublicWallProps> = ({
         ) : (
           <div className="py-12 text-center bg-[#fff8f9] rounded-3xl border border-[#ffe4e8] p-7 space-y-2">
             <p className="text-[20px] font-bold text-slate-800">
-              {activeTab === 'mine'
-                ? 'Aapne abhi tak koi shayari nahi likhi hai ✍️'
-                : 'Abhi koi Global Shayari nahi hai — pehli original shayari aap likhein! ❤️'}
+              {activeTab === 'mine' ? (
+                isHinglishMode ? (
+                  'Aapne abhi tak koi shayari nahi likhi hai ✍️'
+                ) : (
+                  <TranslatedText
+                    text="आपने अभी तक कोई शायरी नहीं लिखी है ✍️"
+                    english="You haven't written any shayari yet ✍️"
+                  />
+                )
+              ) : isHinglishMode ? (
+                'Abhi koi Global Shayari nahi hai — pehli original shayari aap likhein! ❤️'
+              ) : (
+                <TranslatedText
+                  text="अभी कोई ग्लोबल शायरी नहीं है — पहली मौलिक शायरी आप लिखें! ❤️"
+                  english="No global shayaris yet — be the first to write an original shayari! ❤️"
+                />
+              )}
             </p>
             <p className="text-[17px] text-slate-600">
-              Upar form me kam se kam 10 shabdon me apni 100% original shayari likhkar Post karein — turant LIVE dikhegi.
+              {isHinglishMode ? (
+                'Upar form me kam se kam 10 shabdon me apni 100% original shayari likhkar Post karein — turant LIVE dikhegi.'
+              ) : (
+                <TranslatedText
+                  text="ऊपर दिए फ़ॉर्म में कम से कम 10 शब्दों में अपनी 100% मौलिक शायरी लिखकर पोस्ट करें — तुरंत लाइव दिखेगी।"
+                  english="Write your 100% original shayari (at least 10 words) in the form above and post — it will appear LIVE immediately."
+                />
+              )}
             </p>
           </div>
         )}

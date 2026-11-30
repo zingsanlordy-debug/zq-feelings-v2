@@ -44,22 +44,78 @@ export function normalizeCustomOrigin(raw) {
   }
 }
 
-export function formatTopicSeoTitle(topic) {
+export function formatTopicSeoTitle(topic, langMeta) {
   const cleanTopic = String(topic || '').trim();
   if (!cleanTopic) return HOME_SEO_TITLE;
+  if (langMeta && langMeta.code !== 'hi') {
+    const hasInLang = /\bin\s+[a-z]/i.test(cleanTopic);
+    const base = hasInLang ? cleanTopic : `${cleanTopic} in ${langMeta.englishName}`;
+    return `${base} - Best ${langMeta.nativeLabel} Wishes & Poetry | ZQ Feelings`;
+  }
+  if (/\bshayari$/i.test(cleanTopic)) {
+    return `${cleanTopic} in Hindi - Best ${cleanTopic} & Wishes | ZQ Feelings`;
+  }
   return `${cleanTopic} Shayari in Hindi - Best ${cleanTopic} Shayari & Wishes | ZQ Feelings`;
 }
 
-export function formatTopicSeoDescription(topic) {
+export function formatTopicSeoDescription(topic, langMeta) {
   const cleanTopic = String(topic || '').trim();
   if (!cleanTopic) {
     return HOME_SEO_DESCRIPTION;
   }
-  const baseDesc = `Best ${cleanTopic} Shayari. Heart Touching 2 Line Shayari, Wishes & Status collection on Dil Ki Awaaz.`;
+  const baseDesc =
+    langMeta && langMeta.code !== 'hi'
+      ? `Best ${cleanTopic} (${langMeta.nativeLabel}). Heart Touching 2 Line Shayari, Wishes & Status collection in ${langMeta.englishName} on Dil Ki Awaaz.`
+      : `Best ${cleanTopic} Shayari. Heart Touching 2 Line Shayari, Wishes & Status collection on Dil Ki Awaaz.`;
   if (baseDesc.length > 200) {
     return baseDesc.slice(0, 197) + '...';
   }
   return baseDesc;
+}
+
+const SSR_OG_LOCALE_BY_LANG = {
+  hi: 'hi_IN',
+  'hi-Latn': 'hi_IN',
+  'hi-latn': 'hi_IN',
+  'en-US': 'en_US',
+  'en-GB': 'en_GB',
+  ta: 'ta_IN',
+  te: 'te_IN',
+  kn: 'kn_IN',
+  ml: 'ml_IN',
+  mr: 'mr_IN',
+  gu: 'gu_IN',
+  bn: 'bn_IN',
+  pa: 'pa_IN',
+  or: 'or_IN',
+  as: 'as_IN',
+  ur: 'ur_PK',
+  bho: 'hi_IN',
+  bgc: 'hi_IN',
+  ne: 'ne_NP',
+  es: 'es_ES',
+  pt: 'pt_BR',
+  fr: 'fr_FR',
+  de: 'de_DE',
+  it: 'it_IT',
+  ja: 'ja_JP',
+  ko: 'ko_KR',
+  ar: 'ar_AR',
+  th: 'th_TH',
+  tl: 'tl_PH',
+  ru: 'ru_RU',
+  'zh-CN': 'zh_CN',
+  id: 'id_ID',
+  tr: 'tr_TR',
+  vi: 'vi_VN',
+  nl: 'nl_NL',
+  pl: 'pl_PL',
+  fa: 'fa_IR'
+};
+
+function getSsrOgLocale(langCode) {
+  if (!langCode) return 'hi_IN';
+  return SSR_OG_LOCALE_BY_LANG[langCode] || SSR_OG_LOCALE_BY_LANG[String(langCode).toLowerCase()] || 'hi_IN';
 }
 
 function buildPaginatedCleanPath(baseCanonicalPath, page) {
@@ -134,81 +190,20 @@ const SSR_HOLIDAY_35 = {
   diwali: { id: 'diwali', name: 'Diwali', shortName: 'Diwali', hindiName: 'दीपावली', dateLabel: '8 November', count: 125 }
 };
 
+import { SSR_DIWALI_35_SEO, SSR_CHRISTMAS_35_SEO, SSR_NEW_YEAR_35_SEO } from './holiday35SeoData.mjs';
+
 function getSsrDiwali35Seo(code) {
-  if (code === 'ja') {
-    return {
-      title: "2026年ディワリのお祝いメッセージとシャヤリ集 | ZQ Feelings",
-      description: "2026年の最高のディワリお祝いシャヤリとメッセージ集。ラクシュミプージャやダンテラスの温かい祈りをワンタップでコピーしてWhatsAppでシェアしよう。"
-    };
-  }
-  if (code === 'ar') {
-    return {
-      title: "أفضل تهاني عيد ديوالي 2026 - رسائل وأشعار ديوالي | ZQ Feelings",
-      description: "أفضل تهاني عيد ديوالي وديوالي شاياري لعام 2026. اكتشف أروع رسائل لاكشمي بوجا ودارتيراس مع نسخ ومشاركة مباشرة على واتساب لتشارك الفرحة مع أحبابك."
-    };
-  }
-  if (code === 'ko') {
-    return {
-      title: "125 Best Diwali Wishes in Korean 2026 | ZQ Feelings",
-      description: "Read 100+ Happy Diwali Wishes, Dhanteras, Lakshmi Puja and Bhai Dooj greetings in Korean. Copy and share on WhatsApp."
-    };
-  }
-  if (code === 'ne') {
-    return {
-      title: "125 Best Diwali Wishes in Nepali 2026 | ZQ Feelings",
-      description: "Read 100+ Happy Diwali Wishes, Dhanteras, Lakshmi Puja and Bhai Dooj greetings in Nepali. Copy and share on WhatsApp. Diwali 8 Nov 2026."
-    };
-  }
-  if (code === 'hi') {
-    return {
-      title: "125+ Best Diwali Shayari 2026 in Hindi - Happy Diwali Shayari | ZQ Feelings",
-      description: "Best Happy Diwali Shayari, Diwali Wishes, Deepavali Shayari in Hindi - Dil Ki Awaz"
-    };
-  }
-  if (code === 'en-US') {
-    return {
-      title: "125 Best Diwali Wishes in English 2026 - Deepawali Quotes, Dhanteras & Bhai Dooj | ZQ Feelings",
-      description: "100+ Best Happy Diwali Wishes 2026 in English, Dhanteras, Lakshmi Puja, Bhai Dooj quotes & greetings for family & friends. Copy & share on WhatsApp. Diwali 8 Nov 2026."
-    };
-  }
-  if (code === 'hi-Latn') {
-    return {
-      title: "125 Best Diwali Wishes in Hinglish 2026 - Happy Diwali, Dhanteras, Bhai Dooj | ZQ Feelings",
-      description: "100+ Best Happy Diwali Wishes 2026 in Hinglish for WhatsApp & Instagram. Dhanteras, Lakshmi Puja & Bhai Dooj status for family & friends."
-    };
-  }
-  const langObj = SSR_VALENTINE_LANGS.find((l) => l.code === code) || SSR_VALENTINE_LANGS[0];
-  return {
-    title: `125 Best Diwali Wishes in ${langObj.englishName} 2026 | ZQ Feelings`,
-    description: `Read 100+ Happy Diwali Wishes, Dhanteras, Lakshmi Puja and Bhai Dooj greetings in ${langObj.englishName}. Copy and share on WhatsApp. Diwali 8 Nov 2026.`
-  };
+  return SSR_DIWALI_35_SEO[code] || SSR_DIWALI_35_SEO['en-US'] || SSR_DIWALI_35_SEO['hi'];
 }
 
 function getSsrChristmas35Seo(code) {
-  if (code === 'hi') {
-    return {
-      title: "125 क्रिसमस शायरी 2027 - हैप्पी क्रिसमस डे विशेज शायरी | ZQ Feelings",
-      description: "125+ सर्वश्रेष्ठ क्रिसमस शायरी 2027। मेरी क्रिसमस विशेज, सांता क्लॉस कोट्स और यीशु मसीह संदेश 1-क्लिक में कॉपी और व्हाट्सएप पर शेयर करें。"
-    };
-  }
-  if (code === 'hi-Latn') {
-    return {
-      title: "125 Christmas Shayari 2027 in Hinglish - Happy Christmas Day Wishes | ZQ Feelings",
-      description: "100+ Best Merry Christmas Wishes 2027 in Hinglish, Santa Claus quotes & greetings for family & friends. Copy & share on WhatsApp. Christmas 25 Dec 2027."
-    };
-  }
-  if (code === 'en-US') {
-    return {
-      title: "125 Best Christmas Wishes & Shayari 2027 in English - Merry Christmas Quotes | ZQ Feelings",
-      description: "100+ Best Merry Christmas Wishes 2027 in English, Santa Claus quotes & greetings for family & friends. Copy & share on WhatsApp. Christmas 25 Dec 2027."
-    };
-  }
-  const langObj = SSR_VALENTINE_LANGS.find((l) => l.code === code) || SSR_VALENTINE_LANGS[0];
-  const engName = langObj.englishName;
-  return {
-    title: `125 Best Christmas Wishes & Shayari 2027 in ${engName} - Merry Christmas Quotes | ZQ Feelings`,
-    description: `100+ Best Merry Christmas Wishes 2027 in ${engName}, Santa Claus quotes & greetings for family & friends. Copy & share on WhatsApp. Christmas 25 Dec 2027.`
-  };
+  return SSR_CHRISTMAS_35_SEO[code] || SSR_CHRISTMAS_35_SEO['en-US'] || SSR_CHRISTMAS_35_SEO['hi'];
+}
+
+function getSsrNewYear35Seo(code) {
+  return Object.prototype.hasOwnProperty.call(SSR_NEW_YEAR_35_SEO, code)
+    ? SSR_NEW_YEAR_35_SEO[code]
+    : null;
 }
 
 export const SSR_VALENTINE_DAYS = [
@@ -1128,8 +1123,11 @@ export function resolveServerSeoMeta(rawPathname) {
       const valDayTopic = pg >= 2 ? `${valDayBaseTopic} - Page ${pg}` : valDayBaseTopic;
 
       return {
-        title: formatTopicSeoTitle(valDayTopic),
-        description: formatTopicSeoDescription(valDayTopic),
+        title: formatTopicSeoTitle(valDayTopic, hasCustomLang ? langMeta : undefined),
+        description: formatTopicSeoDescription(valDayTopic, hasCustomLang ? langMeta : undefined),
+        h1: hasCustomLang
+          ? `${dayMeta.shortName} Shayari in ${langMeta.englishName}`
+          : `${dayMeta.shortName} Shayari`,
         canonicalPath,
         valentineBasePath: basePath,
         valentinePageSuffix,
@@ -1151,8 +1149,11 @@ export function resolveServerSeoMeta(rawPathname) {
       ? `Valentine Week Shayari in ${langMeta.englishName}`
       : 'Valentine Week Shayari';
     return {
-      title: formatTopicSeoTitle(valHubTopic),
-      description: formatTopicSeoDescription(valHubTopic),
+      title: formatTopicSeoTitle(valHubTopic, hasCustomLang ? langMeta : undefined),
+      description: formatTopicSeoDescription(valHubTopic, hasCustomLang ? langMeta : undefined),
+      h1: hasCustomLang
+        ? `Valentine Week Special in ${langMeta.englishName} - 15 Days - 600 Shayari`
+        : 'Valentine Week Special - 7 Feb to 21 Feb - 15 Days - 600 Shayari',
       canonicalPath: canonicalHubPath,
       valentineBasePath: baseHubPath,
       langCode: langMeta?.hreflang || 'hi',
@@ -1245,8 +1246,11 @@ export function resolveServerSeoMeta(rawPathname) {
     const feelHubTopic = pg >= 2 ? `${feelHubBaseTopic} - Page ${pg}` : feelHubBaseTopic;
 
     return {
-      title: formatTopicSeoTitle(feelHubTopic),
-      description: formatTopicSeoDescription(feelHubTopic),
+      title: formatTopicSeoTitle(feelHubTopic, hasCustomLang ? langMeta : undefined),
+      description: formatTopicSeoDescription(feelHubTopic, hasCustomLang ? langMeta : undefined),
+      h1: hasCustomLang
+        ? `Feelings Shayari in ${langMeta.englishName} (${langMeta.nativeLabel})`
+        : 'Feeling Shayari - Love, Sad, Attitude, Dosti',
       canonicalPath: canonicalHubPath,
       valentineBasePath: baseHubPath,
       valentinePageSuffix: pageSuffix,
@@ -1273,8 +1277,9 @@ export function resolveServerSeoMeta(rawPathname) {
     const maafiTopic = pg >= 2 ? `${maafiBaseTopic} - Page ${pg}` : maafiBaseTopic;
 
     return {
-      title: formatTopicSeoTitle(maafiTopic),
-      description: formatTopicSeoDescription(maafiTopic),
+      title: formatTopicSeoTitle(maafiTopic, hasCustomLang ? langMeta : undefined),
+      description: formatTopicSeoDescription(maafiTopic, hasCustomLang ? langMeta : undefined),
+      h1: hasCustomLang ? `${m.englishTitle} Shayari in ${langMeta.englishName}` : `${m.englishTitle} Shayari`,
       canonicalPath,
       valentineBasePath: hindiBase,
       valentinePageSuffix: pageSuffix,
@@ -1302,14 +1307,16 @@ export function resolveServerSeoMeta(rawPathname) {
     let title = '';
     let description = '';
     let h1 = '';
-    let faqs = catSeo?.faqs;
+    let faqs = hasCustomLang ? undefined : catSeo?.faqs;
 
     if (hasCustomLang) {
       const feelBaseTopic = `${feelDisplayName} in ${langMeta.englishName}`;
       const feelTopic = pg >= 2 ? `${feelBaseTopic} - Page ${pg}` : feelBaseTopic;
-      title = formatTopicSeoTitle(feelTopic);
-      description = formatTopicSeoDescription(feelTopic);
-      h1 = `${feelDisplayName} in ${langMeta.englishName}`;
+      title = formatTopicSeoTitle(feelTopic, langMeta);
+      description = formatTopicSeoDescription(feelTopic, langMeta);
+      h1 = pg >= 2
+        ? `${feelDisplayName} in ${langMeta.englishName} - Page ${pg}`
+        : `${feelDisplayName} in ${langMeta.englishName}`;
     } else if (catSeo) {
       title = pg >= 2 ? `${catSeo.seoTitle.replace(/\s*\|\s*ZQ Feelings.*$/, '')} - Page ${pg} | ZQ Feelings` : catSeo.seoTitle;
       description = pg >= 2 ? `${catSeo.metaDescription} (Page ${pg})` : catSeo.metaDescription;
@@ -1409,6 +1416,41 @@ export function resolveServerSeoMeta(rawPathname) {
       };
     }
 
+    if (holidayId === 'new-year') {
+      const nSeo = getSsrNewYear35Seo(langMeta.code);
+      if (nSeo) {
+        const iso = langMeta.isoPrefix || 'hi';
+        const hindiBasePath = `/hi/new-year-shayari`;
+        const langBasePath = `/${iso}/new-year-shayari`;
+        const canonicalPath = pg >= 2 ? `${langBasePath}/page/${pg}` : langBasePath;
+        const pageSuffix = pg >= 2 ? `/page/${pg}` : undefined;
+        const title =
+          pg >= 2
+            ? `${nSeo.title.replace(/\s*\|\s*ZQ Feelings.*$/, '')} - Page ${pg} | ZQ Feelings`
+            : nSeo.title;
+        const description = pg >= 2 ? `${nSeo.description} (Page ${pg})` : nSeo.description;
+        const h1 = pg >= 2 ? `${nSeo.h1} - Page ${pg}` : nSeo.h1;
+
+        return {
+          title,
+          description,
+          h1,
+          canonicalPath,
+          hreflangPrefixSlug: 'new-year-shayari',
+          valentinePageSuffix: pageSuffix,
+          langCode: langMeta.hreflang,
+          robots: 'index, follow',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Festival Shayari', path: '/festival-shayari' },
+            { name: 'New Year Wishes 2027', path: hindiBasePath },
+            ...(hasCustomLang ? [{ name: langMeta.englishName, path: langBasePath }] : []),
+            ...(pg >= 2 ? [{ name: `Page ${pg}`, path: canonicalPath }] : [])
+          ]
+        };
+      }
+    }
+
     const hindiBasePath = `/hi/${holidayId}-shayari`;
     const langBasePath = `/${langMeta.isoPrefix}/${holidayId}-shayari`;
     const canonicalPath = pg >= 2 ? `${langBasePath}/page/${pg}` : langBasePath;
@@ -1419,8 +1461,11 @@ export function resolveServerSeoMeta(rawPathname) {
     const holTopic = pg >= 2 ? `${holBaseTopic} - Page ${pg}` : holBaseTopic;
 
     return {
-      title: formatTopicSeoTitle(holTopic),
-      description: formatTopicSeoDescription(holTopic),
+      title: formatTopicSeoTitle(holTopic, hasCustomLang ? langMeta : undefined),
+      description: formatTopicSeoDescription(holTopic, hasCustomLang ? langMeta : undefined),
+      h1: hasCustomLang
+        ? `${holMeta.name} Shayari in ${langMeta.englishName} (${holMeta.dateLabel})`
+        : `${holMeta.name} Shayari (${holMeta.dateLabel})`,
       canonicalPath,
       hreflangPrefixSlug: `${holidayId}-shayari`,
       valentinePageSuffix: pageSuffix,
@@ -1796,7 +1841,7 @@ export function renderSsrMetaHtml(
     name: SITE_NAME_FULL,
     alternateName: ['ZQ Feelings', 'Dil Ki Awaaz'],
     url: `${siteOrigin}/`,
-    inLanguage: 'hi'
+    inLanguage: meta.langCode || 'hi'
   });
 
   const graphNodes = [
@@ -1861,12 +1906,77 @@ export function renderSsrMetaHtml(
     '@graph': graphNodes
   });
 
+  const SSR_NAV_LABELS = {
+    hi: { feelings: 'फीलिंग्स शायरी', festival: 'त्यौहार शायरी', valentine: 'वैलेंटाइन वीक', months: '12 महीने स्पेशल' },
+    'hi-Latn': { feelings: 'Feelings Shayari', festival: 'Festival Shayari', valentine: 'Valentine Week', months: '12 Months Special' },
+    'en-US': { feelings: 'Feelings Poetry', festival: 'Festival Wishes', valentine: 'Valentine Week', months: '12 Months Special' },
+    'en-GB': { feelings: 'Feelings Poetry', festival: 'Festival Wishes', valentine: 'Valentine Week', months: '12 Months Special' },
+    ta: { feelings: 'உணர்வுகள் கவிதை', festival: 'பண்டிகை வாழ்த்துக்கள்', valentine: 'காதலர் வாரம்', months: '12 மாத சிறப்பு' },
+    te: { feelings: 'భావాల కవితలు', festival: 'పండుగ శుభాకాంక్షలు', valentine: 'ప్రేమికుల వారం', months: '12 నెలల ప్రత్యేకం' },
+    kn: { feelings: 'ಭಾವನೆಗಳ ಕವಿತೆ', festival: 'ಹಬ್ಬದ ಶುಭಾಶಯಗಳು', valentine: 'ಪ್ರೇಮಿಗಳ ವಾರ', months: '12 ತಿಂಗಳ ವಿಶೇಷ' },
+    ml: { feelings: 'വികാരങ്ങളുടെ കവിത', festival: 'ഉത്സവ ആശംസകൾ', valentine: 'പ്രണയ വാരം', months: '12 മാസ പ്രത്യേകത' },
+    mr: { feelings: 'भावना शायरी', festival: 'सण शुभेच्छा', valentine: 'व्हॅलेंटाईन वीक', months: '12 महिने स्पेशल' },
+    gu: { feelings: 'લાગણીઓ શાયરી', festival: 'તહેવાર શુભેચ્છાઓ', valentine: 'વેલેન્ટાઈન વીક', months: '12 મહિના સ્પેશિયल' },
+    bn: { feelings: 'অনুভূতির শায়রি', festival: 'উৎসবের শুভেচ্ছা', valentine: 'ভ্যালেন্টাইন সপ্তাহ', months: '১২ মাসের বিশেষ' },
+    pa: { feelings: 'ਭਾਵਨਾਵਾਂ ਸ਼ਾਇਰੀ', festival: 'ਤਿਉਹਾਰ ਵਧਾਈਆਂ', valentine: 'ਵੈਲੇਨਟਾਈਨ ਵੀਕ', months: '12 ਮਹੀਨੇ ਸਪੈਸ਼ਲ' },
+    or: { feelings: 'ଭାବନା ଶାୟରୀ', festival: 'ପର୍ବ ଶୁଭେଚ୍ଛା', valentine: 'ଭାଲେଣ୍ଟାଇନ୍ ସପ୍ତାହ', months: '୧୨ ମାସ ବିଶେଷ' },
+    as: { feelings: 'অনুভূতি শায়ৰী', festival: 'উৎসৱৰ শুভেচ্ছা', valentine: 'ভেলেণ্টাইন সপ্তাহ', months: '১২ মাহৰ বিশেষ' },
+    ur: { feelings: 'احساسات شاعری', festival: 'تہوار مبارکباد', valentine: 'ویلنٹائن ویک', months: '12 مہینے اسپیشل' },
+    bho: { feelings: 'फीलिंग्स शायरी', festival: 'त्यौहार शुभकामना', valentine: 'वैलेंटाइन वीक', months: '12 महीना स्पेशल' },
+    bgc: { feelings: 'फीलिंग्स शायरी', festival: 'त्यौहार शुभकामना', valentine: 'वैलेंटाइन वीक', months: '12 महीने स्पेशल' },
+    ne: { feelings: 'भावना शायरी', festival: 'चाडपर्व शुभकामना', valentine: 'भ्यालेन्टाइन सप्ताह', months: '१२ महिना विशेष' },
+    es: { feelings: 'Poemas y Sentimientos', festival: 'Mensajes Festivos', valentine: 'Semana de San Valentín', months: 'Especial 12 Meses' },
+    pt: { feelings: 'Poemas e Sentimentos', festival: 'Mensagens Festivas', valentine: 'Semana dos Namorados', months: 'Especial 12 Meses' },
+    fr: { feelings: 'Poèmes et Sentiments', festival: 'Vœux de Fêtes', valentine: 'Semaine Saint-Valentin', months: 'Spécial 12 Mois' },
+    de: { feelings: 'Gefühle & Gedichte', festival: 'Festtagsgrüße', valentine: 'Valentinswoche', months: '12 Monate Spezial' },
+    it: { feelings: 'Poesie e Sentimenti', festival: 'Auguri di Festa', valentine: 'Settimana di San Valentino', months: 'Speciale 12 Mesi' },
+    ja: { feelings: '想いと詩', festival: 'お祝いメッセージ', valentine: 'バレンタイン週間', months: '12ヶ月スペシャル' },
+    ko: { feelings: '감성 시와 글', festival: '명절 축하 인사', valentine: '발렌타인 위크', months: '12개월 스페셜' },
+    ar: { feelings: 'أشعار والمشاعر', festival: 'تهاني الأعياد', valentine: 'أسبوع الحب', months: 'خاص ١٢ شهراً' },
+    th: { feelings: 'บทกวีความรู้สึก', festival: 'คำอวยพรเทศกาล', valentine: 'สัปดาห์วาเลนไทน์', months: 'พิเศษ 12 เดือน' },
+    tl: { feelings: 'Tula ng Damdamin', festival: 'Pagbati sa Pista', valentine: 'Linggo ng mga Puso', months: 'Espesyal 12 Buwan' },
+    ru: { feelings: 'Стихи о чувствах', festival: 'Праздничные поздравления', valentine: 'Неделя влюблённых', months: '12 месяцев' },
+    'zh-CN': { feelings: '情感诗词', festival: '节日祝福', valentine: '情人节周', months: '12个月特辑' },
+    id: { feelings: 'Puisi Perasaan', festival: 'Ucapan Perayaan', valentine: 'Pekan Valentine', months: 'Spesial 12 Bulan' },
+    tr: { feelings: 'Duygusal Şiirler', festival: 'Bayram Mesajları', valentine: 'Sevgililer Haftası', months: '12 Ay Özel' },
+    vi: { feelings: 'Thơ Cảm Xúc', festival: 'Lời Chúc Lễ Hội', valentine: 'Tuần Lễ Tình Nhân', months: 'Đặc Biệt 12 Tháng' },
+    nl: { feelings: 'Gevoelens & Gedichten', festival: 'Feestgroeten', valentine: 'Valentijnsweek', months: '12 Maanden Speciaal' },
+    pl: { feelings: 'Wiersze o Uczuciach', festival: 'Życzenia Świąteczne', valentine: 'Tydzień Zakochanych', months: '12 Miesięcy Specjalne' },
+    fa: { feelings: 'شعر احساسات', festival: 'تبریک جشن‌ها', valentine: 'هفته عشق', months: 'ویژه ۱۲ ماه' }
+  };
+  const ssrLangObj = SSR_VALENTINE_LANGS.find((l) => l.code === meta.langCode) || SSR_VALENTINE_LANGS[0];
+  const ssrNavText = SSR_NAV_LABELS[ssrLangObj.code] || SSR_NAV_LABELS.hi;
+  const ssrFeelingsHref = ssrLangObj.code === 'hi' ? '/feelings-shayari' : `/feelings-shayari/${ssrLangObj.slug}`;
+  const ssrValentineHref = ssrLangObj.code === 'hi' ? '/valentine-week' : `/valentine-week/${ssrLangObj.slug}`;
+  const ssrFestivalHref = ssrLangObj.code === 'hi' ? '/festival-shayari' : `/${ssrLangObj.isoPrefix}/new-year-shayari`;
+
+  const safeOgLocale = escapeHtml(getSsrOgLocale(meta.langCode));
+  const ssrIsRtl = meta.langCode === 'ar' || meta.langCode === 'ur' || meta.langCode === 'fa';
+  const ssrHeading = escapeHtml(meta.h1 || meta.title);
+  const breadcrumbLinksHtml = (meta.breadcrumbs || [])
+    .map((crumb) => `<a href="${escapeHtml(crumb.path)}" style="color:#d94f70;text-decoration:none;font-weight:700">${escapeHtml(crumb.name)}</a>`)
+    .join(' &rsaquo; ');
+  const faqHtml =
+    meta.faqs && meta.faqs.length > 0
+      ? `<section style="margin-top:20px">${meta.faqs
+          .map(
+            (faq) =>
+              `<div style="margin-bottom:12px"><h2 style="font-size:17px;font-weight:700;color:#1e293b">${escapeHtml(faq.question)}</h2><p style="font-size:15px;color:#475569">${escapeHtml(faq.answer)}</p></div>`
+          )
+          .join('')}</section>`
+      : '';
+  const ssrRootShell = `<div id="root"><main data-ssr-seo="true" lang="${safeLang}" dir="${ssrIsRtl ? 'rtl' : 'ltr'}" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,sans-serif"><nav aria-label="Breadcrumb" style="font-size:14px;margin-bottom:12px">${breadcrumbLinksHtml}</nav><h1 style="font-size:26px;font-weight:800;color:#991B1B;margin-bottom:12px">${ssrHeading}</h1><p style="font-size:16px;line-height:1.65;color:#1e293b;margin-bottom:16px">${safeDesc}</p><div style="display:flex;flex-wrap:wrap;gap:12px;font-size:14px;font-weight:700"><a href="/" style="color:#d94f70">ZQ Feelings - Dil Ki Awaaz</a><a href="${escapeHtml(ssrFeelingsHref)}" style="color:#d94f70">${escapeHtml(ssrNavText.feelings)}</a><a href="${escapeHtml(ssrFestivalHref)}" style="color:#d94f70">${escapeHtml(ssrNavText.festival)}</a><a href="${escapeHtml(ssrValentineHref)}" style="color:#d94f70">${escapeHtml(ssrNavText.valentine)}</a><a href="/12-months-special-days-shayari" style="color:#d94f70">${escapeHtml(ssrNavText.months)}</a></div>${faqHtml}</main></div>`;
+
   return baseHtml
     .replace(/<html\s+lang="[^"]*"/i, `<html lang="${safeLang}"`)
     .replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`)
     .replace(
       /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
       `<meta name="description" content="${safeDesc}" />`
+    )
+    .replace(
+      /<meta\s+property="og:locale"\s+content="[^"]*"\s*\/?>/i,
+      `<meta property="og:locale" content="${safeOgLocale}" />`
     )
     .replace(
       /<meta\s+property="og:site_name"\s+content="[^"]*"\s*\/?>/i,
@@ -1933,5 +2043,6 @@ export function renderSsrMetaHtml(
       /<script\s+id="dynamic-seo-jsonld"\s+type="application\/ld\+json">[\s\S]*?<\/script>/i,
       `<script id="dynamic-seo-jsonld" type="application/ld+json">${ssrJsonLd}</script>`
     )
+    .replace('<div id="root"></div>', ssrRootShell)
     .replace('</head>', `${hreflangTags}\n  </head>`);
 }

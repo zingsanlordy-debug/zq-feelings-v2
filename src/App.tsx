@@ -32,6 +32,7 @@ import {
 import {
   Holiday35Id,
   STATIC35_CODE_BY_GLOBAL_ID,
+  STATIC35_GLOBAL_ID_BY_CODE,
   VALID_FEELINGS_MAIN_CAT_IDS,
   VALID_MAAFI_CAT_IDS,
   buildFeelingsCleanPath,
@@ -603,12 +604,15 @@ export default function App() {
     setSearchQuery('');
     window.scrollTo({ top: 0, behavior: isRouteSwap ? 'auto' : 'smooth' });
 
+    const activeGlobalStaticLang: ValentineLangCode | undefined =
+      globalLanguage !== 'default' ? STATIC35_CODE_BY_GLOBAL_ID[globalLanguage] : undefined;
+
     let newUrl = '/';
     if (route === 'festival') {
       const nextCat = category || 'all';
       setSelectedFestivalCat(nextCat);
       if (isHoliday35Category(nextCat)) {
-        const langCode = staticLang || 'hi';
+        const langCode = staticLang || activeGlobalStaticLang || 'hi';
         setSelectedStaticLang(langCode);
         newUrl = buildHoliday35CleanPath(nextCat, langCode, page);
       } else {
@@ -617,9 +621,12 @@ export default function App() {
     } else if (route === 'feelings') {
       const nextCat = category || 'all';
       setSelectedFeelingsCat(nextCat);
-      const langCode = staticLang || 'hi';
+      const langCode = staticLang || activeGlobalStaticLang || 'hi';
       setSelectedStaticLang(langCode);
-      newUrl = category ? buildCleanSeoUrl('feelings', nextCat, langCode, page) : '/feelings-shayari';
+      newUrl =
+        nextCat === 'all' && langCode === 'hi' && page <= 1
+          ? '/feelings-shayari'
+          : buildCleanSeoUrl('feelings', nextCat, langCode, page);
     } else if (route === 'religious') {
       const nextRelCat = (category || 'sanatan-hindu') as ReligiousCategory;
       setSelectedReligiousCat(nextRelCat);
@@ -636,9 +643,10 @@ export default function App() {
         : '/12-months-special-days-shayari';
     } else if (route === 'valentine-week') {
       const nextValCat = category as ValentineCategoryId | undefined;
+      const langCode = staticLang || activeGlobalStaticLang;
       setSelectedValentineCat(nextValCat);
-      setSelectedValentineLang(undefined);
-      newUrl = buildCleanSeoUrl('valentine-week', nextValCat);
+      setSelectedValentineLang(langCode);
+      newUrl = buildCleanSeoUrl('valentine-week', nextValCat, langCode);
     } else {
       newUrl = buildCleanSeoUrl(route, undefined, undefined, page);
     }
@@ -646,13 +654,23 @@ export default function App() {
     pushCleanUrl(newUrl, route);
   };
 
+  const syncGlobalLangFromStaticCode = (lang: ValentineLangCode) => {
+    const gid = STATIC35_GLOBAL_ID_BY_CODE[lang];
+    if (gid && gid !== globalLanguage) {
+      setGlobalLanguage(gid);
+    }
+  };
+
   const handleSelectValentineCategory = (catId?: ValentineCategoryId) => {
     setCurrentRoute('valentine-week');
     setSelectedValentineCat(catId);
     setCurrentPage(1);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    const nextPath = selectedValentineLang
-      ? buildValentineCleanPath(catId, selectedValentineLang, false)
+    const fallbackGlobalCode =
+      globalLanguage !== 'default' ? STATIC35_CODE_BY_GLOBAL_ID[globalLanguage] : undefined;
+    const activeValLang = selectedValentineLang || fallbackGlobalCode;
+    const nextPath = activeValLang
+      ? buildValentineCleanPath(catId, activeValLang, false)
       : buildCleanSeoUrl('valentine-week', catId);
     pushCleanUrl(nextPath, 'valentine-week');
   };
@@ -662,6 +680,7 @@ export default function App() {
     catId?: ValentineCategoryId
   ) => {
     setSelectedValentineLang(lang);
+    syncGlobalLangFromStaticCode(lang);
     setCurrentPage(1);
     const cleanPath = buildValentineCleanPath(catId, lang, false);
     pushCleanUrl(cleanPath, 'valentine-week');
@@ -672,8 +691,11 @@ export default function App() {
     setSelectedFestivalCat(catId);
     setCurrentPage(1);
     if (isHoliday35Category(catId)) {
-      const targetLang = lang || selectedStaticLang || 'hi';
+      const fallbackGlobalCode =
+        globalLanguage !== 'default' ? STATIC35_CODE_BY_GLOBAL_ID[globalLanguage] : undefined;
+      const targetLang = lang || selectedStaticLang || fallbackGlobalCode || 'hi';
       setSelectedStaticLang(targetLang);
+      if (lang) syncGlobalLangFromStaticCode(lang);
       pushCleanUrl(buildHoliday35CleanPath(catId, targetLang, 1), 'festival');
     } else {
       pushCleanUrl(buildCleanSeoUrl('festival', catId), 'festival');
@@ -686,14 +708,18 @@ export default function App() {
     holidayId: Holiday35Id
   ) => {
     setSelectedStaticLang(lang);
+    syncGlobalLangFromStaticCode(lang);
     setCurrentPage(1);
     pushCleanUrl(buildHoliday35CleanPath(holidayId, lang, 1), 'festival');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectFeelingsCategory = (catId: string, lang?: ValentineLangCode) => {
-    const targetLang = lang || selectedStaticLang || 'hi';
+    const fallbackGlobalCode =
+      globalLanguage !== 'default' ? STATIC35_CODE_BY_GLOBAL_ID[globalLanguage] : undefined;
+    const targetLang = lang || selectedStaticLang || fallbackGlobalCode || 'hi';
     setSelectedStaticLang(targetLang);
+    if (lang) syncGlobalLangFromStaticCode(lang);
     setSelectedFeelingsCat(catId);
     setCurrentPage(1);
     pushCleanUrl(buildFeelingsCleanPath(catId, targetLang, 1, false), 'feelings');
@@ -702,12 +728,13 @@ export default function App() {
 
   const handleSelectFeelingsLanguageUrl = (lang: ValentineLangCode, catId: string) => {
     setSelectedStaticLang(lang);
+    syncGlobalLangFromStaticCode(lang);
     setCurrentPage(1);
     pushCleanUrl(buildFeelingsCleanPath(catId, lang, 1, false), 'feelings');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Sync Header 35-Language Dropdown changes onto Static-35 & Valentine routes
+  // Sync Header 36-Language Dropdown changes onto Static-36 & Valentine routes (including clean URL update)
   const prevGlobalLangRef = useRef(globalLanguage);
   useEffect(() => {
     if (prevGlobalLangRef.current === globalLanguage) return;
@@ -717,15 +744,36 @@ export default function App() {
     const mappedCode = STATIC35_CODE_BY_GLOBAL_ID[globalLanguage];
     if (!mappedCode) return;
 
+    const currentUrlParsed =
+      typeof window !== 'undefined'
+        ? parseLocationToRoute(window.location.pathname, window.location.hash)
+        : null;
+    const currentUrlLang =
+      currentRoute === 'valentine-week'
+        ? currentUrlParsed?.valentineLang || 'hi'
+        : currentUrlParsed?.staticLang || 'hi';
+
     if (currentRoute === 'feelings') {
       setSelectedStaticLang(mappedCode);
-      setCurrentPage(1);
+      if (currentUrlLang !== mappedCode) {
+        setCurrentPage(1);
+        pushCleanUrl(
+          buildFeelingsCleanPath(selectedFeelingsCat, mappedCode, 1, false),
+          'feelings'
+        );
+      }
     } else if (currentRoute === 'festival' && isHoliday35Category(selectedFestivalCat)) {
       setSelectedStaticLang(mappedCode);
-      setCurrentPage(1);
+      if (currentUrlLang !== mappedCode) {
+        setCurrentPage(1);
+        pushCleanUrl(buildHoliday35CleanPath(selectedFestivalCat, mappedCode, 1), 'festival');
+      }
     } else if (currentRoute === 'valentine-week') {
       setSelectedValentineLang(mappedCode);
-      setCurrentPage(1);
+      if (currentUrlLang !== mappedCode) {
+        setCurrentPage(1);
+        pushCleanUrl(buildValentineCleanPath(selectedValentineCat, mappedCode, false), 'valentine-week');
+      }
     }
   }, [
     globalLanguage,
@@ -983,11 +1031,13 @@ export default function App() {
   ]);
 
   const effectiveCardLanguage: LanguageType =
-    globalLanguage === 'english'
+    globalLanguage === 'english' || globalLanguage === 'english-uk'
       ? 'english'
       : globalLanguage === 'urdu'
         ? 'urdu'
-        : 'hindi';
+        : globalLanguage === 'default' || globalLanguage === 'hinglish'
+          ? 'hinglish'
+          : 'hindi';
 
   return (
     <div className="relative min-h-screen w-full max-w-full overflow-x-clip bg-white text-slate-800 flex flex-col font-poppins selection:bg-[#d94f70] selection:text-white">
@@ -1092,7 +1142,7 @@ export default function App() {
           <Suspense
             fallback={
               <div className="min-h-[85vh] py-16 text-center text-[#d94f70] font-bold text-lg">
-                Loading...
+                {ui.loadingLangText}
               </div>
             }
           >
@@ -1395,7 +1445,7 @@ export default function App() {
               ) : (
                 <div className="py-20 text-center max-w-xl mx-auto px-4">
                   <div className="w-12 h-12 mx-auto mb-4 border-4 border-[#ff2a5f] border-t-transparent rounded-full animate-spin" />
-                  <p className="text-gray-600 font-medium">Shayari load ho rahi hai...</p>
+                  <p className="text-gray-600 font-medium">{ui.loadingLangText}</p>
                 </div>
               )
             )}

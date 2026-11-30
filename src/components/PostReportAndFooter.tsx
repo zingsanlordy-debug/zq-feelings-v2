@@ -6,6 +6,11 @@ import {
   REPORT_REASON_OPTIONS,
   UGC_SEO_SAFE_FOOTER_TEXT
 } from '../data/communitySeeds';
+import {
+  useGlobalLanguage,
+  TranslatedText,
+  useTranslatedText
+} from '../context/GlobalLanguageContext';
 
 interface PostReportPanelProps {
   reportCount: number;
@@ -15,6 +20,25 @@ interface PostReportPanelProps {
   compactButton?: boolean;
 }
 
+const REPORT_OPTION_TRANS_MAP: Record<string, { hi: string; en: string }> = {
+  'Chori Ka Hai / Ganda Hai / Copy Hai': {
+    hi: 'चोरी का है / गंदा है / कॉपी है',
+    en: 'Stolen / Inappropriate / Copied'
+  },
+  'Chori Ka Hai': {
+    hi: 'चोरी का है',
+    en: 'Stolen Content'
+  },
+  'Ganda Hai': {
+    hi: 'गंदा है',
+    en: 'Inappropriate'
+  },
+  'Copy Hai': {
+    hi: 'कॉपी है',
+    en: 'Copied Content'
+  }
+};
+
 export const PostReportTriggerAndDrawer: React.FC<PostReportPanelProps> = ({
   reportCount,
   isReporting = false,
@@ -22,10 +46,28 @@ export const PostReportTriggerAndDrawer: React.FC<PostReportPanelProps> = ({
   onSubmitReport,
   compactButton = false
 }) => {
+  const { globalLanguage, isRtl } = useGlobalLanguage();
+  const isHinglishMode = globalLanguage === 'default' || globalLanguage === 'hinglish';
   const [open, setOpen] = useState(false);
   const [selectedReason, setSelectedReason] = useState<string>(REPORT_REASON_DEFAULT);
 
   const safeCount = Math.max(0, Math.min(MAX_REPORTS_BEFORE_AUTO_DELETE, reportCount));
+  const reportLabel = useTranslatedText('रिपोर्ट', 'Report');
+  const adminReportLabel = useTranslatedText('एडमिन रिपोर्ट (1=हटाएँ)', 'Admin Report (1=Delete)');
+  const reportReasonTitle = useTranslatedText(
+    'रिपोर्ट का कारण: चोरी का है / गंदा है / कॉपी है',
+    'Report Reason: Stolen / Inappropriate / Copied'
+  );
+  const submitReportLabel = useTranslatedText('रिपोर्ट भेजें', 'Submit Report');
+  const adminDeleteLabel = useTranslatedText('1-रिपोर्ट ऑटो डिलीट', '1-Report Auto Delete');
+  const reportTooltip = useTranslatedText(
+    'कॉपी की गई या अनुचित पोस्ट की रिपोर्ट करें (3 रिपोर्ट = स्वतः डिलीट)',
+    'Report copied or inappropriate post (3 Reports = Auto Delete)'
+  );
+  const adminTooltip = useTranslatedText(
+    'एडमिन पावर: 1 रिपोर्ट = तुरंत स्वतः डिलीट',
+    'Admin Power: 1 Report = Instant Auto Delete'
+  );
 
   const handleConfirm = async () => {
     await onSubmitReport(selectedReason);
@@ -33,16 +75,20 @@ export const PostReportTriggerAndDrawer: React.FC<PostReportPanelProps> = ({
   };
 
   return (
-    <div className="w-full">
+    <div dir={isRtl ? 'rtl' : 'ltr'} className="w-full">
       <div className="flex items-center justify-end">
         <button
           type="button"
           disabled={isReporting}
           onClick={() => setOpen((prev) => !prev)}
           title={
-            isAdminModerator
-              ? 'Admin Power: 1 Report = Instant Auto Delete'
-              : 'Report copied or inappropriate post (3 Reports = Auto Delete)'
+            isHinglishMode
+              ? isAdminModerator
+                ? 'Admin Power: 1 Report = Instant Auto Delete'
+                : 'Report copied or inappropriate post (3 Reports = Auto Delete)'
+              : isAdminModerator
+                ? adminTooltip
+                : reportTooltip
           }
           className={`${
             compactButton ? 'min-h-[42px] px-3 py-1.5 text-[14px]' : 'min-h-[46px] px-3.5 py-2 text-[15px]'
@@ -59,10 +105,14 @@ export const PostReportTriggerAndDrawer: React.FC<PostReportPanelProps> = ({
           )}
           <span>
             {isAdminModerator
-              ? 'Admin Report (1=Delete)'
+              ? isHinglishMode
+                ? 'Admin Report (1=Delete)'
+                : adminReportLabel
               : safeCount > 0
-                ? `Report (${safeCount}/${MAX_REPORTS_BEFORE_AUTO_DELETE})`
-                : 'Report'}
+                ? `${isHinglishMode ? 'Report' : reportLabel} (${safeCount}/${MAX_REPORTS_BEFORE_AUTO_DELETE})`
+                : isHinglishMode
+                  ? 'Report'
+                  : reportLabel}
           </span>
         </button>
       </div>
@@ -73,7 +123,7 @@ export const PostReportTriggerAndDrawer: React.FC<PostReportPanelProps> = ({
             <div className="flex items-center gap-2 text-red-800 font-extrabold text-[14px] sm:text-[15px]">
               <ShieldAlert className="w-4 h-4 shrink-0 text-red-600" />
               <span>
-                Report Reason: {REPORT_REASON_DEFAULT}
+                {isHinglishMode ? `Report Reason: ${REPORT_REASON_DEFAULT}` : reportReasonTitle}
               </span>
             </div>
             <button
@@ -89,6 +139,7 @@ export const PostReportTriggerAndDrawer: React.FC<PostReportPanelProps> = ({
           <div className="flex flex-wrap gap-2">
             {REPORT_REASON_OPTIONS.map((reason) => {
               const active = selectedReason === reason;
+              const mapped = REPORT_OPTION_TRANS_MAP[reason];
               return (
                 <button
                   key={reason}
@@ -100,7 +151,11 @@ export const PostReportTriggerAndDrawer: React.FC<PostReportPanelProps> = ({
                       : 'bg-white text-slate-800 border-red-200 hover:border-red-400'
                   }`}
                 >
-                  {reason}
+                  {isHinglishMode || !mapped ? (
+                    reason
+                  ) : (
+                    <TranslatedText text={mapped.hi} english={mapped.en} />
+                  )}
                 </button>
               );
             })}
@@ -108,9 +163,23 @@ export const PostReportTriggerAndDrawer: React.FC<PostReportPanelProps> = ({
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <span className="text-[12px] sm:text-[13px] font-semibold text-red-800">
-              {isAdminModerator
-                ? 'Admin Mode Active: 1 Report karte hi post turant Auto-Delete ho jayegi.'
-                : `Current Reports: ${safeCount}/${MAX_REPORTS_BEFORE_AUTO_DELETE} · 3 Report aate hi post turant Auto-Delete!`}
+              {isHinglishMode ? (
+                isAdminModerator
+                  ? 'Admin Mode Active: 1 Report karte hi post turant Auto-Delete ho jayegi.'
+                  : `Current Reports: ${safeCount}/${MAX_REPORTS_BEFORE_AUTO_DELETE} · 3 Report aate hi post turant Auto-Delete!`
+              ) : isAdminModerator ? (
+                <TranslatedText
+                  text="एडमिन मोड सक्रिय: 1 रिपोर्ट करते ही पोस्ट तुरंत स्वतः डिलीट हो जाएगी।"
+                  english="Admin Mode Active: Post will auto-delete immediately upon 1 report."
+                />
+              ) : (
+                <>
+                  <TranslatedText
+                    text={`वर्तमान रिपोर्ट: ${safeCount}/${MAX_REPORTS_BEFORE_AUTO_DELETE} · 3 रिपोर्ट पर पोस्ट तुरंत स्वतः डिलीट!`}
+                    english={`Current Reports: ${safeCount}/${MAX_REPORTS_BEFORE_AUTO_DELETE} · Auto-deletes after 3 reports!`}
+                  />
+                </>
+              )}
             </span>
 
             <button
@@ -125,7 +194,13 @@ export const PostReportTriggerAndDrawer: React.FC<PostReportPanelProps> = ({
                 <Flag className="w-4 h-4" />
               )}
               <span>
-                {isAdminModerator ? '1-Report Auto Delete' : 'Submit Report'}
+                {isAdminModerator
+                  ? isHinglishMode
+                    ? '1-Report Auto Delete'
+                    : adminDeleteLabel
+                  : isHinglishMode
+                    ? 'Submit Report'
+                    : submitReportLabel}
               </span>
             </button>
           </div>
@@ -136,9 +211,22 @@ export const PostReportTriggerAndDrawer: React.FC<PostReportPanelProps> = ({
 };
 
 export const UgcSeoSafeFooter: React.FC = () => {
+  const { globalLanguage, isRtl } = useGlobalLanguage();
+  const isHinglishMode = globalLanguage === 'default' || globalLanguage === 'hinglish';
+
   return (
-    <div className="px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-200/80 text-[12px] sm:text-[13px] leading-[1.6] text-slate-600 font-medium">
-      {UGC_SEO_SAFE_FOOTER_TEXT}
+    <div
+      dir={isRtl ? 'rtl' : 'ltr'}
+      className="px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-200/80 text-[12px] sm:text-[13px] leading-[1.6] text-slate-600 font-medium"
+    >
+      {isHinglishMode ? (
+        UGC_SEO_SAFE_FOOTER_TEXT
+      ) : (
+        <TranslatedText
+          text="अतिथि उपयोगकर्ता द्वारा साझा किया गया - उपयोगकर्ता की मौलिक सामग्री। यदि कॉपी हो तो कृपया रिपोर्ट करें, 3 रिपोर्ट के बाद स्वतः हटा दी जाएगी। DMCA के लिए संपर्क करें: support@zqfeelings.com"
+          english={UGC_SEO_SAFE_FOOTER_TEXT}
+        />
+      )}
     </div>
   );
 };

@@ -115,9 +115,9 @@ async function startServer(): Promise<void> {
   }
   app.use(express.json({ limit: '512kb' }));
 
-  // Exact 35 Languages (15 Indian + 20 Global) + 'en' shorthand allowed for /api/translate
+  // All 77 Languages (29 Indian + 48 Global) + 'en' shorthand allowed for /api/translate
   const ALLOWED_TRANSLATE_LANGS = new Set([
-    // 15 Indian Languages
+    // 29 Indian Languages
     'hi',
     'hi-Latn',
     'ta',
@@ -133,7 +133,21 @@ async function startServer(): Promise<void> {
     'ur',
     'bho',
     'bgc',
-    // 20 Global Languages (+ 'en')
+    'ne',
+    'mai',
+    'doi',
+    'mni',
+    'sat',
+    'kok',
+    'sd',
+    'ks',
+    'brx',
+    'raj',
+    'hne',
+    'mag',
+    'awa',
+    'tcy',
+    // 48 Global Languages (+ 'en')
     'en',
     'en-US',
     'en-GB',
@@ -154,12 +168,45 @@ async function startServer(): Promise<void> {
     'vi',
     'nl',
     'pl',
-    'fa'
+    'fa',
+    'si',
+    'my',
+    'km',
+    'lo',
+    'mn',
+    'uz',
+    'kk',
+    'ky',
+    'tg',
+    'tk',
+    'az',
+    'ka',
+    'hy',
+    'am',
+    'so',
+    'sw',
+    'yo',
+    'ig',
+    'ha',
+    'zu',
+    'ps',
+    'ku',
+    'ms',
+    'jv',
+    'su',
+    'ceb',
+    'hmn',
+    'sm'
   ]);
 
   function normalizeUpstreamGtxLang(code: string): string {
     if (code === 'en-US' || code === 'en-GB') return 'en';
-    if (code === 'bgc' || code === 'hi-Latn') return 'hi';
+    if (code === 'bgc' || code === 'hi-Latn' || code === 'raj' || code === 'hne') return 'hi';
+    if (code === 'kok') return 'gom';
+    if (code === 'mni') return 'mni-Mtei';
+    if (code === 'mag') return 'bho';
+    if (code === 'ks') return 'ur';
+    if (code === 'brx') return 'as';
     return code;
   }
 
@@ -179,27 +226,58 @@ async function startServer(): Promise<void> {
     const cached = translationCache.get(cacheKey);
     if (cached !== undefined) return cached;
 
-    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(
-      sourceLang
-    )}&tl=${encodeURIComponent(upstreamTarget)}&dt=t&q=${encodeURIComponent(trimmed)}`;
+    let translated = trimmed;
+    let success = false;
 
-    const response = await fetch(url, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0'
-      },
-      signal: AbortSignal.timeout(6000)
-    });
+    try {
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(
+        sourceLang
+      )}&tl=${encodeURIComponent(upstreamTarget)}&dt=t&q=${encodeURIComponent(trimmed)}`;
 
-    if (!response.ok) {
-      throw new Error(`Upstream translation HTTP ${response.status}`);
+      const response = await fetch(url, {
+        headers: {
+          'User-Agent': 'Mozilla/5.0'
+        },
+        signal: AbortSignal.timeout(6000)
+      });
+
+      if (response.ok) {
+        const data = (await response.json()) as unknown;
+        if (Array.isArray(data) && Array.isArray(data[0])) {
+          translated = (data[0] as unknown[])
+            .map((segment) => (Array.isArray(segment) && typeof segment[0] === 'string' ? segment[0] : ''))
+            .join('');
+          success = true;
+        }
+      }
+    } catch {
+      // Fall back to clients5 below
     }
 
-    const data = (await response.json()) as unknown;
-    let translated = trimmed;
-    if (Array.isArray(data) && Array.isArray(data[0])) {
-      translated = (data[0] as unknown[])
-        .map((segment) => (Array.isArray(segment) && typeof segment[0] === 'string' ? segment[0] : ''))
-        .join('');
+    if (!success) {
+      const params = new URLSearchParams({
+        sl: sourceLang,
+        tl: upstreamTarget,
+        q: trimmed
+      });
+      const fbRes = await fetch('https://clients5.google.com/translate_a/t?client=dict-chrome-ex', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+          'User-Agent': 'Mozilla/5.0'
+        },
+        body: params.toString(),
+        signal: AbortSignal.timeout(6000)
+      });
+      if (!fbRes.ok) {
+        throw new Error(`Upstream translation HTTP ${fbRes.status}`);
+      }
+      const fbData = (await fbRes.json()) as unknown;
+      if (Array.isArray(fbData) && typeof fbData[0] === 'string') {
+        translated = fbData[0];
+      } else if (Array.isArray(fbData) && Array.isArray(fbData[0])) {
+        translated = String((fbData[0] as unknown[])[0] ?? trimmed);
+      }
     }
 
     if (translationCache.size >= MAX_CACHE_ENTRIES) {

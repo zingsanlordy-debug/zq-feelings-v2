@@ -20,7 +20,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
   onNavigateFestival,
   onNavigateValentine
 }) => {
-  const { globalLanguage, isRtl } = useGlobalLanguage();
+  const { ui, isRtl } = useGlobalLanguage();
 
   return (
     <div
@@ -34,15 +34,13 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
 
         <div className="space-y-2">
           <span className="text-xs uppercase tracking-widest bg-[#fff0f3] text-[#d94f70] px-4 py-1.5 rounded-full border border-[#ffe4e8] font-black inline-block">
-            Error 404 • Page Not Found
+            404 • {ui.pageNotFoundTitle}
           </span>
           <h1 className="font-rozha text-3xl sm:text-4xl font-bold text-[#d94f70] pt-2">
-            Shayari Nahi Mili 💔
+            {ui.pageNotFoundTitle} 💔
           </h1>
           <p className="text-slate-700 text-base sm:text-lg font-medium leading-relaxed max-w-lg mx-auto">
-            {globalLanguage === 'english'
-              ? "Oops! The page or shayari you are looking for doesn't exist or has been moved. Explore our 5,900+ best shayari collection instead!"
-              : "ओह! जिस पेज या शायरी की तलाश में आप आए हैं, वह या तो मौजूद नहीं है या उसका पता बदल गया है। आइए, 5,900+ बेहतरीन शायरियों का आनंद लें!"}
+            {ui.pageNotFoundDesc.replace(/5,900\+/g, '11,340+')}
           </p>
         </div>
 
@@ -53,7 +51,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
             className="min-h-[52px] px-8 py-3.5 rounded-2xl btn-glossy-pink text-white text-lg font-bold flex items-center gap-2 cursor-pointer shadow-md hover:scale-105 transition-transform"
           >
             <Home className="w-5 h-5" />
-            <span>Home Par Jaayein (मुख्य पृष्ठ)</span>
+            <span>{ui.goHomeBtn}</span>
           </button>
         </div>
 
@@ -64,7 +62,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
             className="p-3.5 rounded-2xl bg-white border border-[#ffd6df] hover:border-[#d94f70] text-[#d94f70] font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
           >
             <Sparkles className="w-4 h-4" />
-            <span>Feelings Shayari</span>
+            <span>{ui.btnFeeling}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
 
@@ -74,7 +72,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
             className="p-3.5 rounded-2xl bg-white border border-[#ffd6df] hover:border-[#d94f70] text-[#d94f70] font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
           >
             <Sparkles className="w-4 h-4" />
-            <span>Festival Shayari</span>
+            <span>{ui.btnFestival}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
 
@@ -84,7 +82,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
             className="p-3.5 rounded-2xl bg-white border border-[#ffd6df] hover:border-[#d94f70] text-[#d94f70] font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
           >
             <Heart className="w-4 h-4 fill-[#d94f70]" />
-            <span>Valentine Week</span>
+            <span>{ui.navValentineWeek}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>

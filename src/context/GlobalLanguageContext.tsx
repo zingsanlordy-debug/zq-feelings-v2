@@ -11,6 +11,10 @@ import {
   detectDeviceGlobalLanguage
 } from '../utils/globalTranslations';
 import { LanguageType } from '../types/shayari';
+import {
+  STATIC35_GLOBAL_ID_BY_CODE,
+  parseStatic35LangToken
+} from '../data/static35/static35Meta';
 
 const GLOBAL_LANG_STORAGE_KEY = 'zq_global_language_v1';
 
@@ -40,17 +44,6 @@ const GlobalLanguageContext = createContext<GlobalLanguageContextValue>({
 function extractLanguageFromPathOrQuery(): GlobalLanguageId | null {
   if (typeof window === 'undefined') return null;
   try {
-    const path = (window.location?.pathname || '').toLowerCase();
-    for (const l of GLOBAL_LANGUAGES) {
-      if (
-        path.includes(`/${l.id}/`) ||
-        path.endsWith(`/${l.id}`) ||
-        path.includes(`/${l.apiCode.toLowerCase()}/`) ||
-        path.endsWith(`/${l.apiCode.toLowerCase()}`)
-      ) {
-        return l.id;
-      }
-    }
     if (window.location?.search) {
       const searchParams = new URLSearchParams(window.location.search);
       const langParam = searchParams.get('lang')?.toLowerCase().trim();
@@ -59,7 +52,95 @@ function extractLanguageFromPathOrQuery(): GlobalLanguageId | null {
           (l) => l.id === langParam || l.apiCode.toLowerCase() === langParam
         );
         if (matched) return matched.id;
+        const tokenCode = parseStatic35LangToken(langParam);
+        if (tokenCode && STATIC35_GLOBAL_ID_BY_CODE[tokenCode]) {
+          return STATIC35_GLOBAL_ID_BY_CODE[tokenCode];
+        }
       }
+    }
+
+    const rawPath = (window.location?.pathname || '/').toLowerCase().replace(/\/+$/, '') || '/';
+    const cleanPath = rawPath.replace(/\/page\/\d+$/, '') || '/';
+    const segs = cleanPath.split('/').filter(Boolean);
+
+    if (segs.length >= 2) {
+      const s0 = segs[0];
+      if (
+        s0 !== 'feelings' &&
+        s0 !== 'religious' &&
+        s0 !== 'family-rituals' &&
+        s0 !== 'valentine-week' &&
+        s0 !== 'maafi' &&
+        s0 !== 'shayari'
+      ) {
+        const prefixCode = parseStatic35LangToken(s0);
+        if (prefixCode && STATIC35_GLOBAL_ID_BY_CODE[prefixCode]) {
+          return STATIC35_GLOBAL_ID_BY_CODE[prefixCode];
+        }
+      }
+    }
+
+    if (segs[0] === 'feelings-shayari') {
+      if (segs.length === 1) return 'hindi';
+      const token = parseStatic35LangToken(segs[1]);
+      if (token && STATIC35_GLOBAL_ID_BY_CODE[token]) {
+        return STATIC35_GLOBAL_ID_BY_CODE[token];
+      }
+      return 'hindi';
+    }
+
+    if (segs[0] === 'valentine-week') {
+      if (segs.length === 1) return 'hindi';
+      if (segs.length === 2) {
+        const token = parseStatic35LangToken(segs[1]);
+        if (token && STATIC35_GLOBAL_ID_BY_CODE[token]) {
+          return STATIC35_GLOBAL_ID_BY_CODE[token];
+        }
+        return 'hindi';
+      }
+      const token = parseStatic35LangToken(segs[2]);
+      if (token && STATIC35_GLOBAL_ID_BY_CODE[token]) {
+        return STATIC35_GLOBAL_ID_BY_CODE[token];
+      }
+      return 'hindi';
+    }
+
+    if (segs[0] === 'feelings' || segs[0] === 'maafi') {
+      if (segs.length >= 3) {
+        const token = parseStatic35LangToken(segs[2]);
+        if (token && STATIC35_GLOBAL_ID_BY_CODE[token]) {
+          return STATIC35_GLOBAL_ID_BY_CODE[token];
+        }
+      }
+      return 'hindi';
+    }
+
+    if (
+      segs[0] === 'diwali-shayari' ||
+      segs[0] === 'christmas-shayari' ||
+      segs[0] === 'new-year-shayari'
+    ) {
+      if (segs.length >= 2) {
+        const token = parseStatic35LangToken(segs[1]);
+        if (token && STATIC35_GLOBAL_ID_BY_CODE[token]) {
+          return STATIC35_GLOBAL_ID_BY_CODE[token];
+        }
+      }
+      return 'hindi';
+    }
+
+    if (segs.length >= 2) {
+      const tailToken = parseStatic35LangToken(segs[segs.length - 1]);
+      if (tailToken && STATIC35_GLOBAL_ID_BY_CODE[tailToken]) {
+        return STATIC35_GLOBAL_ID_BY_CODE[tailToken];
+      }
+    }
+
+    for (const seg of segs) {
+      const matched = GLOBAL_LANGUAGES.find(
+        (l) => seg === l.id || seg === l.apiCode.toLowerCase()
+      );
+      if (matched) return matched.id;
     }
   } catch {
     // ignore
@@ -98,13 +179,13 @@ export const GlobalLanguageProvider: React.FC<{ children: React.ReactNode }> = (
   useEffect(() => {
     const handleUrlChange = () => {
       const fromUrl = extractLanguageFromPathOrQuery();
-      if (fromUrl && fromUrl !== globalLanguage) {
-        setGlobalLanguageState(fromUrl);
+      if (fromUrl) {
+        setGlobalLanguageState((prev) => (prev !== fromUrl ? fromUrl : prev));
       }
     };
     window.addEventListener('popstate', handleUrlChange);
     return () => window.removeEventListener('popstate', handleUrlChange);
-  }, [globalLanguage]);
+  }, []);
 
   const setGlobalLanguage = (nextLang: GlobalLanguageId) => {
     setGlobalLanguageState(nextLang);
@@ -313,10 +394,5 @@ export const TranslatedText: React.FC<{
   if (isHinglishMode) {
     return <>{hinglishText}</>;
   }
-  return (
-    <span className="inline-flex flex-col">
-      <span>{translated}</span>
-      <span className="text-[11px] font-normal text-slate-500 italic mt-0.5">({hinglishText})</span>
-    </span>
-  );
+  return <>{translated}</>;
 };

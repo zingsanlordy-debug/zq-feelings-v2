@@ -21,8 +21,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Tujhse shuru hoti hai mohabbat, tujhpe hi khatam meri dastaan."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "My whole world is illuminated by your smile,",
+      "Love begins with you, my story ends with you."
     ],
     "tags": [
       "Love",
@@ -64,8 +64,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Dil ke har kone mein bas tera hi khwab aabaad rehta hai."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "Now even the heartbeats remember your name,",
+      "Only your dreams reside in every corner of my heart."
     ],
     "tags": [
       "Love",
@@ -107,8 +107,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Tere siwa is dil mein kisi aur ka silsila na rahe."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "Hold my hand so that there is no distance anymore,",
+      "There should be no connection with anyone else in this heart except you."
     ],
     "tags": [
       "Love",
@@ -150,8 +150,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Mere har marz ki sabse khoobsurat dawa ho tum."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "You are the sweetness of tea and the cool evening breeze,",
+      "You are the most beautiful medicine for all my diseases."
     ],
     "tags": [
       "Love",
@@ -193,8 +193,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Mera bekaboo sa dil sirf tere kaaboo mein ho gaya."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "When our eyes met, a strange magic happened,",
+      "My uncontrollable heart came under control only because of you."
     ],
     "tags": [
       "Love",
@@ -236,8 +236,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Magar rooh ko sukoon sirf tere deedaar se mila."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "We have seen thousands of faces in this crowded world,",
+      "But my soul found peace only by seeing you."
     ],
     "tags": [
       "Love",
@@ -279,8 +279,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Sach kahoon us pal tum meri poori kaynat lagte ho."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "When you kiss my forehead and call me yours,",
+      "To tell you the truth, at that moment you seemed like my entire universe."
     ],
     "tags": [
       "Love",
@@ -322,8 +322,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Meri har saans ne bas teri hi wafa ki qasam khai."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "How can I express the depth of my love in words,",
+      "Every breath of mine swore loyalty only to you."
     ],
     "tags": [
       "Love",
@@ -365,8 +365,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Tum door rahkar bhi mere sabse kareeb nazar aate ho."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "You come secretly and smile in my thoughts,",
+      "Despite being far away, you seem closest to me."
     ],
     "tags": [
       "Love",
@@ -408,8 +408,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Meri har ghazal bas teri hi tarif mein utarti hai."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "Even the moon should feel shy when you adorn yourself in simplicity,",
+      "Every ghazal of mine is just in praise of you."
     ],
     "tags": [
       "Love",
@@ -451,8 +451,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Mujhe toh har janm mein bas tera hi saath chahiye."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "Neither do I need wealth nor any crown of fame,",
+      "I just want your company in every birth."
     ],
     "tags": [
       "Love",
@@ -494,8 +494,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Teri ek jhalak se meri sooni zindagi sanvar jaati hai."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "When I hear your voice, the tiredness of the day goes away.",
+      "My lonely life becomes brighter with just a glimpse of you."
     ],
     "tags": [
       "Love",
@@ -537,8 +537,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Ishq woh hai jo aakhiri saans tak nibhane ke liye jiya jaaye."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "Love is not something that is done to show to the world,",
+      "Love is something that can be lived till the last breath."
     ],
     "tags": [
       "Love",
@@ -580,8 +580,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Dil tujhe khone ke khayal se bhi saham jaata hai."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "In every prayer of mine, you are mentioned first,",
+      "My heart aches at the thought of losing you."
     ],
     "tags": [
       "Love",
@@ -623,8 +623,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Bhigi hawayein mujhe tere aur kareeb le aati hain."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "Even the rain drops bring your message,",
+      "Wet winds bring me closer to you."
     ],
     "tags": [
       "Love",
@@ -666,8 +666,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Teri baahon ka ghera hi hai meri sabse mahfooz panah."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "The whole reason for my life is hidden in your laughter,",
+      "The circle of your arms is my safest refuge."
     ],
     "tags": [
       "Love",
@@ -709,8 +709,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Tere ishq ke nashe mein main bewajah jhoom leta hoon."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "I write your name on paper and kiss it,",
+      "I get intoxicated with your love without any reason."
     ],
     "tags": [
       "Love",
@@ -752,8 +752,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Meri aankhein bas teri hi tasveer utarti rehti hain."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "Time stops when you sit in front of me,",
+      "My eyes keep taking pictures only of you."
     ],
     "tags": [
       "Love",
@@ -795,8 +795,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Main muskura kar teri hatheli par apna sar rakh doon."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "Someone should ask me where is heaven on this earth,",
+      "Let me smile and place my head on your palm."
     ],
     "tags": [
       "Love",
@@ -838,8 +838,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Woh pagli meri khamoshi mein bhi sau sawaal samajh leti hai."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "Who understands every condition of my heart even without saying,",
+      "That crazy lady understands a hundred questions even in my silence."
     ],
     "tags": [
       "Love",
@@ -881,8 +881,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Tu mil gaya toh ab Rab se koi bhi gila na raha."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "The morning in my courtyard smells of your name only,",
+      "Once I have found you, now no one remains angry with God."
     ],
     "tags": [
       "Love",
@@ -924,8 +924,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Mera aaj aur mera kal sab tujhmein hi kho gaya hai."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "Even the lines of fate have fallen in love with you,",
+      "My today and my tomorrow are all lost in you."
     ],
     "tags": [
       "Love",
@@ -967,8 +967,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Sari duniya jhukti hai hamari mohabbat ki misal ke aage."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "Even roses seem pale in comparison to the redness of your cheeks,",
+      "The whole world bows before our example of love."
     ],
     "tags": [
       "Love",
@@ -1010,8 +1010,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Manane ka maza aaye mujhe, yun pyar lutaya kar."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "By expressing my rights a little, by getting angry a little,",
+      "May I enjoy celebrating, by showering love on you like this."
     ],
     "tags": [
       "Love",
@@ -1053,8 +1053,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Vaisa chain toh mujhe apne ghar ke takiye par bhi nahi milta."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "The peace I get by placing my head on your shoulder,",
+      "I don't get that kind of peace even on the pillow of my home."
     ],
     "tags": [
       "Love",
@@ -1096,8 +1096,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Humne apni har dhadkan ko tera gulam bana liya hai."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "I have taken you out of my sight and settled you in my heart,",
+      "We have made every heartbeat your slave."
     ],
     "tags": [
       "Love",
@@ -1139,8 +1139,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Khoobsurat ho gayi hai meri har subah aur har raat."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "Ever since my destiny is linked with your name,",
+      "My every morning and every night has become beautiful."
     ],
     "tags": [
       "Love",
@@ -1182,8 +1182,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Mere saare arman bas tere hi vaste sajte hain."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "The tinkling sound of your anklets makes my heart strings ring,",
+      "All my desires are only for you."
     ],
     "tags": [
       "Love",
@@ -1225,8 +1225,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Maine teri aankhon mein apna poora kal dekha hai."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "I have learned from you that love has no limits.",
+      "I have seen my entire tomorrow in your eyes."
     ],
     "tags": [
       "Love",
@@ -1268,8 +1268,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Apni mithi si baaton se mera saara gussa bhula dena."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "Even if I get angry sometimes, just hug me.",
+      "Make me forget all my anger with your sweet words."
     ],
     "tags": [
       "Love",
@@ -1311,8 +1311,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Vaise hi mere seene mein sirf tera pyar dhadakta hai."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "Like the full moon shines in the gathering of stars,",
+      "Similarly, only your love beats in my chest."
     ],
     "tags": [
       "Love",
@@ -1354,8 +1354,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Mera haath tere haath mein ho toh har safar suhana hai."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "I will walk with you throughout my life, no matter how difficult the path may be.",
+      "If my hand is in your hand, every journey is pleasant."
     ],
     "tags": [
       "Love",
@@ -1397,8 +1397,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Warna husn toh is zamane mein bahut nazar aaya hai."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "It is your simplicity that has stolen my heart,",
+      "Otherwise, beauty has been seen a lot in these times."
     ],
     "tags": [
       "Love",
@@ -1440,8 +1440,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Sookhe hue registan mein tum saawan ki ghata chhae ho."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "You have come as a rainbow in my colorless world,",
+      "You are in the dry desert under the monsoon clouds."
     ],
     "tags": [
       "Love",
@@ -1483,8 +1483,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Mere har lafz ki sabse pyari soorat ban chuke ho."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "Not a habit, now you have become my need.",
+      "You have become the sweetest embodiment of my every word."
     ],
     "tags": [
       "Love",
@@ -1526,8 +1526,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Mujhe apni jan se bhi zyada hai teri khushi pyari."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "I will spend centuries under the shade of your eyelashes,",
+      "I love your happiness more than my life."
     ],
     "tags": [
       "Love",
@@ -1569,8 +1569,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Main phir bhi bina soche bas tera hi haath chunoonga."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "Someone should keep the happiness of the whole world aside,",
+      "Still, I will choose your hand without thinking."
     ],
     "tags": [
       "Love",
@@ -1612,8 +1612,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Lagta hai jaise rooh ke saare zakhm sanvarte ho."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "When you call my name lovingly,",
+      "It seems as if you heal all the wounds of the soul."
     ],
     "tags": [
       "Love",
@@ -1655,8 +1655,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Rab ne jo fursat se gadha woh hasin roop ho tum."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "You are the shade in the sun and the soft sunshine on cold nights,",
+      "You are the beautiful form that God has freely created."
     ],
     "tags": [
       "Love",
@@ -1698,8 +1698,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Dard bhi pyara lagta hai jab marham lagane wale tum ho."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "Even waiting feels sweet when you are the one to come,",
+      "Even pain seems sweet when you are the one who heals."
     ],
     "tags": [
       "Love",
@@ -1741,8 +1741,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Bas itni si khwahish hai meri is chhoti si zindagi se."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "May my fingers always remain entangled in yours,",
+      "I have just this one wish from this small life."
     ],
     "tags": [
       "Love",
@@ -1784,8 +1784,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Mera ishq har guzarte din ke saath aur bhi badha hai."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "I have read the meaning of love in your eyes,",
+      "My love has grown stronger with each passing day."
     ],
     "tags": [
       "Love",
@@ -1827,8 +1827,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Apni palkon ki sandook mein tujhe hamesha ke liye basa loon."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "I feel like hiding you from the evil eyes of the world,",
+      "Let me keep you forever in the box of my eyelids."
     ],
     "tags": [
       "Love",
@@ -1870,8 +1870,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Tu hi mera pehla ishq hai, tu hi mera aakhiri meet."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "Every dream and every song of mine is incomplete without you,",
+      "You are my first love, you are my last friend."
     ],
     "tags": [
       "Love",
@@ -1913,8 +1913,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Mujhe teri zulfon ko chhoone wali hawa se bhi rashq hota hai."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "Tell the winds to pass slowly by you,",
+      "I envy even the wind that touches your hair."
     ],
     "tags": [
       "Love",
@@ -1956,8 +1956,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Humne toh bas tujhe apni rooh ka navab rakha hai."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "There is no condition with you, nor has any account been kept with you,",
+      "We have simply kept you as the Nawab of our soul."
     ],
     "tags": [
       "Love",
@@ -1999,8 +1999,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Marte dam tak nigahon mein tasveer sirf teri rahegi."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "Whenever my breath breaks,",
+      "Your picture will remain in my eyes till my death."
     ],
     "tags": [
       "Love",
@@ -2042,8 +2042,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Teri ek nazar se mujh par khumar chha jaati hai."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "If you laugh, spring comes in my courtyard,",
+      "One look at you intoxicates me."
     ],
     "tags": [
       "Love",
@@ -2085,8 +2085,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Shukr hai Khuda ka ki usne tujhe meri kismat mein likha."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "True love is found only by the lucky ones, where I am,",
+      "Thank God that he wrote you in my destiny."
     ],
     "tags": [
       "Love",
@@ -2128,8 +2128,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Tujhse milkar jaana ki rooh se chahna kise kehte hain."
     ],
     "linesEnglish": [
-      "Sweet whispers of eternal love and heartfelt romance",
-      "From the depths of the heart"
+      "I had heard many stories about Heer-Ranje's love.",
+      "Let me meet you and know what is called loving from the heart."
     ],
     "tags": [
       "Love",
@@ -2171,8 +2171,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Kash koi seene mein dafan samandar ka dard padh pata."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "People think they are happy when they see a smiling face.",
+      "I wish someone could read the pain of the ocean buried in the chest."
     ],
     "tags": [
       "Sad",
@@ -2214,8 +2214,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Ek shakhs saare shahar ko veeran kar gaya."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "He parted with such attitude that his mood changed,",
+      "One person left the entire city deserted."
     ],
     "tags": [
       "Sad",
@@ -2257,8 +2257,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Magar pehla toofan aate hi usne kashti badal li."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "He had made thousands of promises to be together,",
+      "But as soon as the first storm came, he changed the boat."
     ],
     "tags": [
       "Sad",
@@ -2300,8 +2300,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Toot kar bikhar jaate hain woh log jo dard sah nahi pate."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "Tears are those silent prayers that words cannot say,",
+      "Those people who cannot bear the pain break down."
     ],
     "tags": [
       "Sad",
@@ -2343,8 +2343,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Wahi shakhs aaj kisi aur ki duaon ka hissa hai."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "Whom we had asked for in every prayer day and night,",
+      "The same person is today a part of someone else's blessings."
     ],
     "tags": [
       "Sad",
@@ -2386,8 +2386,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Pehle aadat banate hain phir tanha chhod jaate hain."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "Some people have the amazing skill of breaking hearts,",
+      "First they form a habit and then they are left alone."
     ],
     "tags": [
       "Sad",
@@ -2429,8 +2429,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Jab apne hi badal gaye toh ghairon se kya shikayat karoon."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "Now this heart of mine holds no grudge against anyone,",
+      "When our own people have changed, then what should I complain about to others?"
     ],
     "tags": [
       "Sad",
@@ -2472,8 +2472,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Din bhar toh main duniya ke samne muskurata rehta hoon."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "Only the wet corner of the pillow knows my condition,",
+      "All day long I keep smiling in front of the world."
     ],
     "tags": [
       "Sad",
@@ -2515,8 +2515,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Jism toh chalta rehta hai magar andar jan nahi hoti."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "A person who is defeated in love has no identity.",
+      "The body keeps moving but there is no life inside."
     ],
     "tags": [
       "Sad",
@@ -2558,8 +2558,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Saans lena chhod doon kya ab zinda rahne ke liye."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "How easily you said to forget me,",
+      "Should I stop breathing now to stay alive?"
     ],
     "tags": [
       "Sad",
@@ -2601,8 +2601,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Mere har lafz par ab khamoshiyon ke pahre hain."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "The wounds are not visible but they hurt very deep.",
+      "Now every word of mine is guarded by silence."
     ],
     "tags": [
       "Sad",
@@ -2644,8 +2644,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Na dil lagta, na ummeed jagti, na yeh jan jaati."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "I wish we had never met you,",
+      "Neither did my heart feel, nor did I feel hope, nor did I feel this."
     ],
     "tags": [
       "Sad",
@@ -2687,8 +2687,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Jinhein kisi ke toot kar rone se bhi farq nahi padta."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "We had also placed our hopes of loyalty on those stones,",
+      "Those who don't care even if someone breaks down and cries."
     ],
     "tags": [
       "Sad",
@@ -2730,8 +2730,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Woh paas se guzar gaya humein ajanbi bata kar."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "Spent a lifetime waiting for a glimpse of it,",
+      "He passed by, calling us strangers."
     ],
     "tags": [
       "Sad",
@@ -2773,8 +2773,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Phir lakh koshish kar lo purani soorat nazar nahi aati."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "Once there is a crack in the mirror of the heart,",
+      "Then no matter how hard you try, your old face is not visible."
     ],
     "tags": [
       "Sad",
@@ -2816,8 +2816,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Kaise bataoon ki andar hi andar roz thoda marta hoon."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "They ask why I remain so silent these days,",
+      "How can I tell you that I die a little inside every day?"
     ],
     "tags": [
       "Sad",
@@ -2859,8 +2859,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Jis par sabse zyada yakeen tha wahi mukar chuka hai."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "Now I am fed up with false consolations,",
+      "The one whom we had the most faith in has turned hostile."
     ],
     "tags": [
       "Sad",
@@ -2902,8 +2902,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Doobe toh pata chala ki majhi hi hatyara tha."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "There was a paper boat and a bank of tears,",
+      "When he drowned, it was revealed that I was the murderer."
     ],
     "tags": [
       "Sad",
@@ -2945,8 +2945,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Insaan toh chala jaata hai par nishaan chhod jaata hai."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "How cruel are the memories of times gone by,",
+      "Man goes away but leaves a mark."
     ],
     "tags": [
       "Sad",
@@ -2988,8 +2988,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Aur woh bazaar mein hamare jazbaaton ki keemat lagate rahe."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "We had even mortgaged our souls for their love.",
+      "And they kept valuing our emotions in the market."
     ],
     "tags": [
       "Sad",
@@ -3031,8 +3031,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Sari raat karavtein badal kar savera karna padta hai."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "Sleep has gone away from my eyes just like you,",
+      "One has to change sides all night and wake up in the morning."
     ],
     "tags": [
       "Sad",
@@ -3074,8 +3074,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Rone ko toh hazaaron kandhe hain par apna hamdam nahi milta."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "There are some pains for which there is no cure,",
+      "There are thousands of shoulders to cry on but I don't find one of my own."
     ],
     "tags": [
       "Sad",
@@ -3117,8 +3117,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Ki maine ek bewafa par khud se zyada bharosa kiya."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "My only fault in the court of love was this,",
+      "That I trusted an unfaithful person more than myself."
     ],
     "tags": [
       "Sad",
@@ -3160,8 +3160,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hawa ka har jhonka ab mujhe aur raund jaata hai."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "My desires have scattered like dry leaves,",
+      "Every gust of wind now tramples me further."
     ],
     "tags": [
       "Sad",
@@ -3203,8 +3203,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Kal tak jo jan dete the aaj kamiyan ginvate hain."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "When the heart is full, people look for excuses,",
+      "Those who used to sacrifice their lives till yesterday, today make us count their shortcomings."
     ],
     "tags": [
       "Sad",
@@ -3246,8 +3246,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Apni hi ujdi hui aankhein ab mujhse dekhi nahi jatin."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "After you left, I stopped looking in the mirror,",
+      "I can no longer see my own ruined eyes."
     ],
     "tags": [
       "Sad",
@@ -3289,8 +3289,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Bas un lafzon mein ab pehle jaisi sachchai nahi rahi."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "Your letters are still kept in my old book.",
+      "Those words no longer hold the same truth as before."
     ],
     "tags": [
       "Sad",
@@ -3332,8 +3332,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Aur gale mein ghutan ho magar aankh se aansu na nikle."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "It hurts the most when you want to cry,",
+      "And there is suffocation in the throat but tears do not come out of the eyes."
     ],
     "tags": [
       "Sad",
@@ -3375,8 +3375,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Bas itna yaad rakhna ki phir aisa chahne wala na milega."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "You break my heart with passion, I will not blame you,",
+      "Just remember that you will never find such a lover again."
     ],
     "tags": [
       "Sad",
@@ -3418,8 +3418,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Use phir bhi shikayat rahi ki maine kiya hi kya hai."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "While trying to save the relationship, I myself got destroyed.",
+      "He still complained about what I had done."
     ],
     "tags": [
       "Sad",
@@ -3461,8 +3461,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Teri berukhi ne mujhe jite-ji patthar banaya hai."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "We are sitting in a gathering, yet there is silence inside,",
+      "Your indifference has turned me into a stone while I am alive."
     ],
     "tags": [
       "Sad",
@@ -3504,8 +3504,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Purane ghav aaj bhi baarish ki raaton mein tis uthte hain."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "It's just a matter of saying that time heals everything.",
+      "Old wounds still ache on rainy nights."
     ],
     "tags": [
       "Sad",
@@ -3547,8 +3547,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Padhne walon ke liye toh bas panna palat jaata hai."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "Only characters know the pain of incomplete stories,",
+      "For readers, the page simply turns."
     ],
     "tags": [
       "Sad",
@@ -3590,8 +3590,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Kaise ek hansta hua insaan rakh ka dher ban gaya."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "If you ever get some free time, come and see my ruined house.",
+      "How a smiling person became a pile of ashes."
     ],
     "tags": [
       "Sad",
@@ -3633,8 +3633,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Raat bhar khwabon ka janaza kandhon par uthaya hai."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "Don't ask why there is this shine in my eyes,",
+      "Carried the funeral procession of dreams on my shoulders the whole night."
     ],
     "tags": [
       "Sad",
@@ -3676,8 +3676,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Abhi kal hi toh kaha tha ki tere bin mar jaoonga."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "I have seen you changing faster than the changing seasons,",
+      "Just yesterday I had said that I will die without you."
     ],
     "tags": [
       "Sad",
@@ -3719,8 +3719,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Mujhe kya khabar thi ki woh meri barbadi ka sapna hai."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "I forgave every time thinking that it was mine.",
+      "Little did I know that it was a dream of my destruction."
     ],
     "tags": [
       "Sad",
@@ -3762,8 +3762,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Bhale hi tune mere hisse mein sirf kaante bichhae hon."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "Even today my heart prays for your well-being.",
+      "Even if you have only planted thorns in my part."
     ],
     "tags": [
       "Sad",
@@ -3805,8 +3805,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Jo jitna saccha hota hai woh utna hi rota hai."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "It was only after getting hurt that I understood the customs of this world,",
+      "The more truthful one is, the more he cries."
     ],
     "tags": [
       "Sad",
@@ -3848,8 +3848,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Kahin char din hansa kar phir se umar bhar na rula de."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "Now this broken heart is scared even of happiness,",
+      "May you laugh for four days and then make you cry for the rest of your life."
     ],
     "tags": [
       "Sad",
@@ -3891,8 +3891,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Kahin kisi mod par mera guzra hua kal na mil jaaye."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "Even today I am afraid to pass through the streets of your city,",
+      "May be at some point I might meet my past."
     ],
     "tags": [
       "Sad",
@@ -3934,8 +3934,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Dard toh usne mujhe poori imandari se diya hai."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "What happens if love remains incomplete, my friend?",
+      "He has given me pain with complete honesty."
     ],
     "tags": [
       "Sad",
@@ -3977,8 +3977,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Agar baras pada toh tera jhootha guroor bah jaega."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "The storm that is hidden behind silent lips,",
+      "If it rains, your false pride will be washed away."
     ],
     "tags": [
       "Sad",
@@ -4020,8 +4020,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Unhonne duniya ki khatir hamara naam hi bhula diya."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "For whom we had forgotten every ritual of the world,",
+      "They forgot our name for the sake of the world."
     ],
     "tags": [
       "Sad",
@@ -4063,8 +4063,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Kisi apne ka nazarandaz karna hi kafi hota hai."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "It is not necessary to die to be buried in a grave,",
+      "Ignoring a loved one is enough."
     ],
     "tags": [
       "Sad",
@@ -4106,8 +4106,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Dimagh janta tha tu nahi aaega par dil manta kahan hai."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "Even in the crowd of thousands, eyes kept searching for you.",
+      "My mind knew you would not come but my heart couldn't believe it."
     ],
     "tags": [
       "Sad",
@@ -4149,8 +4149,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Javani mein dil toota toh rone ki aawaz hi kho gayi."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "When childhood toys broke, I cried a little and became silent.",
+      "When my heart broke in my youth, I lost my voice of crying."
     ],
     "tags": [
       "Sad",
@@ -4192,8 +4192,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Tera ishq khatam ho gaya magar saza abhi baqi hai."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "The lamp has gone out but the smoke still remains,",
+      "Your love is over but the punishment is still pending."
     ],
     "tags": [
       "Sad",
@@ -4235,8 +4235,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Log kehte hain bade maze mein zindagi guzar rahi hai."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "I carry my own dead body on my shoulders,",
+      "People say that life is going very fun."
     ],
     "tags": [
       "Sad",
@@ -4278,8 +4278,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Qalam se syahi ki jagah sirf dard tapakta raha."
     ],
     "linesEnglish": [
-      "Silent tears of heartbreak, longing, and unspoken pain",
-      "From the depths of the heart"
+      "I was sitting to write the story of my loyalty on the pages,",
+      "Instead of ink, only pain kept dripping from the pen."
     ],
     "tags": [
       "Sad",
@@ -4321,8 +4321,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Zara machal gaye toh shahar ka shahar le doobenge."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "We are the ocean, let us remain silent,",
+      "If they get even a little nervous, they will take over the city and drown it."
     ],
     "tags": [
       "Attitude",
@@ -4364,8 +4364,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Jangal ki khamoshi khud bata deti hai ki raja kaun hai."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "The lion never brags about his strength,",
+      "The silence of the forest itself tells who is the king."
     ],
     "tags": [
       "Attitude",
@@ -4450,8 +4450,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum jahaan khade ho jaate hain qafila wahin se shuru hota hai."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "It is not in our nature to walk in a crowd,",
+      "The convoy starts from wherever we stand."
     ],
     "tags": [
       "Attitude",
@@ -4493,8 +4493,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Teri poori basti kharid le itna toh hamara sirf naam hai."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "Don't talk about status, my foolish enemy.",
+      "Our name is enough to buy your entire colony."
     ],
     "tags": [
       "Attitude",
@@ -4536,8 +4536,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Humne toh toofanon ka bhi rukh mod kar dikhaya hai."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "Please read history before messing with us.",
+      "We have shown the direction of even the storms."
     ],
     "tags": [
       "Attitude",
@@ -4579,8 +4579,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Akadna toh murdon ki khaas pahchan hua karti hai."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "Only he who has soul and values ​​bows down.",
+      "Stiffness is the special identity of dead people."
     ],
     "tags": [
       "Attitude",
@@ -4622,8 +4622,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Main uska hargiz nahi hota jo har kisi ka ho jaaye."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "This is enough to understand my mood,",
+      "I am by no means someone who can be everyone's."
     ],
     "tags": [
       "Attitude",
@@ -4665,8 +4665,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Dil mein wafa aur aankhon mein khuddari behisab rakhte hain."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "We are not kings, we are treated like Nawabis,",
+      "There is immense loyalty in the heart and selfishness in the eyes."
     ],
     "tags": [
       "Attitude",
@@ -4708,8 +4708,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Kyunki humne kabhi pith peechhe var nahi kiya."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "Even today our name is taken with respect in gatherings,",
+      "Because we never backstabbed."
     ],
     "tags": [
       "Attitude",
@@ -4751,8 +4751,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum muskura dete hain aur unka khoon sookh jaata hai."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "It is our old hobby to burn those who burn further,",
+      "We smile and their blood dries up."
     ],
     "tags": [
       "Attitude",
@@ -4794,8 +4794,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum woh vazir hain jo poori bazi akele palat dete hain."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "Not chess pawns who follow someone's instructions,",
+      "We are the ministers who single-handedly turn the tables."
     ],
     "tags": [
       "Attitude",
@@ -4837,8 +4837,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hamari toh taraqqi se hi logon ke seene jal uthte hain."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "Who needs matches here, sir?",
+      "It is our progress that makes people's hearts burn."
     ],
     "tags": [
       "Attitude",
@@ -4880,8 +4880,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Aasmaan bhi chhoo lenge par kisi ke kadmon mein girkar nahi."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "We live on our own principles and not on anyone's favors,",
+      "We will touch the sky but not by falling at anyone's feet."
     ],
     "tags": [
       "Attitude",
@@ -4923,8 +4923,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Main waqt aane par lafzon se nahi kaam se jawaab deta hoon."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "If I am silent, don't consider it my weakness.",
+      "When the time comes, I respond with actions, not words."
     ],
     "tags": [
       "Attitude",
@@ -4966,8 +4966,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Har aire-ghaire ko hum apne dushmanon mein nahi ginte."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "We also hate based on our status,",
+      "We do not count every stranger as our enemies."
     ],
     "tags": [
       "Attitude",
@@ -5009,8 +5009,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hamari nazrein hi bata deti hain ki ragon mein kiska khoon hai."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "Our kingdom does not need a crown,",
+      "Our eyes tell us whose blood is in our veins."
     ],
     "tags": [
       "Attitude",
@@ -5052,8 +5052,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Jo aankh dikhae hum uska guroor mitti mein mila dein."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "Let us place our hearts at the feet of those who meet us with love,",
+      "Let us destroy the pride of whoever shows his eyes."
     ],
     "tags": [
       "Attitude",
@@ -5095,8 +5095,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum woh shole hain jo aandhiyon mein aur bhadak uthte hain."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "Those lamps should be extinguished by the winds of time, not us.",
+      "We are the flames that flare up in storms."
     ],
     "tags": [
       "Attitude",
@@ -5138,8 +5138,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Tabhi toh aadhi duniya hamari deewani aur aadhi dushman hai."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "Both our style and our attitude are family,",
+      "That's why half the world is our fan and the other half is our enemy."
     ],
     "tags": [
       "Attitude",
@@ -5181,8 +5181,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Jahaan se humne apni kamyabi ka safar shuru kiya hai."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "Even the thoughts of people like you don't reach there.",
+      "From where we have started our journey of success."
     ],
     "tags": [
       "Attitude",
@@ -5224,8 +5224,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Akad dikhaoge toh nazar se hamesha ke liye utar jaoge."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "If you give respect, you will get double respect from us.",
+      "If you show arrogance, you will be out of sight forever."
     ],
     "tags": [
       "Attitude",
@@ -5267,8 +5267,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Aur dogle logon se yari ka rishta hum nahi rakhte."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "We do not expect fragrance from paper flowers.",
+      "And we do not maintain friendly relations with hypocritical people."
     ],
     "tags": [
       "Attitude",
@@ -5310,8 +5310,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Meri maa ki duayein meri dhal bankar chalti hain."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "Your conspiracies will not be able to spoil even a hair of mine,",
+      "My mother's blessings act as my shield."
     ],
     "tags": [
       "Attitude",
@@ -5353,8 +5353,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Iska matlab yeh nahi ki kutte jangal par raj karenge."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "What if a thorn pricks the lion's foot?",
+      "This does not mean that dogs will rule the forest."
     ],
     "tags": [
       "Attitude",
@@ -5396,8 +5396,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Jahaan duniya ruk jaati hai hum wahan se udaan bharte hain."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "We don't copy anyone, we make our own path.",
+      "Where the world stops we take flight."
     ],
     "tags": [
       "Attitude",
@@ -5439,8 +5439,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum har karz aur har zakhm ka poora hisab rakhte hain."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "There is simplicity on the face but the heart is of steel,",
+      "We keep a complete account of every debt and every wound."
     ],
     "tags": [
       "Attitude",
@@ -5482,8 +5482,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Yun pith peechhe bhaunkne se koi sikandar nahi banta."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "If you want to compete, first make yourself worthy of us.",
+      "One does not become an Alexander by barking behind one's back."
     ],
     "tags": [
       "Attitude",
@@ -5525,8 +5525,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Aaj khamosh baithe hain kal poora aasmaan napenge."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "Sir, times may be bad but our courage is not.",
+      "Today we are sitting silent, tomorrow we will measure the entire sky."
     ],
     "tags": [
       "Attitude",
@@ -5568,8 +5568,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Khauf phailane ke liye toh bas hamari maujoodgi hi kafi hai."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "Weapons are kept for hobby, my friend.",
+      "Our mere presence is enough to spread fear."
     ],
     "tags": [
       "Attitude",
@@ -5611,8 +5611,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Phate kapdon mein bhi hum shahanshahon sa raub rakhte hain."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "We do not accept becoming rich by selling our conscience.",
+      "Even in torn clothes, we have the authority of emperors."
     ],
     "tags": [
       "Attitude",
@@ -5654,8 +5654,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Aaftab ke aage jugnuon ki chamak nahi chala karti."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "Leave the way when we go out in our attitude,",
+      "The glow of fireflies does not shine before the sun."
     ],
     "tags": [
       "Attitude",
@@ -5697,8 +5697,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum aaj bhi wahin chattan ki tarah muskurate khade hain."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "Many people themselves fell while trying to bring us down,",
+      "Even today we are standing there smiling like a rock."
     ],
     "tags": [
       "Attitude",
@@ -5740,8 +5740,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Warna jis din zid par aa gaye toh bhoochal aa jaega."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "The cloak of decency has been worn just for the sake of the elders,",
+      "Otherwise, the day you become stubborn, there will be an earthquake."
     ],
     "tags": [
       "Attitude",
@@ -5783,8 +5783,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum apni kahani apne pasine aur khoon se likhte hain."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "You won't find a character like us in books,",
+      "We write our story with our sweat and blood."
     ],
     "tags": [
       "Attitude",
@@ -5826,8 +5826,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Jo jaisa milta hai use vaisa hi aaina dikha dete hain."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "We don't give our feelings unnecessarily to anyone.",
+      "Whatever is found is mirrored to others."
     ],
     "tags": [
       "Attitude",
@@ -5869,8 +5869,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Aur humein chamakne ke liye kisi ki sifarish nahi chahiye."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "The sun doesn't need anyone's permission to rise,",
+      "And we don't need anyone's recommendation to shine."
     ],
     "tags": [
       "Attitude",
@@ -5912,8 +5912,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Kaun kab badla hai mere paas sabka poora hisab hai."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "My tongue may be bitter but my heart is as clear as a mirror.",
+      "I have a complete account of who changed when."
     ],
     "tags": [
       "Attitude",
@@ -5955,8 +5955,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hamare paron mein toh poore gagan ko chirne ka dam hai."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "There must be other birds who remain happy in cages,",
+      "Our wings have the power to tear apart the entire sky."
     ],
     "tags": [
       "Attitude",
@@ -5998,8 +5998,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Jis din toota us din teri hasti ka nishaan na bachega."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "O world, don't test my patience.",
+      "The day it breaks, no trace of your personality will remain."
     ],
     "tags": [
       "Attitude",
@@ -6041,8 +6041,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Myanon mein rakhi talvarein apni dhar kabhi nahi bhooltin."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "Don't mistake our simplicity for our helplessness,",
+      "Swords kept in sheaths never lose their edge."
     ],
     "tags": [
       "Attitude",
@@ -6084,8 +6084,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Murdon se toh kabhi kisi ko koi taklif nahi hoti."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "The number of enemies shows that we are on the right path,",
+      "No one ever has any problem with the dead."
     ],
     "tags": [
       "Attitude",
@@ -6127,8 +6127,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Humne kabhi paison se kisi ki mazboori nahi kharidi."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "People salute our status and faith,",
+      "We never bought anyone's helplessness with money."
     ],
     "tags": [
       "Attitude",
@@ -6170,8 +6170,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Phir woh Khuda bhi ban jaaye toh hum palat kar nahi dekhte."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "Once someone has been removed from the heart, he has been removed,",
+      "Even if he becomes God, we will not look back."
     ],
     "tags": [
       "Attitude",
@@ -6213,8 +6213,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Kisi ke saye mein palna hamare khoon mein nahi hai."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "Obsessed with creating one's own identity,",
+      "It is not in our blood to grow up under someone's shadow."
     ],
     "tags": [
       "Attitude",
@@ -6256,8 +6256,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Jab hamari baarish hogi toh sab zameen par baith jaenge."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "Let these clay balloons fly as high as they can,",
+      "When it rains, everyone will sit on the ground."
     ],
     "tags": [
       "Attitude",
@@ -6299,8 +6299,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hire ki keemat pattharon ke bazaar mein kam nahi hoti."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "We come late to the gathering but the discussion is about us,",
+      "The price of diamond is not less in the market of stones."
     ],
     "tags": [
       "Attitude",
@@ -6342,8 +6342,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum jhoothe naqab pahan kar rishton ka vyapar nahi karte."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "Have the courage to talk looking into the eyes,",
+      "We do not trade relationships wearing false masks."
     ],
     "tags": [
       "Attitude",
@@ -6385,8 +6385,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Apna ikka hum tab dikhate hain jab samne wala badshah nikale."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "Be it a game of cards or of life, O my friend,",
+      "We show our ace when the opponent draws a king."
     ],
     "tags": [
       "Attitude",
@@ -6428,8 +6428,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Meri apni manzil hai aur meri apni alag daud."
     ],
     "linesEnglish": [
-      "Fearless royal pride, unbreakable rules, and bold grace",
-      "From the depths of the heart"
+      "Neither are jealous of anyone nor compete with anyone,",
+      "I have my own destination and my own separate race."
     ],
     "tags": [
       "Attitude",
@@ -6471,8 +6471,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Magar koi aisa nahi jo bin kahe mera hal poochh le."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "There is a lot of crowd in the shining streets of this city,",
+      "But there is no one who asks about my condition without saying anything."
     ],
     "tags": [
       "Alone",
@@ -6514,8 +6514,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Ujaalon mein apnon ke badalte chehre zyada darate hain."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "Now I don't feel any fear of darkness, my friend.",
+      "The changing faces of our loved ones in the bright light scare us the most."
     ],
     "tags": [
       "Alone",
@@ -6557,8 +6557,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Yeh na kabhi sawaal karti hai aur na kabhi saath chhodti hai."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "There is no better companion in this world than silence,",
+      "She never asks questions and never leaves her side."
     ],
     "tags": [
       "Alone",
@@ -6600,8 +6600,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Woh bhi meri tarah sitaaron ke beech bilkul tanha hai."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "My lonely nights are spent staring at the moon,",
+      "Like me, he too is completely alone among the stars."
     ],
     "tags": [
       "Alone",
@@ -6643,8 +6643,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Kyunki parchhai bhi andhera hote hi haath chhod deti hai."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "I have learned from life the skill of walking alone,",
+      "Because even the shadow leaves the hand as soon as it gets dark."
     ],
     "tags": [
       "Alone",
@@ -6686,8 +6686,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Yahan na koi jhootha dikhava hai na kisi ke roothne ka dar."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "Now the four walls of the room are my truest friends,",
+      "There is no false pretense here nor any fear of angering anyone."
     ],
     "tags": [
       "Alone",
@@ -6729,8 +6729,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Aaj khud se hi baat karke ji bahla liya karte hain."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "We too were once the life of parties,",
+      "Today I amuse myself by talking to myself."
     ],
     "tags": [
       "Alone",
@@ -6772,8 +6772,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hawa bhi dastak de darwaze par toh chaunk uthta hoon."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "The feeling of loneliness is like this in my desolate life,",
+      "Even the wind knocks on the door and I get startled."
     ],
     "tags": [
       "Alone",
@@ -6815,8 +6815,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Ek shor hai mere bhitar jise main chupchap sahta hoon."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "Despite being with everyone, I remain isolated from everyone.",
+      "There is a noise within me which I tolerate silently."
     ],
     "tags": [
       "Alone",
@@ -6858,8 +6858,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Bas yahi do chizein ab meri shamon ki sathi hain."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "A cup of tea and the deserted sky visible from the window,",
+      "These two things are now my evening companions."
     ],
     "tags": [
       "Alone",
@@ -6901,8 +6901,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Is Matlabi mele mein hum akele hi bahut achhe hain."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "People meet with meaning and disappear as soon as the meaning is gone.",
+      "We're pretty much alone in this mean fair."
     ],
     "tags": [
       "Alone",
@@ -6944,8 +6944,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Par saath chalne ko koi ek hamsaya tak nahi."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "The journey is long and there are many blisters on my feet,",
+      "But there is not even a single companion to walk with."
     ],
     "tags": [
       "Alone",
@@ -6987,8 +6987,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Tab lafzon ko zaya karne se khamosh rehna behtar hai."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "When there is no one to understand the language of your heart,",
+      "Then it is better to remain silent than to use words."
     ],
     "tags": [
       "Alone",
@@ -7030,8 +7030,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Main roz apni khoi hui hansi ko khud mein talashta hoon."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "I look for a corner away from the noisy world,",
+      "Every day I search for my lost laughter in myself."
     ],
     "tags": [
       "Alone",
@@ -7073,8 +7073,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Bikhre hue khwabon ke toote moti chunta rehta hoon."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "I sit alone and count the waves of the ocean,",
+      "I keep picking up the broken pearls of scattered dreams."
     ],
     "tags": [
       "Alone",
@@ -7116,8 +7116,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Par aadhi raat ko jise pukar sakoon aisa koi nahi."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "Hundreds of my names are registered in the long list of my phone,",
+      "But there is no one whom I can call at midnight."
     ],
     "tags": [
       "Alone",
@@ -7159,8 +7159,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Jahaan na koi ummeed tootti hai na koi dil dukhata hai."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "Loneliness is not a punishment but a deep solace,",
+      "Where no hope is broken and no heart hurts."
     ],
     "tags": [
       "Alone",
@@ -7202,8 +7202,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Khwabon mein bhi ab koi apna dastak nahi deta."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "Every day I sleep covered with the blanket of desolation,",
+      "Now no one knocks even in dreams."
     ],
     "tags": [
       "Alone",
@@ -7245,8 +7245,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Shayad uska bhi aashiyana meri tarah ujad gaya tha."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "A bird sat on a branch and remained sad for a long time,",
+      "Perhaps his home was also destroyed like mine."
     ],
     "tags": [
       "Alone",
@@ -7288,8 +7288,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Andar ka insaan toh kab ka tanhai mein so chuka hai."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "We have to laugh just to follow the rituals of society.",
+      "The person inside has long been asleep in loneliness."
     ],
     "tags": [
       "Alone",
@@ -7331,8 +7331,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Tab se logon ki berukhi ka bura lagna band ho gaya."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "Ever since I started spending time with myself,",
+      "Since then I stopped feeling bad about people's indifference."
     ],
     "tags": [
       "Alone",
@@ -7374,8 +7374,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Meri tanhai ki aawaz utni hi tez sunai deti hai."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "The darker the night gets in this city,",
+      "The voice of my loneliness sounds equally loud."
     ],
     "tags": [
       "Alone",
@@ -7417,8 +7417,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Har koi sirf ugte suraj ko salam karne mein mashgool hai."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "No one comes here to know the condition of sad faces,",
+      "Everyone is busy just saluting the rising sun."
     ],
     "tags": [
       "Alone",
@@ -7460,8 +7460,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Girta hoon toh khud hi apne aansu ponchh kar uth jaata hoon."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "I stand in front of the mirror and pat myself on the back.",
+      "If I fall, I wipe my tears and get up."
     ],
     "tags": [
       "Alone",
@@ -7503,8 +7503,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Har mod par ungli pakadne wala koi nahi milta."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "Some journeys in life have to be traveled alone,",
+      "There is no one to hold the finger at every turn."
     ],
     "tags": [
       "Alone",
@@ -7546,8 +7546,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Yeh sooni deewarein mujhe har pal katne ko daudti hain."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "Even the ticking of a clock in a closed room makes noise,",
+      "These empty walls rush to bite me every moment."
     ],
     "tags": [
       "Alone",
@@ -7589,8 +7589,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Aaj dekh lo tanhaiyon se kaisi pakki yari ho gayi."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "Sometimes I felt that I would not be able to live a moment without you,",
+      "Today see what a strong friendship has developed from loneliness."
     ],
     "tags": [
       "Alone",
@@ -7632,8 +7632,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Apne hi dayre mein ab simat kar rah gaye hain hum."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "There was no joy in anyone's coming nor any sorrow in leaving,",
+      "Now we are confined within our own limits."
     ],
     "tags": [
       "Alone",
@@ -7675,8 +7675,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Samjho usne akelepan ko apna muqaddar maan liya hai."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "When someone hides his tears while getting wet in the rain,",
+      "Understand that he has accepted loneliness as his destiny."
     ],
     "tags": [
       "Alone",
@@ -7718,8 +7718,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Mere safar mein bas udasi hi chalti hai mere saath."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "The wide footpath and the waning evening,",
+      "Only sadness accompanies me on my journey."
     ],
     "tags": [
       "Alone",
@@ -7761,8 +7761,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Unhein kya pata main khud se hi bichhda hua baitha hoon."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "People complain that I don't meet anyone anymore,",
+      "How do they know that I am sitting separated from myself."
     ],
     "tags": [
       "Alone",
@@ -7804,8 +7804,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Guzarte ajanbiyon mein jaane kis apne ko dhoondhta hoon."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "I sit for hours on an empty bench in the park,",
+      "I don't know who I find among the strangers passing by."
     ],
     "tags": [
       "Alone",
@@ -7847,8 +7847,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Jo bhi likhne aaya usne bas kata aur phad diya."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "Now the pages of the book of heart seem blank,",
+      "Whoever came to write just cut and tore it."
     ],
     "tags": [
       "Alone",
@@ -7890,8 +7890,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Warna hum toh auron ki khushi mein khud ko bhool baithe the."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "Loneliness taught me to love myself,",
+      "Otherwise we had forgotten ourselves in the happiness of others."
     ],
     "tags": [
       "Alone",
@@ -7933,8 +7933,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Kuch aisi hi dhundhli si ho gayi hai meri zindgani."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "The fog of cold nights and a dim light burning in the distance,",
+      "My life has become such a blur."
     ],
     "tags": [
       "Alone",
@@ -7976,8 +7976,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Tab jakar meri mulaqat mere apne vajood se hui."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "When all the doors of the world's hopes were closed,",
+      "Only then did I meet my own existence."
     ],
     "tags": [
       "Alone",
@@ -8019,8 +8019,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Mere kadmon ke nishaan bhi hawayein mita deti hain."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "I am a traveler on that road where there is no caravan,",
+      "Even the marks of my footsteps are erased by the winds."
     ],
     "tags": [
       "Alone",
@@ -8062,8 +8062,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Bas is bheed se door meri apni tanha duniya khair hai."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "I have no grudge against anyone and no enmity with anyone,",
+      "Well, I have my own lonely world away from this crowd."
     ],
     "tags": [
       "Alone",
@@ -8105,8 +8105,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Safai dene ka man ab kisi ke aage nahi karta."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "Now I silently listen to everyone's bitter and sweet talks,",
+      "Now I don't feel like giving clarification in front of anyone."
     ],
     "tags": [
       "Alone",
@@ -8148,8 +8148,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hazaaron logon ki basti mein kitna soona savera hai."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "There are fairs of light everywhere, yet there is darkness in the heart,",
+      "What a lonely morning it is in a colony of thousands of people."
     ],
     "tags": [
       "Alone",
@@ -8191,8 +8191,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Yahan hamdardi bhi log byaj samet vasool karte hain."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "Learn to cry on your own shoulder, friend.",
+      "Here people also recover sympathy along with interest."
     ],
     "tags": [
       "Alone",
@@ -8234,8 +8234,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Na koi chhanv mangne aata hai na koi panchhi baithta hai."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "I am standing like a dry tree in the desert of time,",
+      "Neither does anyone come to ask for shade nor does any bird sit."
     ],
     "tags": [
       "Alone",
@@ -8277,8 +8277,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Koi patthar bhi phenke toh ab halchal nahi hoti."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "My mind has become stagnant like the water of a silent lake,",
+      "Even if someone throws a stone, there is no movement."
     ],
     "tags": [
       "Alone",
@@ -8320,8 +8320,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Taki duniya mere andar ke khalipan ko na padh sake."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "I hide my empty face in the pages of books,",
+      "So that the world cannot read the emptiness inside me."
     ],
     "tags": [
       "Alone",
@@ -8363,8 +8363,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Tab se maine kisi se saath ki ummeed karna chhod diya."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "When my own shadow turned away as the evening approached,",
+      "Since then I have stopped expecting companionship from anyone."
     ],
     "tags": [
       "Alone",
@@ -8406,8 +8406,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Jo dil ek bar veeran hua woh phir kab basega shayad."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "This series of loneliness will probably continue for the rest of my life.",
+      "The heart that once became deserted will never be inhabited again."
     ],
     "tags": [
       "Alone",
@@ -8449,8 +8449,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Iyarfon ke sahare daba deta hoon dil ke jazbaat ko."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "I find solace in the sounds of music at midnight,",
+      "I suppress the emotions of my heart with the help of earphones."
     ],
     "tags": [
       "Alone",
@@ -8492,8 +8492,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "So saare lafz samet kar seene ki tijori mein rakh liye."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "I had a lot to say but couldn't find anyone to listen.",
+      "So I collected all the words and kept them in the safe of my chest."
     ],
     "tags": [
       "Alone",
@@ -8535,8 +8535,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Phir beech ke is mele mein kis baat par rona hai."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "I came alone where I have to leave alone,",
+      "Then what is there to cry about in this beach fair?"
     ],
     "tags": [
       "Alone",
@@ -8578,8 +8578,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Unhein kya khabar ki andar se kitna toota aur tanha hoon main."
     ],
     "linesEnglish": [
-      "Quiet nights of solitude, reflection, and peaceful silence",
-      "From the depths of the heart"
+      "The people of the world consider my silence as my pride,",
+      "How do they know how broken and lonely I am from within?"
     ],
     "tags": [
       "Alone",
@@ -8621,8 +8621,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Pankhon se kuch nahi hota hauslon se udaan hoti hai."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Only those who have life in their dreams reach their destination.",
+      "Nothing happens with wings, flying happens with courage."
     ],
     "tags": [
       "Motivational",
@@ -8664,8 +8664,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Wahi ek din andheron mein suraj sa chamakna janta hai."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "The traveler who knows how to steady himself even after stumbling,",
+      "He only knows how to shine like the sun in the darkness one day."
     ],
     "tags": [
       "Motivational",
@@ -8707,8 +8707,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Unke muqaddar ke panne kabhi kore nahi hua karte."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Those who write their intentions with the ink of sweat,",
+      "The pages of their destiny are never blank."
     ],
     "tags": [
       "Motivational",
@@ -8750,8 +8750,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Abhi toh poora aasmaan jeet kar dikhana baqi hai."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "We have just measured a handful of land, my friend.",
+      "We still have to conquer the whole sky and show it."
     ],
     "tags": [
       "Motivational",
@@ -8793,8 +8793,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Maidan chhod kar bhagna bahaduron ki nishani nahi."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Defeat is a lesson that gives you a chance to become better,",
+      "Running away from the field is not a sign of the brave."
     ],
     "tags": [
       "Motivational",
@@ -8836,8 +8836,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Subah ke suraj ko ugne se koi rok nahi sakta."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "No matter how dark and long the night is,",
+      "No one can stop the morning sun from rising."
     ],
     "tags": [
       "Motivational",
@@ -8879,8 +8879,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Sangharsh ki bhatti mein tap kar hi insaan kundan kahlata hai."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "By carving even a stone, it becomes the idol of God.",
+      "A person is called Kundan only after undergoing penance in the furnace of struggle."
     ],
     "tags": [
       "Motivational",
@@ -8922,8 +8922,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Jitna mehnat karne wale aksar chhod diya karte hain."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Those who rely on luck get only that much,",
+      "People who work hard often give up."
     ],
     "tags": [
       "Motivational",
@@ -8965,8 +8965,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Mallahon ka chakkar chhodo tair kar dariya par karo."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Make eye contact with the storms, attack the floods,",
+      "Leave the worry of sailors and cross the river by swimming."
     ],
     "tags": [
       "Motivational",
@@ -9008,8 +9008,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Apne seene mein kamyabi ki sulagti hui aag rakh."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Be adamant that you will not leave until you break.",
+      "Keep the burning fire of success in your chest."
     ],
     "tags": [
       "Motivational",
@@ -9051,8 +9051,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Wahi log tali bajaenge jab tu itihas rachega."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "People will laugh at you when you make a new beginning,",
+      "The same people will clap when you create history."
     ],
     "tags": [
       "Motivational",
@@ -9094,8 +9094,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Bij ko vishal vriksh banne mein thoda waqt lagta hai."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "If you want to achieve big victory in life then be patient.",
+      "It takes some time for the seed to grow into a huge tree."
     ],
     "tags": [
       "Motivational",
@@ -9137,8 +9137,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Nadi pahadon ko chir kar bhi samandar tak pahunch jaati hai."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Roads are never closed, it's just a matter of perspective.",
+      "The river cuts through the mountains and reaches the sea."
     ],
     "tags": [
       "Motivational",
@@ -9180,8 +9180,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Shayad agla hi kadam teri kamyabi ki dehleez ho."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "O traveler of the destination, don't get tired from now on.",
+      "Maybe the next step will be the threshold of your success."
     ],
     "tags": [
       "Motivational",
@@ -9223,8 +9223,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Jo pasine se nahata hai wahi itihas badalta hai."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "He who bathes in water only changes his clothes.",
+      "Only the one who bathes in sweat changes history."
     ],
     "tags": [
       "Motivational",
@@ -9266,8 +9266,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Aur toote man se koi khada nahi hota maidan mein."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "No one can ever become great with a small heart,",
+      "And no one stands in the field with a broken heart."
     ],
     "tags": [
       "Motivational",
@@ -9309,8 +9309,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Apni mehnat ke shor se soi hui taqdeer jaga de."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Stop worrying about tomorrow and put all your heart into today.",
+      "Awaken your sleeping destiny with the sound of your hard work."
     ],
     "tags": [
       "Motivational",
@@ -9352,8 +9352,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Kyunki kaante kadmon ki raftar badha diya karte hain."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Only those who walk on thorns reach their destination quickly,",
+      "Because thorns increase the speed of steps."
     ],
     "tags": [
       "Motivational",
@@ -9395,8 +9395,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Kamzor log ruk jaate hain aur janbaz bazi jeet lete hain."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Difficulties only test your intentions,",
+      "The weak ones stop and the brave ones win the battle."
     ],
     "tags": [
       "Motivational",
@@ -9438,8 +9438,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Tere andar jo taqat hai use yun bekar jaane mat de."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Believe in yourself and don't pay attention to the things of the world.",
+      "Don't let the power within you go waste."
     ],
     "tags": [
       "Motivational",
@@ -9481,8 +9481,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Par usse pehle use aasmaan chhookar dikhana hai."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Even the kite knows that in the end it has to go into the garbage,",
+      "But before that he has to touch the sky."
     ],
     "tags": [
       "Motivational",
@@ -9524,8 +9524,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Zindagi ki jang se peechhe hat jaoon woh bechara nahi hoon."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "I have fallen today but I am not defeated yet.",
+      "I am not that poor person who should step back from the battle of life."
     ],
     "tags": [
       "Motivational",
@@ -9567,8 +9567,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Sapne woh hain jo humein raat bhar sone nahi dete."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Dreams are not what we see while sleeping,",
+      "Dreams are those that do not let us sleep the whole night."
     ],
     "tags": [
       "Motivational",
@@ -9610,8 +9610,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Sher ki tarah apni manzil ki choti par khud chadhna."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "It is better to move forward alone than to be part of the crowd,",
+      "Like a lion, climb to the top of your destination yourself."
     ],
     "tags": [
       "Motivational",
@@ -9653,8 +9653,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Toh pehle suraj ki tarah jalna sikho har imtihan mein."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "If you want to shine like the sun in this world,",
+      "So first learn to burn like the sun in every examination."
     ],
     "tags": [
       "Motivational",
@@ -9696,8 +9696,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hara wahi hai jo dil se kabhi lada nahi hota."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "No goal is greater than the courage of man,",
+      "Only he who never fights with his heart is defeated."
     ],
     "tags": [
       "Motivational",
@@ -9739,8 +9739,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Mehnat ka phal sahi samay aane par sabko deta hai."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Time is not dumb, it just remains a little silent.",
+      "Hard work gives results to everyone when the right time comes."
     ],
     "tags": [
       "Motivational",
@@ -9782,8 +9782,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hamari manzil aasmaan hai raasta humein khud banana hai."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Blessed be the stairs to those who have only to reach the roof,",
+      "Our destination is the sky, we have to make the path ourselves."
     ],
     "tags": [
       "Motivational",
@@ -9825,8 +9825,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Balki manzil pane ke apne tariqe aur prayas badlo."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Never change your dreams due to fear of failure,",
+      "Rather, change your methods and efforts to achieve your destination."
     ],
     "tags": [
       "Motivational",
@@ -9868,8 +9868,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Sangharsh ke bina kisi ki bhi kahani poori nahi."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Make your wounds your strength, not weakness.",
+      "No one's story is complete without struggle."
     ],
     "tags": [
       "Motivational",
@@ -9911,8 +9911,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Aisa kaam karo ki aane wali sadiyan tumhein yaad rakhein."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Take your thoughts to such heights that even the stars bow down,",
+      "Do such work that the coming centuries will remember you."
     ],
     "tags": [
       "Motivational",
@@ -9954,8 +9954,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Shart bas itni hai ki toofan mein patvar mat chhodna."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "One day everyone's boats reach the shore,",
+      "The only condition is that you should not leave the helm in the storm."
     ],
     "tags": [
       "Motivational",
@@ -9997,8 +9997,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Duniya tere naam ke aage ek din sir jhukaegi."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Your silent hard work today will make noise tomorrow,",
+      "One day the world will bow its head before your name."
     ],
     "tags": [
       "Motivational",
@@ -10040,8 +10040,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Aur jitne wale kabhi haar ka bahana nahi rakhte."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Those who make excuses never taste success,",
+      "And winners never make excuses for losing."
     ],
     "tags": [
       "Motivational",
@@ -10083,8 +10083,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Sabr rakhne wale ki jholi mein khushiyon ka phool khilta hai."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "After every autumn comes the spring season,",
+      "The flower of happiness blooms in the bag of one who has patience."
     ],
     "tags": [
       "Motivational",
@@ -10126,8 +10126,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Musibton se ladkar hi zindagi khoobsoorti se nikharti hai."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "The eagle flies high only by going against the wind,",
+      "Life becomes beautiful only after fighting the difficulties."
     ],
     "tags": [
       "Motivational",
@@ -10169,8 +10169,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Rone se nahi ladne se taqdirein badalni padengi."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "We will have to draw the lines with our own hands,",
+      "Destinies will have to change not by crying but by fighting."
     ],
     "tags": [
       "Motivational",
@@ -10212,8 +10212,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Bar-bar girkar bhi woh humein himmat sikha jaati hai."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Even a small ant climbs a mountain,",
+      "She teaches us courage even after falling again and again."
     ],
     "tags": [
       "Motivational",
@@ -10255,8 +10255,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Utho aur phir se jut jao naya savera tumhara hai."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Failure proves that the effort was not done wholeheartedly.",
+      "Get up and get started again, the new morning is yours."
     ],
     "tags": [
       "Motivational",
@@ -10298,8 +10298,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Itni badi kamyabi hasil karo ki unki bolti band ho."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Don't answer those who taunt you with your tongue,",
+      "Achieve such great success that they will be speechless."
     ],
     "tags": [
       "Motivational",
@@ -10341,8 +10341,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Aur safalta ki keemat sirf raaton ko jagne wala janta hai."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Only the maker knows the value of an earthen pot and a family.",
+      "And only the one who stays awake at night knows the value of success."
     ],
     "tags": [
       "Motivational",
@@ -10384,8 +10384,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Rukne wale khargosh kabhi daud jita nahi karte."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Keep moving at your own pace, even if it means a tortoise's pace.",
+      "Rabbits who stop never win the race."
     ],
     "tags": [
       "Motivational",
@@ -10427,8 +10427,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Apni pareshani ko batao ki tumhara hausla kitna bada hai."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Don't tell your spirit how big your problem is,",
+      "Tell about your problems and how great is your courage."
     ],
     "tags": [
       "Motivational",
@@ -10470,8 +10470,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Tab jakar woh samraton ke mukut ki shobha banta hai."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Even a diamond endures centuries of pressure in a coal mine.",
+      "Only then does it become the adornment of the crown of the emperors."
     ],
     "tags": [
       "Motivational",
@@ -10513,8 +10513,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Har band darwaze ke paas ek nayi khidki zaroor khulti hai."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Break through the clouds of despair and find the ray of hope,",
+      "Near every closed door a new window opens."
     ],
     "tags": [
       "Motivational",
@@ -10556,8 +10556,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Kal poori duniya ke samne tumhara sir garv se uthega."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Today, my friend, bow your head in front of the books and read.",
+      "Tomorrow your head will rise with pride in front of the whole world."
     ],
     "tags": [
       "Motivational",
@@ -10599,8 +10599,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Magar safalta milte hi sari duniya saath khadi hoti hai."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "It is a bitter truth that a man is alone in a struggle.",
+      "But as soon as success is achieved, the whole world stands together."
     ],
     "tags": [
       "Motivational",
@@ -10642,8 +10642,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Ek nanhin si lau bhi ghane andhiyare ko hara deti hai."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Never let the lamp of hope extinguish in your heart,",
+      "Even a small flame can defeat the dense darkness."
     ],
     "tags": [
       "Motivational",
@@ -10685,8 +10685,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Aur itna vinamr rakho ki kamyabi sir chadhkar bol na sake."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Make yourself so strong that no sorrow can break you,",
+      "And keep yourself so humble that success cannot speak to you."
     ],
     "tags": [
       "Motivational",
@@ -10728,8 +10728,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Darshak bankar sirf taliyan bajane ke liye janm nahi liya."
     ],
     "linesEnglish": [
-      "Unstoppable courage, relentless hustle, and rising above storms",
-      "From the depths of the heart"
+      "Life is a game, win it by becoming a player,",
+      "Was not born just to be a spectator and applaud."
     ],
     "tags": [
       "Motivational",
@@ -10771,8 +10771,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Rooth mat jaana mujhse main tujhse beintha pyar karta hoon."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "I have made a mistake and I accept it wholeheartedly.",
+      "Don't get angry with me, I love you very much."
     ],
     "tags": [
       "Maafi",
@@ -10814,8 +10814,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Ek chhoti si bhool ki itni badi saza mat do."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "I hold your ears and apologize, now spit out your anger.",
+      "Don't give such a big punishment for a small mistake."
     ],
     "tags": [
       "Maafi",
@@ -10857,8 +10857,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Chahe sau bar dant le par yun baat karna band mat kar."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "Your silence is killing me from inside,",
+      "Even if you scold him a hundred times, don't stop talking like this."
     ],
     "tags": [
       "Maafi",
@@ -10900,8 +10900,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Apne samajh kar maaf kar de ghairon sa sulook mat kar."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "I am a human being, not an angel who doesn't regret me.",
+      "Forgive as you understand, don't behave like a stranger."
     ],
     "tags": [
       "Maafi",
@@ -10943,8 +10943,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Par Khuda gavah hai mere dil mein tere liye sirf pyar hai."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "I admit that some bitter words came out of my tongue,",
+      "But God is witness that I have only love for you in my heart."
     ],
     "tags": [
       "Maafi",
@@ -10986,8 +10986,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Ek bar muskura de ki meri atki hui saans laut aaye."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "My whole world has become colorless due to your anger,",
+      "Smile once so that my stuck breath comes back."
     ],
     "tags": [
       "Maafi",
@@ -11029,8 +11029,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Chalo purani baatein bhool kar ek bar phir gale lag jao."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "Relationships are precious, don't sacrifice them for anger.",
+      "Let's forget the old things and embrace each other again."
     ],
     "tags": [
       "Maafi",
@@ -11072,8 +11072,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Maafi ka talabgar hoon main yeh mera tujhko paigaam hai."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "There is moisture in the eyes and only your name on the lips,",
+      "I am asking for forgiveness, this is my message to you."
     ],
     "tags": [
       "Maafi",
@@ -11115,8 +11115,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Bas apni nazron se door mat karna warna ji na sakoonga."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "Give me whatever punishment you want, I will accept it with a smile.",
+      "Just don't let me out of your sight otherwise I won't be able to live."
     ],
     "tags": [
       "Maafi",
@@ -11158,8 +11158,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Ab pachhtave ke aansu bah rahe hain har guzarte lamhe mein."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "Due to my ignorance, I am hurting my dearest one,",
+      "Now tears of regret are flowing with every passing moment."
     ],
     "tags": [
       "Maafi",
@@ -11201,8 +11201,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Toh main ek bar nahi hazaar bar tere aage jhukne ko taiyar hoon."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "If our lovely relationship is saved by bowing down,",
+      "So I am ready to bow before you not once but a thousand times."
     ],
     "tags": [
       "Maafi",
@@ -11244,8 +11244,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Maaf kar do mujhe ki bin tere soone mere din-raat hain."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "Our emotions are bigger than pride and ego,",
+      "Forgive me that my days and nights are spent without you."
     ],
     "tags": [
       "Maafi",
@@ -11287,8 +11287,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Meri wajah se teri aankh bhigi yeh soch kar rooh kanpti hai."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "I cannot see the lines of sadness on your face,",
+      "My heart shudders at the thought of your eyes getting wet because of me."
     ],
     "tags": [
       "Maafi",
@@ -11330,8 +11330,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Teri har chhoti-badi khushi ka khud se zyada khayal rakhoonga."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "I promise that after today I will never give you a chance to complain.",
+      "I will take more care of your every little and big happiness than my own."
     ],
     "tags": [
       "Maafi",
@@ -11373,8 +11373,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Ab maan bhi jao warna dil ro-ro kar bimar ho jaega."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "Resentment has its place and love has its place, friend.",
+      "Now agree, otherwise your heart will become sick from crying."
     ],
     "tags": [
       "Maafi",
@@ -11416,8 +11416,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Teri adalat mein bas ek muskaan ki bhikh mangta hoon."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "I am a criminal, I am standing in your court with my head bowed.",
+      "I just beg for a smile in your court."
     ],
     "tags": [
       "Maafi",
@@ -11459,8 +11459,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Tujhe chot pahuncha kar main khud bhi chain se soya nahi."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "My words were wrong but my intentions were never bad.",
+      "I myself did not sleep peacefully after hurting you."
     ],
     "tags": [
       "Maafi",
@@ -11502,8 +11502,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Teri hansi ke bina mere aangan ka ek phool na khilega."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "You will not find peace until you forgive.",
+      "Without your laughter not a single flower in my yard will bloom."
     ],
     "tags": [
       "Maafi",
@@ -11545,8 +11545,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Par yun munh mod kar chale jaane ka haq maine nahi diya."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "You have the right to be angry with me and fight,",
+      "But I did not give him the right to turn his face and go away."
     ],
     "tags": [
       "Maafi",
@@ -11588,8 +11588,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Apni har bhool par dil se pashchatap kiya hai maine."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "I have stayed awake the whole night waiting for you,",
+      "I have repented from my heart for every mistake I have made."
     ],
     "tags": [
       "Maafi",
@@ -11631,8 +11631,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Par sacche dost ek Sorry par sab kuch bhula dete hain."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "Sometimes disagreements happen in friendship, my friend.",
+      "But true friends forget everything after one sorry."
     ],
     "tags": [
       "Maafi",
@@ -11674,8 +11674,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Sach kehta hoon tujhe naraz rakhkar ek pal jiya nahi jaata."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "I no longer drink the poison of your indifference.",
+      "I tell you the truth, I cannot live a moment by keeping you angry."
     ],
     "tags": [
       "Maafi",
@@ -11717,8 +11717,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Meri khataein tum bhool jao tumhara gussa main pi jaoon."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "Let's make a new beginning again, both of us.",
+      "You forget my accounts and I drink your anger."
     ],
     "tags": [
       "Maafi",
@@ -11760,8 +11760,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Apni rahmat ki nazar kar de aur mita de saare gham."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "I am standing at your doorstep with folded hands, O my soulmate,",
+      "Show your mercy and erase all the sorrows."
     ],
     "tags": [
       "Maafi",
@@ -11803,8 +11803,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Itni khoobsurat mohabbat ko yun khamoshi mein mat jaane do."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "Don't let the wall of misunderstanding come between us,",
+      "Don't let such a beautiful love go into silence."
     ],
     "tags": [
       "Maafi",
@@ -11846,8 +11846,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Par ab maan bhi jao ki tumhein seene se lagaoon."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "How can I tell you how cute even anger looks on you?",
+      "But now agree to let me hug you."
     ],
     "tags": [
       "Maafi",
@@ -11889,8 +11889,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Is bar bhi maaf kar de ki tu hi meri ibadat hai."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "It is your old habit to tolerate my foolishness.",
+      "Please forgive me this time also because you are my worship."
     ],
     "tags": [
       "Maafi",
@@ -11932,8 +11932,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Tere har aansu ka bojh maine apni palkon par uthaya hai."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "If you have hurt my heart then I too have no peace.",
+      "I have borne the burden of every tear of yours on my eyelids."
     ],
     "tags": [
       "Maafi",
@@ -11975,8 +11975,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Magar is janleva sannate ko ab hamare beech se hata do."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "Whatever is in your heart, say it to your heart's content,",
+      "But remove this deadly silence from us now."
     ],
     "tags": [
       "Maafi",
@@ -12018,8 +12018,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Mujhe jeet nahi chahiye mujhe bas tum chahiye sansar mein."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "I accept defeat, you have won this dispute,",
+      "I don't want victory, I just want you in this world."
     ],
     "tags": [
       "Maafi",
@@ -12061,8 +12061,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Aao baithkar suljha lein apne dil ke saare afsane."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "I have prepared a cup of tea and brought it to melt your anger.",
+      "Come let's sit down and solve all the mysteries of our hearts."
     ],
     "tags": [
       "Maafi",
@@ -12104,8 +12104,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Ghairon se toh insaan bas haath milakar nikal jaata hai."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "Someone gets angry with one's own and celebrates one's own,",
+      "A person just shakes hands with strangers and leaves."
     ],
     "tags": [
       "Maafi",
@@ -12147,8 +12147,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Isse pehle ki der ho jaaye mujhe dil se maaf kar de."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "There is no assurance of time, when the thread of breathing breaks,",
+      "Please forgive me from your heart before it's too late."
     ],
     "tags": [
       "Maafi",
@@ -12190,8 +12190,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Bin tere toh mere charon taraf bas ghutan bhari hawa hai."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "Your forgiveness is the only medicine for my wounded heart,",
+      "Without you there is only suffocating air all around me."
     ],
     "tags": [
       "Maafi",
@@ -12233,8 +12233,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Phir se mahka de hamari mohabbat ke murjhae phool ko."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "Please consider me foolish and please forgive this mistake of mine today.",
+      "Give fragrance to the withered flower of our love again."
     ],
     "tags": [
       "Maafi",
@@ -12276,8 +12276,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Apni ek mithi nazar se meri rooh ko thandak de de."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "I have been burning in the fire of regret since yesterday evening,",
+      "Give coolness to my soul with one of your sweet glances."
     ],
     "tags": [
       "Maafi",
@@ -12319,8 +12319,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Par yakeen maan tere siwa is dil mein koi na samaya hai."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "I know I have hurt your trust a little,",
+      "But believe me, there is no one else in this heart except you."
     ],
     "tags": [
       "Maafi",
@@ -12362,8 +12362,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Jab tak tu hans na de tab tak tere paas hi baithoonga aaj."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "Today I will make every effort to appease the angry moon.",
+      "Today I will sit near you until you laugh."
     ],
     "tags": [
       "Maafi",
@@ -12405,8 +12405,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Aur mujhe pata hai tera dil samandar se bhi bada hai."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "Only those with a big heart often forgive others.",
+      "And I know your heart is bigger than the ocean."
     ],
     "tags": [
       "Maafi",
@@ -12448,8 +12448,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Aao ek chhoti si muskaan se saare gile mita dete hain."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "Untie the knot of bitter words and blow them away,",
+      "Come let's erase all the grudges with a small smile."
     ],
     "tags": [
       "Maafi",
@@ -12491,8 +12491,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Mera apna hi aks mujhe mera kasoor yaad dilata hai."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "If you are angry then even the mirror looks away from me,",
+      "My own reflection reminds me of my mistake."
     ],
     "tags": [
       "Maafi",
@@ -12534,8 +12534,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Thaam le mera haath aur mujhe phir se apna kah de."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "A few moments of anger may not take away years of love,",
+      "Hold my hand and call me yours again."
     ],
     "tags": [
       "Maafi",
@@ -12577,8 +12577,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Meri sari khushiyan judi hain bas teri ek muskaan se."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "What is the shame in saying sorry when it is related to your life?",
+      "All my happiness is linked to just one smile of yours."
     ],
     "tags": [
       "Maafi",
@@ -12620,8 +12620,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Toh main apni sari zindagi tere kadmon mein baha doon."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "If my crying calms your anger, O human being,",
+      "So I will spend my entire life at your feet."
     ],
     "tags": [
       "Maafi",
@@ -12663,8 +12663,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Par ab saaya bankar rahoonga zindagi ke har mod par."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "I admit that I could not support you at that juncture,",
+      "But now I will remain as a shadow at every turn of life."
     ],
     "tags": [
       "Maafi",
@@ -12706,8 +12706,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Teri narazgi ke aage apni har dalil haar raha hoon."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "I am apologizing with my eyes, not with my silent lips.",
+      "I am losing every argument before your anger."
     ],
     "tags": [
       "Maafi",
@@ -12749,8 +12749,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Ek mauqa aur de do apne is gunahgar ke liye."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "I have brought flowers for my angry government,",
+      "Give one more chance to this criminal of yours."
     ],
     "tags": [
       "Maafi",
@@ -12792,8 +12792,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Maaf kar do mujhe kyunki tummein hi basti meri jan hai."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "Bowing down in relationships is not a weakness but a sign of greatness.",
+      "Forgive me because my life resides in you only."
     ],
     "tags": [
       "Maafi",
@@ -12835,8 +12835,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Kar de maaf ki aaj mera khoya sukoon mil uthega."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "With your one yes, my ruined garden will blossom again.",
+      "Forgive me, I will find my lost peace today."
     ],
     "tags": [
       "Maafi",
@@ -12878,8 +12878,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Gale laga kar kah de ki chal ja tujhe maaf kiya."
     ],
     "linesEnglish": [
-      "Humble apology from the heart to heal a cherished bond",
-      "From the depths of the heart"
+      "Don't test my yearning and my patience so much,",
+      "Hug me and tell me to go away, I forgive you."
     ],
     "tags": [
       "Maafi",
@@ -12921,8 +12921,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum ladke hain janab apna dard kahan kisi ko dikhate hain."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "Bear the burden of the house on your shoulders with a smile on your face,",
+      "Sir, we are boys, where do we show our pain to anyone?"
     ],
     "tags": [
       "Boy",
@@ -12964,8 +12964,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Ladke apni yari mein hamesha wafadaar rehte hain."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "Even if your pockets are empty, you still remain kind to your friends.",
+      "Boys are always loyal in their friendship."
     ],
     "tags": [
       "Boy",
@@ -13007,8 +13007,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Khvahishein mar kar ghar ki zaroortein khadi kar deti hain."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "Even before age, we are given greater responsibilities,",
+      "Desires kill the needs of the house."
     ],
     "tags": [
       "Boy",
@@ -13050,8 +13050,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Seene mein toofan chhupa kar muskurana sikhaya gaya."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "We were silenced since childhood by saying that boys don't cry.",
+      "Taught to smile while hiding the storm in the chest."
     ],
     "tags": [
       "Boy",
@@ -13093,8 +13093,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum ladke toote dil mein bhi manzil ka junoon dhoondhte hain."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "Find solace in the speed of the bike and sipping tea,",
+      "We boys find the passion for the destination even in a broken heart."
     ],
     "tags": [
       "Boy",
@@ -13136,8 +13136,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Pita ke pasine ki khatir apne shauq bhula jaate hain."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "We fight with the whole world for mother's lap,",
+      "They forget their hobbies for the sake of their father's sweat."
     ],
     "tags": [
       "Boy",
@@ -13179,8 +13179,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum ladke jis se judte hain rishta aakhir tak nibhate hain."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "They are tough in appearance but have a heart like wax,",
+      "We boys maintain our relationship with whomever we connect with till the end."
     ],
     "tags": [
       "Boy",
@@ -13222,8 +13222,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Ek ladka ghar ki izzat ke liye raat-din tapta hai."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "The one who tolerates silently even after hearing the taunts of unemployment,",
+      "A boy struggles day and night for the honor of his family."
     ],
     "tags": [
       "Boy",
@@ -13265,8 +13265,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum ladkon ko apne dam par hi shikhar tak pahunchna hai."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "Arrogance is not our identity, it is just a jewel of selfishness,",
+      "We boys have to reach the top on our own."
     ],
     "tags": [
       "Boy",
@@ -13308,8 +13308,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Bas yahi taqat badal deti hai har ladke ki taqdeer."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "A torn wallet and a family photo inside it,",
+      "Only this power changes the destiny of every boy."
     ],
     "tags": [
       "Boy",
@@ -13351,8 +13351,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Ek ladki ki khushi mein apna saara gussa haar deta hai."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "If love is true then the boy sacrifices everything,",
+      "He loses all his anger in the happiness of a girl."
     ],
     "tags": [
       "Boy",
@@ -13394,8 +13394,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Sharifon ke liye bhai aur dushmanon ke liye kal kahlate hain."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "We neither bow down to anyone nor let anyone down,",
+      "For noble people it is called brother and for enemies it is called Kaal."
     ],
     "tags": [
       "Boy",
@@ -13437,8 +13437,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Phone par maa poochhe toh badhiya khana khaya batate hain."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "Far away from home, in a foreign country, they eat dry bread and sleep,",
+      "When my mother asks on the phone, she tells me that she ate good food."
     ],
     "tags": [
       "Boy",
@@ -13480,8 +13480,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Seedha-sada ladka bhi mehnat se sitara bankar chamakta hai."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "Our pride is reflected in our character, not in branded clothes.",
+      "Even a simple boy shines as a star through hard work."
     ],
     "tags": [
       "Boy",
@@ -13523,8 +13523,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Warna bewajah chup rehna Ladkon Ki fitrat mein nahi hota."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "When a boy becomes silent then understand that he is broken from within.",
+      "Otherwise it is not in the nature of boys to remain silent unnecessarily."
     ],
     "tags": [
       "Boy",
@@ -13566,8 +13566,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Ek aawaz par jan hazir karne ki aadat hua karti hai."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "The gathering of friends is our real wealth.",
+      "There is a habit of sacrificing one's life for one voice."
     ],
     "tags": [
       "Boy",
@@ -13609,8 +13609,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Ki hum ladke apne seene mein kitne samandar palte hain."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "Half burnt cigarettes or cups of tea know in loneliness,",
+      "How many oceans we boys keep in our chests."
     ],
     "tags": [
       "Boy",
@@ -13652,8 +13652,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Wahi bhai uski raksha ke liye chattan sa ad padta hai."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "The one who hides in the corner and cries at the farewell of his sister,",
+      "The same brother stands firm as a rock to protect her."
     ],
     "tags": [
       "Boy",
@@ -13695,8 +13695,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Kal hamara hi hoga bhale hi thoda kathin aaj hai."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "We are not proud of our looks, we are proud of our sweat,",
+      "Tomorrow will be ours even if today is a little difficult."
     ],
     "tags": [
       "Boy",
@@ -13738,8 +13738,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Yahan muskurahat toh dikhti hai par aankhein nam nahi hotin."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "Boys' life is also no less than a test.",
+      "Here smiles are visible but eyes are not moist."
     ],
     "tags": [
       "Boy",
@@ -13781,8 +13781,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum ladke sanskaron se bandhe hain kamzor mat samajhna."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "Respect is in our blood, don't consider it a fear.",
+      "We boys are bound by values, don't consider us weak."
     ],
     "tags": [
       "Boy",
@@ -13824,8 +13824,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Bade bete aksar ghar mein doosre pita ka farz nibhate hain."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "Even if your shoes wear out, you get new ones for your younger brother.",
+      "Elder sons often perform the duties of second father in the house."
     ],
     "tags": [
       "Boy",
@@ -13867,8 +13867,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum zakhm khakar bhi mahir hain shan se jeene mein."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "There is no sound of heartbreak in the chest of us boys,",
+      "We are expert in living with dignity even after getting injured."
     ],
     "tags": [
       "Boy",
@@ -13910,8 +13910,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Us ladke ke apne sapne aksar almari mein so jaein."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "As soon as the salary comes, everyone's demands are exhausted.",
+      "Your dreams of that boy often come to sleep in the wardrobe."
     ],
     "tags": [
       "Boy",
@@ -13953,8 +13953,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum ladke musibton ko dekhkar kabhi peechhe nahi hatte hain."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "They enter the battlefield with a heart like a lion,",
+      "We boys never step back after seeing problems."
     ],
     "tags": [
       "Boy",
@@ -13996,8 +13996,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Woh pyar na bhi kare par samman hamesha dil se karta."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "A true boy never plays with anyone's honor,",
+      "Even if he doesn't love you, he always respects you from the heart."
     ],
     "tags": [
       "Boy",
@@ -14039,8 +14039,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Woh ladke waqt ki mar sah-sah kar faulad ban jaate hain."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "Those who become ripe with experiences before the beard turns white,",
+      "Those boys become steel after enduring the ravages of time."
     ],
     "tags": [
       "Boy",
@@ -14082,8 +14082,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum ladke kam shabdon mein bhi gehri baat kehte hain."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "Keep your simplicity far away from the world of show,",
+      "We boys say deep things even in few words."
     ],
     "tags": [
       "Boy",
@@ -14125,8 +14125,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Ek ladke ko zamane ke asli rang bahut jaldi dikhte hain."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "When there is no money in the pocket then even our own people seem like strangers.",
+      "A boy sees the true colors of the times very quickly."
     ],
     "tags": [
       "Boy",
@@ -14168,8 +14168,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Woh ladka apni sharafat ka sabse bada saboot deta hai."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "The one who does not curse even after being deceived in love,",
+      "That boy gives the biggest proof of his decency."
     ],
     "tags": [
       "Boy",
@@ -14211,8 +14211,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Ki ek ladke ke kandhon par kitni anakhi parwah hai."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "Witness the footsteps strolling on the terrace at two o'clock in the night,",
+      "That so much untold care rests on the shoulders of one boy."
     ],
     "tags": [
       "Boy",
@@ -14254,8 +14254,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Daga karoge toh mudkar tumhara naam bhi nahi lenge."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "If you are loyal to us, we will put our lives at risk.",
+      "If you betray then they will not even turn around and take your name."
     ],
     "tags": [
       "Boy",
@@ -14297,8 +14297,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Bina kisi shikayat ke har din angaron par chalna hai."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "It is not easy to be a boy, you have to prove yourself at every turn,",
+      "Have to walk on hot coals every day without any complaints."
     ],
     "tags": [
       "Boy",
@@ -14340,8 +14340,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum ladke dil ke raja hain na ki jazbaaton ke vyapar."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "O actor of the world, don't be fooled by our simplicity.",
+      "We boys are kings of the heart and not traders of emotions."
     ],
     "tags": [
       "Boy",
@@ -14383,8 +14383,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Wahi ladka ek din apne khandan ka naam roshan kar jaata hai."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "The one who pays every debt without a wrinkle on his forehead,",
+      "That same boy one day brings glory to his family."
     ],
     "tags": [
       "Boy",
@@ -14426,8 +14426,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum ladke dushmani bhi mardon ki tarah aamne-samne rakhte hain."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "Our anger is strong but we keep our hearts as clean as children.",
+      "We boys also have enmity with each other like men."
     ],
     "tags": [
       "Boy",
@@ -14469,8 +14469,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Us kamane wale ladke ki pida koi kitaab nahi likhti."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "Who does not get leave from home even during festivals,",
+      "No book writes the pain of that earning boy."
     ],
     "tags": [
       "Boy",
@@ -14512,8 +14512,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum ladke virasat se zyada apni mehnat par fakhr karte hain."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "Have the skill to create a peak from zero on their own,",
+      "We boys are more proud of our hard work than our heritage."
     ],
     "tags": [
       "Boy",
@@ -14555,8 +14555,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Khud hi marham banna padta hai apne ghav mitane ko."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "Boys often don't get a shoulder to rest their heads on.",
+      "You have to become your own balm to heal your wounds."
     ],
     "tags": [
       "Boy",
@@ -14598,8 +14598,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Har sangharshashil ladke ke sir par swabhimaan ka taj hota hai."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "There is a different royal style in our silence too,",
+      "Every struggling boy has a crown of self-respect on his head."
     ],
     "tags": [
       "Boy",
@@ -14641,8 +14641,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum ladkon ke seene mein basta hai poora aasmaan bhi."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "There are people who are mad in love and there are rocks in duty,",
+      "The whole sky resides in the chest of us boys."
     ],
     "tags": [
       "Boy",
@@ -14684,8 +14684,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Us ladke ke aage farishta bhi apna shish jhukata hai."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "The one who brings father's medicine even wearing broken slippers,",
+      "Even the angel bows his head before that boy."
     ],
     "tags": [
       "Boy",
@@ -14727,8 +14727,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Pyar ke do mithe bol hi hamare har dukh ki achook dawa hai."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "We are not hungry for expensive gifts but just a little respect,",
+      "Two sweet words of love are the perfect medicine for all our sorrows."
     ],
     "tags": [
       "Boy",
@@ -14770,8 +14770,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum ladke koyle ki khan se hira bankar nikalte hain."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "We move forward taking the taunts of the times as our strength.",
+      "We boys come out of the coal mine as diamonds."
     ],
     "tags": [
       "Boy",
@@ -14813,8 +14813,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum ladke jis rah chalein use yadgar kar dein."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "Give up your life in friendship and cross the limits in enmity,",
+      "Let us boys remember the path we walk."
     ],
     "tags": [
       "Boy",
@@ -14856,8 +14856,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Subah hote hi chehra dhokar phir se jang mein jut jaate hain."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "Wet the pillow behind the closed door of the room,",
+      "As soon as the morning comes, they wash their faces and engage in battle again."
     ],
     "tags": [
       "Boy",
@@ -14899,8 +14899,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Isi usool par qayam har khandani ladke ki shan hai."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "Respecting girls is the mark of real manhood.",
+      "Every family based on this principle is the pride of the boy."
     ],
     "tags": [
       "Boy",
@@ -14942,8 +14942,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum ladke kaam karke dikhate hain fizool nahi bolte."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "Even if millions of storms come, our courage does not waver,",
+      "We boys work hard and do not talk unnecessarily."
     ],
     "tags": [
       "Boy",
@@ -14985,8 +14985,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Rab har us mehnatkash ladke ka nasib roshan kare."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "The one who brings light to the house by sacrificing his happiness,",
+      "May God brighten the fortunes of every hardworking boy."
     ],
     "tags": [
       "Boy",
@@ -15028,8 +15028,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum Ladkon Ki yahi kahani sabse alag aur khaas hai."
     ],
     "linesEnglish": [
-      "Silent responsibilities, loyal brotherhood, and a boy's resilience",
-      "From the depths of the heart"
+      "There is a sea of ​​pain in the heart and a thirst for success in the eyes,",
+      "This story of us boys is different and special."
     ],
     "tags": [
       "Boy",
@@ -15071,8 +15071,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Main aaj ki nari hoon apne swabhimaan ki pahredar bhi hoon."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "I am as soft as a flower but when the time comes, I am also a sword.",
+      "I am today's woman and also a guardian of my self-respect."
     ],
     "tags": [
       "Girl",
@@ -15114,8 +15114,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Do gharon ko roshan karne wali khushiyon ki pahchan hoon main."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "I am not Papa's angel, I am the pride of Papa's head,",
+      "I am the personification of happiness that illuminates two houses."
     ],
     "tags": [
       "Girl",
@@ -15157,8 +15157,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Jhoothe dikhave se door mera apna alag kirdar hai."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "My simplicity is my most beautiful decoration,",
+      "I have my own distinct character, away from false pretenses."
     ],
     "tags": [
       "Girl",
@@ -15200,8 +15200,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Aandhiyon mein bhi udaan bharna janti hoon mujhe mom mat samajhna."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "Gentleness is my style, don't consider it my weakness.",
+      "I know how to fly even in storms, don't consider me a wax."
     ],
     "tags": [
       "Girl",
@@ -15243,8 +15243,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Meri desi ada ke aage fiki hai sari duniya ki chandni."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "A line of kajal and a small dot on the forehead,",
+      "The moonlight of the whole world pales in comparison to my desi style."
     ],
     "tags": [
       "Girl",
@@ -15286,8 +15286,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Apni mehnat se likhi hui kamyabi ka naya paigaam hoon."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "I am not a support for anyone's destination, I am a destination myself.",
+      "I am a new message of success written by my hard work."
     ],
     "tags": [
       "Girl",
@@ -15329,8 +15329,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Mere aatmavishvas ke aage har andhera khud simatta hai."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "My royal style is reflected even in the sparkle of the earrings,",
+      "Every darkness shrinks before my confidence."
     ],
     "tags": [
       "Girl",
@@ -15372,8 +15372,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Had par karoge toh tumhari aukaat dikhana janti hoon main."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "If you respect me, I know how to make you sit on your eyelids.",
+      "If you cross the limit, I know how to show you my worth."
     ],
     "tags": [
       "Girl",
@@ -15415,8 +15415,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Hum ladkiyan har kirdar mein bemisal hain kisi se kam nahi."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "He has the skill to handle the kitchen and also the power to scale the sky.",
+      "We girls are incomparable in every role, no less than anyone else."
     ],
     "tags": [
       "Girl",
@@ -15458,8 +15458,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Parivaar ki khushi ke liye hum har dard hanskar sahan karte hain."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "Don't go by my smile, there are thousands of secrets buried in it,",
+      "For the happiness of the family, we bear every pain with a smile."
     ],
     "tags": [
       "Girl",
@@ -15501,8 +15501,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Mere usool aur meri maryada chattan ki tarah atoot hain."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "I don't need a crown, my values ​​are my crown,",
+      "My principles and my dignity are unbreakable like a rock."
     ],
     "tags": [
       "Girl",
@@ -15544,8 +15544,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Main woh parinda hoon jo hauslon se chir de aasmane."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "Don't try to clip my wings, O conservative world,",
+      "I am that bird that tears the sky with courage."
     ],
     "tags": [
       "Girl",
@@ -15587,8 +15587,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Main beti hoon jahaan jaati hoon jannat basati hoon."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "I am called the splendor of my mother's house and Lakshmi of my in-laws' house,",
+      "I am a daughter, I create heaven wherever I go."
     ],
     "tags": [
       "Girl",
@@ -15630,8 +15630,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Meri khuddari hi mere chehre par noor bankar chamakti hai."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "My beauty is reflected in my thoughts, not in makeup.",
+      "My selfishness shines as light on my face."
     ],
     "tags": [
       "Girl",
@@ -15673,8 +15673,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Main apne sapnon ki udaan ka khud aaghaz karti hoon."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "I am not proud of anyone's money, but of my skills.",
+      "I myself start the flight of my dreams."
     ],
     "tags": [
       "Girl",
@@ -15716,8 +15716,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Phir duniya ki koi deewar uska raasta rok nahi pati."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "When a girl decides to change her destiny,",
+      "Then no wall in the world can block his path."
     ],
     "tags": [
       "Girl",
@@ -15759,8 +15759,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Mujhe parwah nahi is jalne wali duniya ke tanon ki."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "I am the princess of my beloved courtyard of Babylon,",
+      "I don't care about the taunts of this burning world."
     ],
     "tags": [
       "Girl",
@@ -15802,8 +15802,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Apni sanskriti se jude rehna hi mera asli vaibhav hai."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "Keeping a scarf on my head is not my helplessness, it is my pride.",
+      "Staying connected to my culture is my real glory."
     ],
     "tags": [
       "Girl",
@@ -15845,8 +15845,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Swabhimaan par aanch aaye toh kali ban jaana janti hoon."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "If I love, I know how to perform devotion like Mira,",
+      "I know how to turn black if my self-respect comes under attack."
     ],
     "tags": [
       "Girl",
@@ -15888,8 +15888,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Main woh kitaab hoon jise har koi samajh nahi pata."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "Don't try to test me, you foolish traveller.",
+      "I am that book which not everyone understands."
     ],
     "tags": [
       "Girl",
@@ -15931,8 +15931,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Unhein kya pata meri chuppi mein kitne toofan palte hain."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "If I remain silent, people consider me speechless.",
+      "How do they know how many storms arise in my silence?"
     ],
     "tags": [
       "Girl",
@@ -15974,8 +15974,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Ab kisi ke jhoothe sahare ki mohtaj nahi hoon main."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "I have learned to smile after wiping my tears,",
+      "Now I am not dependent on anyone's false support."
     ],
     "tags": [
       "Girl",
@@ -16017,8 +16017,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Main beti hoon bina shart sab par pyar lutati hoon."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "Every corner of the house chirps with the chime of anklets,",
+      "I am a daughter and I love everyone unconditionally."
     ],
     "tags": [
       "Girl",
@@ -16060,8 +16060,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Jahaan log haar maan lein main wahin se jeet leti hoon."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "I don't ask for equal rights, I snatch them on my own,",
+      "Where people give up, I win from there."
     ],
     "tags": [
       "Girl",
@@ -16103,8 +16103,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Main apni sharton par jiti hoon bheed se nahi darti."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "My attitude is my identity, I don't copy anyone.",
+      "I live on my own terms and am not afraid of the crowd."
     ],
     "tags": [
       "Girl",
@@ -16146,8 +16146,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Main kisi ke haath ka khilauna nahi khud apni taqdeer hoon."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "I am the shadow of my mother and the image of my father's courage,",
+      "I am not a toy in anyone's hands, I am my own destiny."
     ],
     "tags": [
       "Girl",
@@ -16189,8 +16189,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Kapdon se jaj karne walon khot tumhari nigahon mein hai."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "Whether I wear a suit or jeans, my decency is in my eyes.",
+      "Those who judge by clothes, the fault lies in your eyes."
     ],
     "tags": [
       "Girl",
@@ -16232,8 +16232,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Itna bada kaleja sirf ek ladki hi dikha sakti hai."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "She leaves her home and makes someone else's home her own.",
+      "Only a girl can show such a big heart."
     ],
     "tags": [
       "Girl",
@@ -16275,8 +16275,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Jo qadr na jaane meri main uski rah nahi takti."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "I have a shine like a diamond, I don't care about coal,",
+      "I don't wait for someone who doesn't value me."
     ],
     "tags": [
       "Girl",
@@ -16318,8 +16318,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Meri izzat anmol hai bazaron mein yeh milti nahi."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "Eating sentiments is not my habit, I just don't open up to everyone.",
+      "My respect is priceless, it is not available in the markets."
     ],
     "tags": [
       "Girl",
@@ -16361,8 +16361,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Main apne aane wale kal ki sabse sunahri jhalki hoon."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "I am a free-spirited girl who runs after dreams.",
+      "I am the brightest glimpse of my future."
     ],
     "tags": [
       "Girl",
@@ -16404,8 +16404,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Main girkar bhi har bar duguni taqat se uth jaati hoon."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "I make the haters jealous with my success,",
+      "Even after falling, I get up with double the strength every time."
     ],
     "tags": [
       "Girl",
@@ -16447,8 +16447,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Har mushkil ko hara de aisa mera buland andaaz hai."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "There is peace in my laughter and steel in my intentions,",
+      "I have a strong belief that I can overcome every difficulty."
     ],
     "tags": [
       "Girl",
@@ -16490,8 +16490,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Waqt ne sikha diya hai mujhe har roop mein dhalna bhi."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "I am both a rose petal and a thorn of protection,",
+      "Time has taught me to adapt to every form."
     ],
     "tags": [
       "Girl",
@@ -16533,8 +16533,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Main aaj ki beti hoon sitaaron ke par dikhti hoon."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "Going beyond the lines of fate, I write with hard work,",
+      "I am today's daughter, I see beyond the stars."
     ],
     "tags": [
       "Girl",
@@ -16576,8 +16576,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Ek bar man se utar gaye toh mudkar khabar nahi leti."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "I never give a second chance to those who cheat.",
+      "Once it is out of your mind, there is no turning back to take notice."
     ],
     "tags": [
       "Girl",
@@ -16619,8 +16619,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Pyar se pesh aaoge toh Khuda ki sabse pyari rahmat hoon."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "If I am straight then don't consider me a cow, if it is crooked then I am in trouble.",
+      "If you treat me with love, I am God's sweetest mercy."
     ],
     "tags": [
       "Girl",
@@ -16662,8 +16662,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Main khud mein mukammal hoon yahi baat banati hai mujhe khaas."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "Wavy curves of open hair and deep trust in the eyes,",
+      "I am complete in myself, this is what makes me special."
     ],
     "tags": [
       "Girl",
@@ -16705,8 +16705,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Phir bhi samaj poochhta hai ki betiyan kya kar sakti hain."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "We have performed our duty better than our sons at every turn,",
+      "Still society asks what daughters can do."
     ],
     "tags": [
       "Girl",
@@ -16748,8 +16748,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Main apne kadmon ki aahat se nayi manzilein gadhti hoon."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "I have the skill to win hearts and manipulate the mind.",
+      "I create new destinations with the sound of my footsteps."
     ],
     "tags": [
       "Girl",
@@ -16791,8 +16791,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Kisi ko rijhane ke liye main apna roop nahi badalti hoon."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "I am fond of dressing up for my own happiness.",
+      "I don't change my appearance to please anyone."
     ],
     "tags": [
       "Girl",
@@ -16834,8 +16834,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Ek stri apne parivaar ke liye apna aapa bhi bhoolti hai."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "Hiding the pain in her chest, she serves love to everyone,",
+      "A woman forgets even her own self for the sake of her family."
     ],
     "tags": [
       "Girl",
@@ -16877,8 +16877,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Main rukne ke liye nahi naya itihas rachne ko nikli hoon."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "Those who are jealous of my flight, please make the sky bigger,",
+      "I have set out to create new history, not to stop."
     ],
     "tags": [
       "Girl",
@@ -16920,8 +16920,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Main sahi aur galat ke beech saf faisla rakhti hoon."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "I have the courage to break a rock even in my delicate wrist,",
+      "I have a clear decision between right and wrong."
     ],
     "tags": [
       "Girl",
@@ -16963,8 +16963,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Mera rutba mere kaam se hai kisi ke zor se nahi."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "A lioness is recognized by her gait, not by her noise.",
+      "My status comes from my work and not from anyone's power."
     ],
     "tags": [
       "Girl",
@@ -17006,8 +17006,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Us ghar mein khud chalkar aate hain charon dham."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "The house where daughters' laughter echoes morning and evening,",
+      "Char Dham himself comes to that house."
     ],
     "tags": [
       "Girl",
@@ -17049,8 +17049,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Mere sir par hamesha mere Rab ka aashirwad hai."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "I am not afraid of walking alone, my shadow is with me,",
+      "The blessings of my Lord are always on my head."
     ],
     "tags": [
       "Girl",
@@ -17092,8 +17092,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Jhoothi chaploosi karna main apni tauhin samajhti hoon."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "I am clean at heart, that is why I am called a bit blunt.",
+      "I consider false flattery an insult."
     ],
     "tags": [
       "Girl",
@@ -17135,8 +17135,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Swabhimaan se bhari hui main gyan aur sahas ki gagar hoon."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "I am a woman, I am the power of creation and an ocean of love,",
+      "Full of self-respect, I am the embodiment of knowledge and courage."
     ],
     "tags": [
       "Girl",
@@ -17178,8 +17178,8 @@ export const FEELINGS_ALL: Shayari[] = [
       "Kaanton bhari raahon mein bhi phool khilana janti hoon."
     ],
     "linesEnglish": [
-      "Graceful dignity, fierce self-respect, and a woman's crown",
-      "From the depths of the heart"
+      "I know how to be the heroine of my own story,",
+      "I know how to make flowers bloom even on thorny paths."
     ],
     "tags": [
       "Girl",

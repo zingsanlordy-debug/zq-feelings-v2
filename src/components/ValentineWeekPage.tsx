@@ -71,6 +71,7 @@ const PREPACKED_VALENTINE_LANGS = new Set<ValentineLangCode>([
   'or',
   'as',
   'ur',
+  'ne',
   'es',
   'pt',
   'fr',
@@ -141,7 +142,7 @@ const ValentineShayariCardItem: React.FC<ValentineShayariCardItemProps> = ({
   onToggleFavorite,
   onOpenCardModal
 }) => {
-  const { globalLanguage, activeLanguageOption } = useGlobalLanguage();
+  const { globalLanguage, activeLanguageOption, ui } = useGlobalLanguage();
   const effectiveApiCode = useDynamicGlobalLang
     ? activeLanguageOption?.apiCode || langCode
     : langCode;
@@ -238,11 +239,11 @@ const ValentineShayariCardItem: React.FC<ValentineShayariCardItemProps> = ({
     category.dateLabel,
     category.dateLabel
   );
-  const labelStylishFonts = useValentineUiText('स्टाइलिश फ़ॉन्ट्स:', 'Stylish Fonts:', 'Stylish Fonts:');
-  const labelSwipe = useValentineUiText('स्वाइप →', 'Swipe →', 'Swipe →');
-  const labelCopy = useValentineUiText('कॉपी', 'Copy', 'Copy');
-  const labelCopied = useValentineUiText('कॉपी हो गया!', 'Copied!', 'Copied!');
-  const labelShare = useValentineUiText('शेयर', 'Share', 'Share');
+  const labelStylishFonts = ui.stylishFontsLabel;
+  const labelSwipe = ui.scrollStylesHint;
+  const labelCopy = ui.copyBtn;
+  const labelCopied = ui.copiedBtn;
+  const labelShare = ui.shareBtn;
   const labelShared = useValentineUiText('शेयर किया', 'Shared', 'Shared');
 
   const dedicatedCategoryPath = buildValentineCleanPath(category.id, langCode, false);
@@ -381,8 +382,8 @@ const ValentineShayariCardItem: React.FC<ValentineShayariCardItemProps> = ({
             <button
               type="button"
               onClick={handleSpeak}
-              title="Listen Shayari"
-              aria-label="Listen Shayari"
+              title={isSpeaking ? ui.stopListenTooltip : ui.listenTooltip}
+              aria-label={isSpeaking ? ui.stopListenTooltip : ui.listenTooltip}
               className={`min-h-[44px] min-w-[44px] p-2.5 rounded-xl border transition-colors cursor-pointer flex items-center justify-center ${
                 isSpeaking
                   ? 'bg-[#e11d48] text-white border-[#e11d48]'
@@ -395,8 +396,8 @@ const ValentineShayariCardItem: React.FC<ValentineShayariCardItemProps> = ({
             <button
               type="button"
               onClick={() => onToggleFavorite(item.id)}
-              title="Save to Favorites"
-              aria-label="Save to Favorites"
+              title={ui.saveFavTooltip}
+              aria-label={ui.saveFavTooltip}
               className={`min-h-[44px] min-w-[44px] p-2.5 rounded-xl border transition-colors cursor-pointer flex items-center justify-center ${
                 isFavorite
                   ? 'bg-[#fff0f3] text-[#e11d48] border-[#e11d48]'
@@ -538,13 +539,17 @@ const ValentineShayariCardItem: React.FC<ValentineShayariCardItemProps> = ({
                     author: 'ZQ FEELINGS',
                     tags: item.tags,
                     initialLikes: likes,
-                    language: 'hindi'
+                    language: effectiveApiCode.startsWith('en')
+                      ? 'english'
+                      : effectiveApiCode === 'ur'
+                        ? 'urdu'
+                        : 'hindi'
                   },
                   selectedFont
                 )
               }
-              title="Download Photo Card"
-              aria-label="Download Photo Card"
+              title={ui.downloadCardTooltip}
+              aria-label={ui.downloadCardTooltip}
               className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-[14px] font-bold text-slate-700 bg-white border border-[#ffe4e8] hover:text-[#e11d48] hover:bg-[#fff0f3] transition-colors cursor-pointer"
             >
               <Download className="w-4 h-4" />
@@ -604,14 +609,14 @@ const ValentineShayariCardItem: React.FC<ValentineShayariCardItemProps> = ({
             href={whatsappShareUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Share on WhatsApp"
-            title="Share on WhatsApp"
+            aria-label={ui.shareWhatsappTooltip}
+            title={ui.shareWhatsappTooltip}
             className="min-h-[44px] px-3 py-2 rounded-xl text-[14px] sm:text-[15px] font-extrabold text-white bg-[#25D366] hover:bg-[#1fb855] border border-[#1fb855] inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
           >
             <svg aria-hidden="true" className="w-4 h-4 fill-white shrink-0" viewBox="0 0 24 24">
               <path d="M12.031 2C6.51 2 2.016 6.494 2.016 12.016c0 1.968.563 3.867 1.64 5.515L2 22l4.64-1.609c1.578.984 3.39 1.516 5.39 1.516 5.524 0 10.016-4.493 10.016-10.016C22.047 6.494 17.555 2 12.031 2zm5.782 14.328c-.25.703-1.453 1.344-2.016 1.39-.562.047-1.125.204-3.75-0.89-3.234-1.344-5.328-4.64-5.484-4.844-.156-.203-1.28-1.703-1.28-3.25 0-1.547.812-2.312 1.094-2.625.28-.312.625-.39.843-.39.219 0 .438 0 .625.015.204.016.485-.078.75.563.282.688.954 2.328 1.032 2.484.078.157.14.36.031.579-.109.218-.172.343-.343.546-.172.204-.36.454-.516.61-.172.172-.36.36-.156.703.203.344.906 1.485 1.938 2.406 1.328 1.188 2.453 1.563 2.797 1.735.344.172.547.14.75-.094.203-.235.875-1.016 1.109-1.36.234-.343.469-.281.781-.171.313.109 1.985.937 2.328 1.109.344.172.578.25.656.39.078.14.078.813-.172 1.516z" />
             </svg>
-            <span className="hidden sm:inline">WhatsApp</span>
+            <span className="hidden sm:inline">{ui.whatsappBtn}</span>
           </a>
 
           {/* Facebook Share */}
@@ -619,14 +624,14 @@ const ValentineShayariCardItem: React.FC<ValentineShayariCardItemProps> = ({
             href={facebookShareUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Share on Facebook"
-            title="Share on Facebook"
+            aria-label={ui.shareFacebookTooltip}
+            title={ui.shareFacebookTooltip}
             className="min-h-[44px] px-3 py-2 rounded-xl text-[14px] sm:text-[15px] font-extrabold text-white bg-[#1877F2] hover:bg-[#1666d1] border border-[#1666d1] inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
           >
             <svg aria-hidden="true" className="w-4 h-4 fill-white shrink-0" viewBox="0 0 24 24">
               <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
             </svg>
-            <span className="hidden sm:inline">Facebook</span>
+            <span className="hidden sm:inline">{ui.facebookBtn}</span>
           </a>
         </div>
       </div>
@@ -647,6 +652,7 @@ const CategoryLanguageBar: React.FC<CategoryLanguageBarProps> = ({
   isLoadingLang,
   onSelectLanguage
 }) => {
+  const { ui } = useGlobalLanguage();
   const [showMore23, setShowMore23] = useState(false);
 
   const extraIndian = useMemo(
@@ -665,11 +671,11 @@ const CategoryLanguageBar: React.FC<CategoryLanguageBarProps> = ({
           <span aria-hidden="true" className="text-lg">
             🌐
           </span>
-          <span>Read this {category.shortName} Shayari in 35 languages:</span>
+          <span>{ui.readIn35LangsLabel}</span>
         </p>
         {isLoadingLang && (
           <span className="text-[13px] font-bold text-[#e11d48] animate-pulse">
-            Loading language...
+            {ui.loadingLangText}
           </span>
         )}
       </div>
@@ -702,7 +708,7 @@ const CategoryLanguageBar: React.FC<CategoryLanguageBarProps> = ({
           onClick={() => setShowMore23((prev) => !prev)}
           className="min-h-[40px] px-3.5 py-1.5 rounded-xl text-[14px] font-extrabold bg-[#991B1B] hover:bg-[#7f1d1d] text-white border border-[#991B1B] inline-flex items-center gap-1 transition-colors cursor-pointer"
         >
-          <span>{showMore23 ? 'Hide 23 Languages' : '+ 23 More'}</span>
+          <span>{showMore23 ? ui.hideLangsBtn : ui.moreLangsBtn}</span>
           {showMore23 ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
         </button>
       </div>
@@ -712,7 +718,7 @@ const CategoryLanguageBar: React.FC<CategoryLanguageBarProps> = ({
         <div className="pt-3 border-t border-[#fecdd3] space-y-3">
           <div className="space-y-1.5">
             <span className="block text-[12px] font-extrabold uppercase tracking-wider text-[#9f1239]">
-              More Indian Languages
+              {ui.indianLangsHeading}
             </span>
             <div className="flex flex-wrap items-center gap-2">
               {extraIndian.map((lang) => {
@@ -740,7 +746,7 @@ const CategoryLanguageBar: React.FC<CategoryLanguageBarProps> = ({
 
           <div className="space-y-1.5">
             <span className="block text-[12px] font-extrabold uppercase tracking-wider text-[#9f1239]">
-              More Global Languages
+              {ui.globalLangsHeading}
             </span>
             <div className="flex flex-wrap items-center gap-2">
               {extraGlobal.map((lang) => {
@@ -781,11 +787,13 @@ const TopLanguageDrawer: React.FC<TopLanguageDrawerProps> = ({
   activeLang,
   categoryId,
   onSelectLanguage
-}) => (
+}) => {
+  const { ui } = useGlobalLanguage();
+  return (
   <div className="mt-4 rounded-2xl bg-white text-slate-900 p-4 sm:p-5 text-left border-2 border-[#fecdd3] shadow-lg space-y-4">
     <div className="space-y-2">
       <p className="text-[13px] font-extrabold uppercase tracking-wider text-[#9f1239]">
-        15 Indian Languages
+        {ui.indianLangsHeading}
       </p>
       <div className="flex flex-wrap gap-2">
         {VALENTINE_LANGUAGES.filter((l) => l.regionGroup === 'indian').map((lang) => (
@@ -810,7 +818,7 @@ const TopLanguageDrawer: React.FC<TopLanguageDrawerProps> = ({
 
     <div className="space-y-2 pt-2 border-t border-[#ffe4e8]">
       <p className="text-[13px] font-extrabold uppercase tracking-wider text-[#9f1239]">
-        20 Global Languages
+        {ui.globalLangsHeading}
       </p>
       <div className="flex flex-wrap gap-2">
         {VALENTINE_LANGUAGES.filter((l) => l.regionGroup === 'global').map((lang) => (
@@ -833,19 +841,23 @@ const TopLanguageDrawer: React.FC<TopLanguageDrawerProps> = ({
       </div>
     </div>
   </div>
-);
+  );
+};
 
 interface DedicatedBottomDayCardProps {
   vCat: ValentineCategoryMeta;
+  activeLang: ValentineLangCode;
   isCurrent: boolean;
   onSelectCategory?: (category?: ValentineCategoryId) => void;
 }
 
 const DedicatedBottomDayCard: React.FC<DedicatedBottomDayCardProps> = ({
   vCat,
+  activeLang,
   isCurrent,
   onSelectCategory
 }) => {
+  const { ui } = useGlobalLanguage();
   const catHindiShort = vCat.hindiName.replace(/\s*शायरी$/i, '').trim();
   const translatedName = useValentineUiText(catHindiShort, vCat.shortName, vCat.shortName);
   const translatedDate = useValentineUiText(
@@ -853,15 +865,11 @@ const DedicatedBottomDayCard: React.FC<DedicatedBottomDayCardProps> = ({
     vCat.dateLabel,
     vCat.dateLabel
   );
-  const translatedCountLabel = useValentineUiText(
-    `${vCat.count} शायरी`,
-    `${vCat.count} Shayari`,
-    `${vCat.count} Shayari`
-  );
+  const translatedCountLabel = `${vCat.count} ${ui.shayariNoun}`;
 
   return (
     <a
-      href={`/valentine-week/${vCat.id}-shayari`}
+      href={buildValentineCleanPath(vCat.id, activeLang, false)}
       onClick={(e) => {
         e.preventDefault();
         onSelectCategory?.(vCat.id);
@@ -894,13 +902,17 @@ const DedicatedBottomDayCard: React.FC<DedicatedBottomDayCardProps> = ({
 
 interface ValentineHubCategoryCardProps {
   cat: ValentineCategoryMeta;
+  activeLang: ValentineLangCode;
   onSelectCategory?: (category?: ValentineCategoryId) => void;
 }
 
 const ValentineHubCategoryCard: React.FC<ValentineHubCategoryCardProps> = ({
   cat,
+  activeLang,
   onSelectCategory
 }) => {
+  const { globalLanguage, ui } = useGlobalLanguage();
+  const showHinglishSecondary = globalLanguage === 'default' || globalLanguage === 'hinglish';
   const isValentinePart = cat.partLabel === 'Valentine Week';
   const borderAccent = isValentinePart
     ? 'border-rose-200 hover:border-[#e11d48]'
@@ -925,11 +937,7 @@ const ValentineHubCategoryCard: React.FC<ValentineHubCategoryCardProps> = ({
     VALENTINE_ENGLISH_SUBTITLES[cat.id],
     convertHindiLineToHinglish(cat.subtitle)
   );
-  const translatedCountBadge = useValentineUiText(
-    `${cat.count} शायरी`,
-    `${cat.count} Shayari`,
-    `${cat.count} Shayari`
-  );
+  const translatedCountBadge = `${cat.count} ${ui.shayariNoun}`;
   const translatedOpenCta = useValentineUiText(
     '40 शायरी खोलें',
     'Open 40 Shayari',
@@ -938,7 +946,7 @@ const ValentineHubCategoryCard: React.FC<ValentineHubCategoryCardProps> = ({
 
   return (
     <a
-      href={`/valentine-week/${cat.id}-shayari`}
+      href={buildValentineCleanPath(cat.id, activeLang, false)}
       onClick={(e) => {
         e.preventDefault();
         onSelectCategory?.(cat.id);
@@ -962,7 +970,9 @@ const ValentineHubCategoryCard: React.FC<ValentineHubCategoryCardProps> = ({
         <h3 className="font-rozha text-[22px] font-bold text-slate-900 group-hover:text-[#d94f70] leading-snug">
           {translatedShortName} - {translatedDate}
         </h3>
-        <p className="text-[16px] font-bold text-[#d94f70] mt-0.5">{translatedSecondaryTitle}</p>
+        {showHinglishSecondary && (
+          <p className="text-[16px] font-bold text-[#d94f70] mt-0.5">{translatedSecondaryTitle}</p>
+        )}
         <p className="mt-2.5 text-[14px] text-slate-600 font-medium leading-relaxed line-clamp-2">
           {translatedSubtitle}
         </p>
@@ -1105,7 +1115,7 @@ const ValentineAccordionSection: React.FC<ValentineAccordionSectionProps> = ({
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <a
-            href={`/valentine-week/${cat.id}-shayari`}
+            href={buildValentineCleanPath(cat.id, activeLang, false)}
             onClick={(e) => {
               e.preventDefault();
               onSelectCategory?.(cat.id);
@@ -1578,7 +1588,7 @@ export const ValentineWeekPage: React.FC<ValentineWeekPageProps> = ({
             )}
 
             <a
-              href="/valentine-week"
+              href={buildValentineCleanPath(undefined, pageLang, false)}
               onClick={(e) => {
                 e.preventDefault();
                 onSelectCategory?.(undefined);
@@ -1756,7 +1766,7 @@ export const ValentineWeekPage: React.FC<ValentineWeekPageProps> = ({
               {dedExploreTitle}
             </h2>
             <a
-              href="/valentine-week"
+              href={buildValentineCleanPath(undefined, pageLang, false)}
               onClick={(e) => {
                 e.preventDefault();
                 onSelectCategory?.(undefined);
@@ -1773,6 +1783,7 @@ export const ValentineWeekPage: React.FC<ValentineWeekPageProps> = ({
               <DedicatedBottomDayCard
                 key={vCat.id}
                 vCat={vCat}
+                activeLang={pageLang}
                 isCurrent={vCat.id === activeCatMeta.id}
                 onSelectCategory={onSelectCategory}
               />
@@ -1868,6 +1879,7 @@ export const ValentineWeekPage: React.FC<ValentineWeekPageProps> = ({
             <ValentineHubCategoryCard
               key={cat.id}
               cat={cat}
+              activeLang={defaultLang}
               onSelectCategory={onSelectCategory}
             />
           ))}

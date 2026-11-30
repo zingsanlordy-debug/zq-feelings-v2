@@ -31,6 +31,7 @@ import {
 } from '../data/static35/static35Meta';
 import { DIWALI_35_FAQS, DIWALI_35_SEO } from '../data/static35/diwali35Data';
 import { CHRISTMAS_35_FAQS, CHRISTMAS_35_SEO } from '../data/static35/christmas35Data';
+import { NEW_YEAR_35_FAQS, NEW_YEAR_35_SEO, hasNewYear35Lang } from '../data/static35/newYear35Data';
 import { getCategorySeoDetail } from '../data/categories/categorySeoContent';
 
 export interface ParsedSeoRoute {
@@ -79,22 +80,84 @@ export const HOME_SEO_TITLE = 'Dil Ki Awaaz - Best Hindi Shayari | Love, Sad & 2
 export const HOME_SEO_DESCRIPTION =
   '11,340+ Best Hindi Shayari & Status in 204+ Categories & 77 Languages. 240+ Stylish Fonts, Copy & WhatsApp Share Buttons, Apna Moment Likhne Wala Feature — 100% Free!';
 
-export function formatTopicSeoTitle(topic: string): string {
+export function formatTopicSeoTitle(
+  topic: string,
+  langMeta?: { code: string; englishName: string; nativeLabel: string }
+): string {
   const cleanTopic = topic.trim();
   if (!cleanTopic) return HOME_SEO_TITLE;
+  if (langMeta && langMeta.code !== 'hi') {
+    const hasInLang = /\bin\s+[a-z]/i.test(cleanTopic);
+    const base = hasInLang ? cleanTopic : `${cleanTopic} in ${langMeta.englishName}`;
+    return `${base} - Best ${langMeta.nativeLabel} Wishes & Poetry | ZQ Feelings`;
+  }
+  if (/\bshayari$/i.test(cleanTopic)) {
+    return `${cleanTopic} in Hindi - Best ${cleanTopic} & Wishes | ZQ Feelings`;
+  }
   return `${cleanTopic} Shayari in Hindi - Best ${cleanTopic} Shayari & Wishes | ZQ Feelings`;
 }
 
-export function formatTopicSeoDescription(topic?: string): string {
+export function formatTopicSeoDescription(
+  topic?: string,
+  langMeta?: { code: string; englishName: string; nativeLabel: string }
+): string {
   const cleanTopic = (topic || '').trim();
   if (!cleanTopic) {
     return HOME_SEO_DESCRIPTION;
   }
-  const baseDesc = `Best ${cleanTopic} Shayari. Heart Touching 2 Line Shayari, Wishes & Status collection on Dil Ki Awaaz.`;
+  const baseDesc =
+    langMeta && langMeta.code !== 'hi'
+      ? `Best ${cleanTopic} (${langMeta.nativeLabel}). Heart Touching 2 Line Shayari, Wishes & Status collection in ${langMeta.englishName} on Dil Ki Awaaz.`
+      : `Best ${cleanTopic} Shayari. Heart Touching 2 Line Shayari, Wishes & Status collection on Dil Ki Awaaz.`;
   if (baseDesc.length > 200) {
     return baseDesc.slice(0, 197) + '...';
   }
   return baseDesc;
+}
+
+const OG_LOCALE_BY_LANG: Record<string, string> = {
+  hi: 'hi_IN',
+  'hi-Latn': 'hi_IN',
+  'hi-latn': 'hi_IN',
+  'en-US': 'en_US',
+  'en-GB': 'en_GB',
+  ta: 'ta_IN',
+  te: 'te_IN',
+  kn: 'kn_IN',
+  ml: 'ml_IN',
+  mr: 'mr_IN',
+  gu: 'gu_IN',
+  bn: 'bn_IN',
+  pa: 'pa_IN',
+  or: 'or_IN',
+  as: 'as_IN',
+  ur: 'ur_PK',
+  bho: 'hi_IN',
+  bgc: 'hi_IN',
+  ne: 'ne_NP',
+  es: 'es_ES',
+  pt: 'pt_BR',
+  fr: 'fr_FR',
+  de: 'de_DE',
+  it: 'it_IT',
+  ja: 'ja_JP',
+  ko: 'ko_KR',
+  ar: 'ar_AR',
+  th: 'th_TH',
+  tl: 'tl_PH',
+  ru: 'ru_RU',
+  'zh-CN': 'zh_CN',
+  id: 'id_ID',
+  tr: 'tr_TR',
+  vi: 'vi_VN',
+  nl: 'nl_NL',
+  pl: 'pl_PL',
+  fa: 'fa_IR'
+};
+
+function getOgLocale(langCode?: string): string {
+  if (!langCode) return 'hi_IN';
+  return OG_LOCALE_BY_LANG[langCode] || OG_LOCALE_BY_LANG[langCode.toLowerCase()] || 'hi_IN';
 }
 
 /**
@@ -753,7 +816,7 @@ export function getSeoMetadataForState(params: {
   if (route === 'not-found') {
     return {
       title: `Shayari Nahi Mili - 404 Error | ZQ Feelings - Dil Ki Awaaz`,
-      description: `Aap jis page ko dhoondh rahe hain woh nahi mila. 5,900+ Best Shayari in Hindi, English & 77 Languages sirf ZQ Feelings par padhiye.`,
+      description: `Aap jis page ko dhoondh rahe hain woh nahi mila. 11,340+ Best Shayari in 77 Languages sirf ZQ Feelings par padhiye.`,
       canonicalPath: '/404',
       h1: '404 - Shayari Nahi Mili (शायरी नहीं मिली)',
       section: 'Page Not Found',
@@ -962,12 +1025,53 @@ export function getSeoMetadataForState(params: {
         };
       }
 
+      if (festivalCat === 'new-year' && hasNewYear35Lang(langMeta.code)) {
+        const nSeo = NEW_YEAR_35_SEO[langMeta.code] || NEW_YEAR_35_SEO['hi'];
+        const title =
+          activePage >= 2
+            ? `${nSeo.title.replace(/\s*\|\s*ZQ Feelings.*$/, '')} - Page ${activePage} | ZQ Feelings`
+            : nSeo.title;
+        const description =
+          activePage >= 2 ? `${nSeo.description} (Page ${activePage})` : nSeo.description;
+        const h1 = activePage >= 2 ? `${nSeo.h1} - Page ${activePage}` : nSeo.h1;
+        const faqs = (NEW_YEAR_35_FAQS[langMeta.code] || NEW_YEAR_35_FAQS['hi']).map((f) => ({
+          question: f.question,
+          answer: f.answer
+        }));
+
+        return {
+          title,
+          description,
+          canonicalPath,
+          hreflangPrefixSlug: 'new-year-shayari',
+          valentinePageSuffix: pageSuffix,
+          langCode: langMeta.hreflang,
+          h1,
+          section: '200 New Year Wishes, Shayari & Messages 2027',
+          keywords: [
+            '200 Best New Year Wishes 2027',
+            'Happy New Year Shayari',
+            'Naya Saal Shayari',
+            '31st December Status',
+            'ZQ Feelings'
+          ],
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Festival Shayari', path: '/festival-shayari' },
+            { name: 'New Year Wishes 2027', path: hindiBasePath },
+            ...(hasCustomLang ? [{ name: langMeta.englishName, path: langBasePath }] : []),
+            ...(activePage >= 2 ? [{ name: `Page ${activePage}`, path: canonicalPath }] : [])
+          ],
+          faqs
+        };
+      }
+
       const holBaseTopic = hasCustomLang
         ? `${holMeta.name} Shayari in ${langMeta.englishName}`
         : `${holMeta.name} Shayari`;
       const holTopic = activePage >= 2 ? `${holBaseTopic} - Page ${activePage}` : holBaseTopic;
-      const title = formatTopicSeoTitle(holTopic);
-      const description = formatTopicSeoDescription(holTopic);
+      const title = formatTopicSeoTitle(holTopic, hasCustomLang ? langMeta : undefined);
+      const description = formatTopicSeoDescription(holTopic, hasCustomLang ? langMeta : undefined);
 
       return {
         title,
@@ -976,7 +1080,9 @@ export function getSeoMetadataForState(params: {
         hreflangPrefixSlug: `${festivalCat}-shayari`,
         valentinePageSuffix: pageSuffix,
         langCode: langMeta.hreflang,
-        h1: `${holMeta.name} Shayari (${holMeta.dateLabel})`,
+        h1: hasCustomLang
+          ? `${holMeta.name} Shayari in ${langMeta.englishName} (${holMeta.dateLabel})`
+          : `${holMeta.name} Shayari (${holMeta.dateLabel})`,
         section: `${holMeta.name} Shayari`,
         keywords: [
           `${holMeta.name} Shayari`,
@@ -992,12 +1098,19 @@ export function getSeoMetadataForState(params: {
           ...(hasCustomLang ? [{ name: langMeta.englishName, path: langBasePath }] : []),
           ...(activePage >= 2 ? [{ name: `Page ${activePage}`, path: canonicalPath }] : [])
         ],
-        faqs: [
-          {
-            question: `क्या ${holMeta.name} Shayari (${holMeta.dateLabel}) सभी 35 भाषाओं में उपलब्ध है?`,
-            answer: `जी हाँ, ZQ Feelings पर ${holMeta.name} (${holMeta.dateLabel}) की सभी 25 मौलिक शायरियाँ 15 भारतीय और 20 वैश्विक भाषाओं (कुल 35 प्री-ट्रांसलेटेड भाषाओं) में क्लीन SEO URL, 20 स्टाइलिश फ़ॉन्ट्स और WhatsApp शेयर के साथ उपलब्ध हैं।`
-          }
-        ]
+        faqs: hasCustomLang
+          ? [
+              {
+                question: `Are ${holMeta.name} (${holMeta.dateLabel}) wishes available in ${langMeta.englishName}?`,
+                answer: `Yes! All ${holMeta.count || 200} ${holMeta.name} wishes and poems on ZQ Feelings are pre-translated in ${langMeta.englishName} (${langMeta.nativeLabel}) and 36 languages with stylish fonts and 1-click WhatsApp share.`
+              }
+            ]
+          : [
+              {
+                question: `क्या ${holMeta.name} Shayari (${holMeta.dateLabel}) सभी 36 भाषाओं में उपलब्ध है?`,
+                answer: `जी हाँ, ZQ Feelings पर ${holMeta.name} (${holMeta.dateLabel}) की सभी मौलिक शायरियाँ 16 भारतीय और 20 वैश्विक भाषाओं (कुल 36 प्री-ट्रांसलेटेड भाषाओं) में क्लीन SEO URL, स्टाइलिश फ़ॉन्ट्स और WhatsApp शेयर के साथ उपलब्ध हैं।`
+              }
+            ]
       };
     }
 
@@ -1075,8 +1188,11 @@ export function getSeoMetadataForState(params: {
         : `${activeMaafiSub.englishTitle} Shayari`;
       const maafiTopic =
         activePage >= 2 ? `${maafiBaseTopic} - Page ${activePage}` : maafiBaseTopic;
-      const title = formatTopicSeoTitle(maafiTopic);
-      const description = formatTopicSeoDescription(maafiTopic);
+      const title = formatTopicSeoTitle(maafiTopic, hasCustomLang ? langMeta : undefined);
+      const description = formatTopicSeoDescription(
+        maafiTopic,
+        hasCustomLang ? langMeta : undefined
+      );
 
       return {
         title,
@@ -1085,7 +1201,9 @@ export function getSeoMetadataForState(params: {
         valentineBasePath: hindiBase,
         valentinePageSuffix: pageSuffix,
         langCode: langMeta.hreflang,
-        h1: `${activeMaafiSub.name} Shayari`,
+        h1: hasCustomLang
+          ? `${activeMaafiSub.englishTitle} Shayari in ${langMeta.englishName}`
+          : `${activeMaafiSub.name} Shayari`,
         section: activeMaafiSub.englishTitle,
         keywords: [
           `${activeMaafiSub.englishTitle} Shayari`,
@@ -1124,14 +1242,22 @@ export function getSeoMetadataForState(params: {
         let title = '';
         let description = '';
         let h1 = '';
-        let faqs = catDetail?.faqs;
+        let faqs = hasCustomLang ? undefined : catDetail?.faqs;
 
         if (hasCustomLang) {
           const feelBaseTopic = `${feelDisplayName} in ${langMeta.englishName}`;
           const feelTopic = activePage >= 2 ? `${feelBaseTopic} - Page ${activePage}` : feelBaseTopic;
-          title = formatTopicSeoTitle(feelTopic);
-          description = formatTopicSeoDescription(feelTopic);
-          h1 = `${feelDisplayName} in ${langMeta.englishName}`;
+          title = formatTopicSeoTitle(feelTopic, langMeta);
+          description = formatTopicSeoDescription(feelTopic, langMeta);
+          h1 = activePage >= 2
+            ? `${feelDisplayName} in ${langMeta.englishName} - Page ${activePage}`
+            : `${feelDisplayName} in ${langMeta.englishName}`;
+          faqs = [
+            {
+              question: `Are ${feelDisplayName} poems available in ${langMeta.englishName}?`,
+              answer: `Yes, all original ${feelDisplayName} lines on ZQ Feelings are available in ${langMeta.englishName} (${langMeta.nativeLabel}) and 36 languages with 1-click Copy, Photo Card Download, and WhatsApp share.`
+            }
+          ];
         } else if (catDetail) {
           title = activePage >= 2 ? `${catDetail.seoTitle.replace(/\s*\|\s*ZQ Feelings.*$/, '')} - Page ${activePage} | ZQ Feelings` : catDetail.seoTitle;
           description = activePage >= 2 ? `${catDetail.metaDescription} (Page ${activePage})` : catDetail.metaDescription;
@@ -1146,8 +1272,8 @@ export function getSeoMetadataForState(params: {
         if (!faqs || faqs.length === 0) {
           faqs = [
             {
-              question: `क्या ${activeFeel.name} (${activeFeel.hindiName}) सभी 35 भाषाओं में उपलब्ध है?`,
-              answer: `जी हाँ, ZQ Feelings पर ${activeFeel.name} की सभी मौलिक शायरियाँ 15 भारतीय और 20 वैश्विक भाषाओं (कुल 35 प्री-ट्रांसलेटेड भाषाओं) में क्लीन URL, 20 स्टाइलिश फ़ॉन्ट्स और WhatsApp शेयर के साथ उपलब्ध हैं।`
+              question: `क्या ${activeFeel.name} (${activeFeel.hindiName}) सभी 36 भाषाओं में उपलब्ध है?`,
+              answer: `जी हाँ, ZQ Feelings पर ${activeFeel.name} की सभी मौलिक शायरियाँ 16 भारतीय और 20 वैश्विक भाषाओं (कुल 36 प्री-ट्रांसलेटेड भाषाओं) में क्लीन URL, स्टाइलिश फ़ॉन्ट्स और WhatsApp शेयर के साथ उपलब्ध हैं।`
             }
           ];
         }
@@ -1163,7 +1289,7 @@ export function getSeoMetadataForState(params: {
           section: activeFeel.name,
           keywords: [
             activeFeel.name,
-            `Best ${activeFeel.name} in Hindi`,
+            hasCustomLang ? `${activeFeel.name} in ${langMeta.englishName}` : `Best ${activeFeel.name} in Hindi`,
             `${activeFeel.name} 2026`,
             activeFeel.hindiName,
             'Best New Shayari 2026',
@@ -1191,13 +1317,15 @@ export function getSeoMetadataForState(params: {
     const feelHubTopic =
       activePage >= 2 ? `${feelHubBaseTopic} - Page ${activePage}` : feelHubBaseTopic;
     return {
-      title: formatTopicSeoTitle(feelHubTopic),
-      description: formatTopicSeoDescription(feelHubTopic),
+      title: formatTopicSeoTitle(feelHubTopic, hasCustomLang ? langMeta : undefined),
+      description: formatTopicSeoDescription(feelHubTopic, hasCustomLang ? langMeta : undefined),
       canonicalPath: canonicalHubPath,
       valentineBasePath: baseHubPath,
       valentinePageSuffix: pageSuffix,
       langCode: langMeta.hreflang,
-      h1: 'Feeling Shayari - Love, Sad, Attitude, Dosti',
+      h1: hasCustomLang
+        ? `Feelings Shayari in ${langMeta.englishName} (${langMeta.nativeLabel})`
+        : 'Feeling Shayari - Love, Sad, Attitude, Dosti',
       section: 'Feelings Shayari',
       keywords: [
         'Feelings Shayari',
@@ -1234,8 +1362,8 @@ export function getSeoMetadataForState(params: {
         : `${activeValCat.shortName} Shayari`;
       const valDayTopic =
         activePage >= 2 ? `${valDayBaseTopic} - Page ${activePage}` : valDayBaseTopic;
-      const titleText = formatTopicSeoTitle(valDayTopic);
-      const descriptionText = formatTopicSeoDescription(valDayTopic);
+      const titleText = formatTopicSeoTitle(valDayTopic, hasCustomLang ? langMeta : undefined);
+      const descriptionText = formatTopicSeoDescription(valDayTopic, hasCustomLang ? langMeta : undefined);
 
       return {
         title: titleText,
@@ -1244,7 +1372,9 @@ export function getSeoMetadataForState(params: {
         valentineBasePath: basePath,
         valentinePageSuffix,
         langCode: langMeta?.hreflang || 'hi',
-        h1: `${activeValCat.shortName} Shayari`,
+        h1: hasCustomLang
+          ? `${activeValCat.shortName} Shayari in ${langMeta!.englishName}`
+          : `${activeValCat.shortName} Shayari`,
         section: `${activeValCat.shortName} Shayari`,
         keywords: [
           `${activeValCat.shortName} Shayari`,
@@ -1261,16 +1391,23 @@ export function getSeoMetadataForState(params: {
           ...(hasCustomLang ? [{ name: langMeta!.englishName, path: langBasePath }] : []),
           ...(activePage >= 2 ? [{ name: `Page ${activePage}`, path: canonicalPath }] : [])
         ],
-        faqs: [
-          {
-            question: `${activeValCat.shortName} कब मनाया जाता है?`,
-            answer: `${activeValCat.shortName} हर साल ${activeValCat.dateLabel} को मनाया जाता है। ZQ Feelings पर आपको ${activeValCat.shortName} की 40 मौलिक शायरियाँ 35 भाषाओं और 20 स्टाइलिश फ़ॉन्ट्स मिलती हैं।`
-          },
-          {
-            question: `क्या मैं ${activeValCat.shortName} Shayari को 35 भाषाओं में पढ़ और शेयर कर सकता हूँ?`,
-            answer: `जी हाँ, सभी 40 ${activeValCat.shortName} शायरियाँ 15 भारतीय और 20 वैश्विक भाषाओं (कुल 35 प्री-ट्रांसलेटेड भाषाओं) में क्लीन URL, कॉपी, फोटो कार्ड डाउनलोड, WhatsApp और Facebook शेयर के साथ उपलब्ध हैं।`
-          }
-        ]
+        faqs: hasCustomLang
+          ? [
+              {
+                question: `When is ${activeValCat.shortName} celebrated and can I read wishes in ${langMeta!.englishName}?`,
+                answer: `${activeValCat.shortName} is celebrated on ${activeValCat.dateLabel}. All 40 original ${activeValCat.shortName} wishes are pre-translated in ${langMeta!.englishName} (${langMeta!.nativeLabel}) and 36 languages on ZQ Feelings.`
+              }
+            ]
+          : [
+              {
+                question: `${activeValCat.shortName} कब मनाया जाता है?`,
+                answer: `${activeValCat.shortName} हर साल ${activeValCat.dateLabel} को मनाया जाता है। ZQ Feelings पर आपको ${activeValCat.shortName} की 40 मौलिक शायरियाँ 36 भाषाओं और स्टाइलिश फ़ॉन्ट्स में मिलती हैं।`
+              },
+              {
+                question: `क्या मैं ${activeValCat.shortName} Shayari को 36 भाषाओं में पढ़ और शेयर कर सकता हूँ?`,
+                answer: `जी हाँ, सभी 40 ${activeValCat.shortName} शायरियाँ 16 भारतीय और 20 वैश्विक भाषाओं (कुल 36 प्री-ट्रांसलेटेड भाषाओं) में क्लीन URL, कॉपी, फोटो कार्ड डाउनलोड, WhatsApp और Facebook शेयर के साथ उपलब्ध हैं।`
+              }
+            ]
       };
     }
 
@@ -1280,12 +1417,14 @@ export function getSeoMetadataForState(params: {
       ? `Valentine Week Shayari in ${langMeta!.englishName}`
       : 'Valentine Week Shayari';
     return {
-      title: formatTopicSeoTitle(valHubTopic),
-      description: formatTopicSeoDescription(valHubTopic),
+      title: formatTopicSeoTitle(valHubTopic, hasCustomLang ? langMeta : undefined),
+      description: formatTopicSeoDescription(valHubTopic, hasCustomLang ? langMeta : undefined),
       canonicalPath: canonicalHubPath,
       valentineBasePath: baseHubPath,
       langCode: langMeta?.hreflang || 'hi',
-      h1: 'Valentine Week Special - 7 Feb to 21 Feb - 15 Days - 600 Shayari',
+      h1: hasCustomLang
+        ? `Valentine Week Special in ${langMeta!.englishName} - 15 Days - 600 Shayari`
+        : 'Valentine Week Special - 7 Feb to 21 Feb - 15 Days - 600 Shayari',
       section: 'Valentine Week Special Shayari',
       keywords: [
         'Valentine Week Special',
@@ -1561,7 +1700,7 @@ export function getSeoMetadataForState(params: {
       {
         question: 'ZQ Feelings - Dil Ki Awaaz पर कुल कितनी शायरियाँ और श्रेणियाँ उपलब्ध हैं?',
         answer:
-          'ZQ Feelings - Dil Ki Awaaz पर 5,870+ सौ-प्रतिशत मौलिक शायरियाँ हैं, जिनमें 32 Feelings श्रेणियाँ, 27 भारतीय त्यौहार, 15 दिनों का Valentine Week Special (35 भाषाओं में), 4 धार्मिक श्रेणियाँ, 4 संस्कार रस्में और 12 महीनों के खास दिन शामिल हैं।'
+          'ZQ Feelings - Dil Ki Awaaz पर 11,340+ सौ-प्रतिशत मौलिक शायरियाँ हैं, जिनमें 204+ श्रेणियाँ, 77 भाषाएँ, 27 भारतीय त्यौहार, 15 दिनों का Valentine Week Special (36 भाषाओं में), 4 धार्मिक श्रेणियाँ, 4 संस्कार रस्में और 12 महीनों के खास दिन शामिल हैं।'
       },
       {
         question: 'क्या यहाँ से शायरी 20 स्टाइलिश फ़ॉन्ट्स और फोटो कार्ड के रूप में शेयर कर सकते हैं?',
@@ -1640,7 +1779,7 @@ export function syncDocumentSeo(meta: PageSeoMeta, samplePoems: Shayari[]) {
       : 'index, follow'
   );
 
-  upsertMetaTag('property', 'og:locale', 'hi_IN');
+  upsertMetaTag('property', 'og:locale', getOgLocale(activeDocLang));
   upsertMetaTag('property', 'og:type', meta.canonicalPath === '/' ? 'website' : 'article');
   upsertMetaTag('property', 'og:title', meta.title);
   upsertMetaTag('property', 'og:description', meta.description);
@@ -1712,7 +1851,7 @@ export function syncDocumentSeo(meta: PageSeoMeta, samplePoems: Shayari[]) {
     name: SITE_NAME_FULL,
     alternateName: ['ZQ Feelings', 'Dil Ki Awaaz'],
     url: `${siteOrigin}/`,
-    inLanguage: 'hi'
+    inLanguage: activeDocLang
   });
 
   // Build Schema.org BreadcrumbList + CollectionPage + Article + Poem + FAQPage structured data

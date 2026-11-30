@@ -2,6 +2,7 @@ import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import {
   getFirestore,
+  initializeFirestore,
   doc,
   collection,
   query,
@@ -33,21 +34,72 @@ import { processAndUploadMomentPhotos } from './utils/zqMomentsMedia';
 import { getMomentFontDefinition } from './utils/zqMomentsFonts';
 import { validateZqMomentSubmission } from './utils/zqMomentsFilter';
 
-// Initialize Firebase App, Firestore (with explicit database ID), Auth, and Storage
+// Initialize Firebase App, Firestore (force long polling for slow/proxied networks + explicit database ID), Auth, and Storage
 const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+function createResilientFirestore() {
+  try {
+    return initializeFirestore(
+      app,
+      {
+        experimentalForceLongPolling: true
+      },
+      firebaseConfig.firestoreDatabaseId
+    );
+  } catch {
+    return getFirestore(app, firebaseConfig.firestoreDatabaseId);
+  }
+}
+export const db = createResilientFirestore();
 export const auth = getAuth(app);
 export const storage = getStorage(app);
 storage.maxUploadRetryTime = 3000;
 storage.maxOperationRetryTime = 3000;
 
-// Validate connection to Firestore on boot
-async function testConnection() {
+function isTransientFirestoreError(error: unknown): boolean {
+  const code =
+    error && typeof error === 'object' && 'code' in error
+      ? String((error as { code?: unknown }).code || '')
+      : '';
+  const msg = error instanceof Error ? error.message : String(error);
+  return (
+    code === 'unavailable' ||
+    code === 'deadline-exceeded' ||
+    code === 'aborted' ||
+    code === 'cancelled' ||
+    /the client is offline|network|failed to fetch|backend didn't respond|timeout/i.test(msg)
+  );
+}
+
+// Validate connection to Firestore on boot with offline-safe retries (never crashes preview)
+let connectionCheckActive = false;
+async function testConnection(attempt = 0): Promise<void> {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    if (typeof window !== 'undefined' && !connectionCheckActive) {
+      connectionCheckActive = true;
+      window.addEventListener(
+        'online',
+        () => {
+          connectionCheckActive = false;
+          void testConnection(0);
+        },
+        { once: true }
+      );
+    }
+    return;
+  }
+
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
   } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
+    if (isTransientFirestoreError(error)) {
+      if (attempt < 3 && typeof window !== 'undefined') {
+        const delayMs = 2500 * Math.pow(2, attempt);
+        window.setTimeout(() => {
+          void testConnection(attempt + 1);
+        }, delayMs);
+      } else {
+        console.warn('Firestore connection delayed; operating gracefully in offline/fallback mode.');
+      }
     }
   }
 }
@@ -79,12 +131,12 @@ export interface FirestoreErrorInfo {
   };
 }
 
-export function handleFirestoreError(
+export function buildFirestoreErrorInfo(
   error: unknown,
   operationType: OperationType,
   path: string | null
-): never {
-  const errInfo: FirestoreErrorInfo = {
+): FirestoreErrorInfo {
+  return {
     error: error instanceof Error ? error.message : String(error),
     authInfo: {
       userId: auth.currentUser?.uid,
@@ -101,6 +153,14 @@ export function handleFirestoreError(
     operationType,
     path
   };
+}
+
+export function handleFirestoreError(
+  error: unknown,
+  operationType: OperationType,
+  path: string | null
+): never {
+  const errInfo = buildFirestoreErrorInfo(error, operationType, path);
   console.error('Firestore Error: ', JSON.stringify(errInfo));
   throw new Error(JSON.stringify(errInfo));
 }
@@ -459,30 +519,80 @@ export async function reportGlobalShayari(
 
 /**
  * Real-time subscription to all status="approved" shayaris in Firebase collection "shayaris".
+ * Automatically retries on transient network/offline drops and never crashes the UI.
  */
 export function subscribeApprovedShayaris(
   onItems: (items: GlobalShayariItem[]) => void,
   onSubscriptionError?: (err: Error) => void
 ): () => void {
   const approvedQuery = query(collection(db, 'shayaris'), where('status', '==', 'approved'));
+  let disposed = false;
+  let activeUnsub: (() => void) | null = null;
+  let retryTimer: ReturnType<typeof setTimeout> | null = null;
+  let retryCount = 0;
 
-  return onSnapshot(
-    approvedQuery,
-    (snapshot) => {
-      const list: GlobalShayariItem[] = snapshot.docs.map((docSnap) => {
-        const raw = docSnap.data({ serverTimestamps: 'estimate' }) as Record<string, unknown>;
-        return mapRawDocToGlobalShayari(docSnap.id, raw);
-      });
-      list.sort((a, b) => b.createdAtMillis - a.createdAtMillis);
-      onItems(list);
-    },
-    (error) => {
-      if (onSubscriptionError) {
-        onSubscriptionError(error);
+  const attach = () => {
+    if (disposed) return;
+    activeUnsub = onSnapshot(
+      approvedQuery,
+      (snapshot) => {
+        retryCount = 0;
+        const list: GlobalShayariItem[] = snapshot.docs.map((docSnap) => {
+          const raw = docSnap.data({ serverTimestamps: 'estimate' }) as Record<string, unknown>;
+          return mapRawDocToGlobalShayari(docSnap.id, raw);
+        });
+        list.sort((a, b) => b.createdAtMillis - a.createdAtMillis);
+        onItems(list);
+      },
+      (error) => {
+        if (disposed) return;
+        if (onSubscriptionError) {
+          onSubscriptionError(error);
+        }
+        if (isTransientFirestoreError(error)) {
+          const delayMs = Math.min(30000, 3000 * Math.pow(2, retryCount));
+          retryCount = Math.min(retryCount + 1, 4);
+          if (retryTimer) clearTimeout(retryTimer);
+          retryTimer = setTimeout(() => {
+            if (!disposed) {
+              activeUnsub?.();
+              attach();
+            }
+          }, delayMs);
+          return;
+        }
+        console.warn(
+          'Firestore Subscription Info:',
+          JSON.stringify(buildFirestoreErrorInfo(error, OperationType.LIST, 'shayaris'))
+        );
       }
-      handleFirestoreError(error, OperationType.LIST, 'shayaris');
+    );
+  };
+
+  attach();
+
+  const handleOnline = () => {
+    if (disposed) return;
+    retryCount = 0;
+    if (retryTimer) {
+      clearTimeout(retryTimer);
+      retryTimer = null;
     }
-  );
+    activeUnsub?.();
+    attach();
+  };
+  if (typeof window !== 'undefined') {
+    window.addEventListener('online', handleOnline);
+  }
+
+  return () => {
+    disposed = true;
+    if (retryTimer) clearTimeout(retryTimer);
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('online', handleOnline);
+    }
+    activeUnsub?.();
+  };
 }
 
 /* ============================================================================
@@ -551,6 +661,7 @@ function mapRawDocToZqMomentComment(
 
 /**
  * Real-time subscription to all posts in "zq_moments", ordered newest first (timestamp desc).
+ * Automatically retries on transient network/offline drops and never crashes the UI.
  */
 export function subscribeZqMoments(
   onPosts: (posts: ZqMomentPost[]) => void,
@@ -562,24 +673,73 @@ export function subscribeZqMoments(
     orderBy('timestamp', 'desc'),
     limit(100)
   );
+  let disposed = false;
+  let activeUnsub: (() => void) | null = null;
+  let retryTimer: ReturnType<typeof setTimeout> | null = null;
+  let retryCount = 0;
 
-  return onSnapshot(
-    momentsQuery,
-    (snapshot) => {
-      const list = snapshot.docs.map((docSnap) => {
-        const raw = docSnap.data({ serverTimestamps: 'estimate' }) as Record<string, unknown>;
-        return mapRawDocToZqMoment(docSnap.id, raw);
-      });
-      list.sort((a, b) => b.timestampMillis - a.timestampMillis);
-      onPosts(list);
-    },
-    (error) => {
-      if (onSubscriptionError) {
-        onSubscriptionError(error);
+  const attach = () => {
+    if (disposed) return;
+    activeUnsub = onSnapshot(
+      momentsQuery,
+      (snapshot) => {
+        retryCount = 0;
+        const list = snapshot.docs.map((docSnap) => {
+          const raw = docSnap.data({ serverTimestamps: 'estimate' }) as Record<string, unknown>;
+          return mapRawDocToZqMoment(docSnap.id, raw);
+        });
+        list.sort((a, b) => b.timestampMillis - a.timestampMillis);
+        onPosts(list);
+      },
+      (error) => {
+        if (disposed) return;
+        if (onSubscriptionError) {
+          onSubscriptionError(error);
+        }
+        if (isTransientFirestoreError(error)) {
+          const delayMs = Math.min(30000, 3000 * Math.pow(2, retryCount));
+          retryCount = Math.min(retryCount + 1, 4);
+          if (retryTimer) clearTimeout(retryTimer);
+          retryTimer = setTimeout(() => {
+            if (!disposed) {
+              activeUnsub?.();
+              attach();
+            }
+          }, delayMs);
+          return;
+        }
+        console.warn(
+          'Firestore Subscription Info:',
+          JSON.stringify(buildFirestoreErrorInfo(error, OperationType.LIST, 'zq_moments'))
+        );
       }
-      handleFirestoreError(error, OperationType.LIST, 'zq_moments');
+    );
+  };
+
+  attach();
+
+  const handleOnline = () => {
+    if (disposed) return;
+    retryCount = 0;
+    if (retryTimer) {
+      clearTimeout(retryTimer);
+      retryTimer = null;
     }
-  );
+    activeUnsub?.();
+    attach();
+  };
+  if (typeof window !== 'undefined') {
+    window.addEventListener('online', handleOnline);
+  }
+
+  return () => {
+    disposed = true;
+    if (retryTimer) clearTimeout(retryTimer);
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('online', handleOnline);
+    }
+    activeUnsub?.();
+  };
 }
 
 export interface CreateZqMomentInput {
@@ -665,6 +825,7 @@ export async function updateZqMomentLikeCount(
 
 /**
  * Real-time subscription to sub-collection "zq_moments/{momentId}/comments".
+ * Automatically retries on transient network/offline drops and never crashes the UI.
  */
 export function subscribeZqMomentComments(
   momentId: string,
@@ -678,24 +839,73 @@ export function subscribeZqMomentComments(
     orderBy('timestamp', 'asc'),
     limit(200)
   );
+  let disposed = false;
+  let activeUnsub: (() => void) | null = null;
+  let retryTimer: ReturnType<typeof setTimeout> | null = null;
+  let retryCount = 0;
 
-  return onSnapshot(
-    commentsQuery,
-    (snapshot) => {
-      const list = snapshot.docs.map((docSnap) => {
-        const raw = docSnap.data({ serverTimestamps: 'estimate' }) as Record<string, unknown>;
-        return mapRawDocToZqMomentComment(docSnap.id, momentId, raw);
-      });
-      list.sort((a, b) => a.timestampMillis - b.timestampMillis);
-      onComments(list);
-    },
-    (error) => {
-      if (onSubscriptionError) {
-        onSubscriptionError(error);
+  const attach = () => {
+    if (disposed) return;
+    activeUnsub = onSnapshot(
+      commentsQuery,
+      (snapshot) => {
+        retryCount = 0;
+        const list = snapshot.docs.map((docSnap) => {
+          const raw = docSnap.data({ serverTimestamps: 'estimate' }) as Record<string, unknown>;
+          return mapRawDocToZqMomentComment(docSnap.id, momentId, raw);
+        });
+        list.sort((a, b) => a.timestampMillis - b.timestampMillis);
+        onComments(list);
+      },
+      (error) => {
+        if (disposed) return;
+        if (onSubscriptionError) {
+          onSubscriptionError(error);
+        }
+        if (isTransientFirestoreError(error)) {
+          const delayMs = Math.min(30000, 3000 * Math.pow(2, retryCount));
+          retryCount = Math.min(retryCount + 1, 4);
+          if (retryTimer) clearTimeout(retryTimer);
+          retryTimer = setTimeout(() => {
+            if (!disposed) {
+              activeUnsub?.();
+              attach();
+            }
+          }, delayMs);
+          return;
+        }
+        console.warn(
+          'Firestore Subscription Info:',
+          JSON.stringify(buildFirestoreErrorInfo(error, OperationType.LIST, path))
+        );
       }
-      handleFirestoreError(error, OperationType.LIST, path);
+    );
+  };
+
+  attach();
+
+  const handleOnline = () => {
+    if (disposed) return;
+    retryCount = 0;
+    if (retryTimer) {
+      clearTimeout(retryTimer);
+      retryTimer = null;
     }
-  );
+    activeUnsub?.();
+    attach();
+  };
+  if (typeof window !== 'undefined') {
+    window.addEventListener('online', handleOnline);
+  }
+
+  return () => {
+    disposed = true;
+    if (retryTimer) clearTimeout(retryTimer);
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('online', handleOnline);
+    }
+    activeUnsub?.();
+  };
 }
 
 /**

@@ -6,430 +6,155 @@
   "installCommand": "npm install",
   "cleanUrls": true,
   "redirects": [
-    {
-      "source": "/diwali(.*)",
-      "destination": "/diwali-shayari$1",
-      "permanent": true
-    },
-    {
-      "source": "/holi(.*)",
-      "destination": "/holi-shayari$1",
-      "permanent": true
-    },
-    {
-      "source": "/eid(.*)",
-      "destination": "/eid-shayari$1",
-      "permanent": true
-    },
-    {
-      "source": "/christmas(.*)",
-      "destination": "/christmas-shayari$1",
-      "permanent": true
-    },
-    {
-      "source": "/new-year(.*)",
-      "destination": "/new-year-shayari$1",
-      "permanent": true
-    },
-    {
-      "source": "/rakhi(.*)",
-      "destination": "/rakshabandhan-shayari$1",
-      "permanent": true
-    },
-    {
-      "source": "/rakshabandhan(.*)",
-      "destination": "/rakshabandhan-shayari$1",
-      "permanent": true
-    },
-    {
-      "source": "/navratri(.*)",
-      "destination": "/navratri-shayari$1",
-      "permanent": true
-    },
-    {
-      "source": "/dussehra(.*)",
-      "destination": "/dussehra-shayari$1",
-      "permanent": true
-    },
-    {
-      "source": "/janmashtami(.*)",
-      "destination": "/janmashtami-shayari$1",
-      "permanent": true
-    },
-    {
-      "source": "/shivratri(.*)",
-      "destination": "/mahashivratri-shayari$1",
-      "permanent": true
-    },
-    {
-      "source": "/republic-day(.*)",
-      "destination": "/republic-day-shayari$1",
-      "permanent": true
-    },
-    {
-      "source": "/independence-day(.*)",
-      "destination": "/independence-day-shayari$1",
-      "permanent": true
-    },
-    {
-      "source": "/love(.*)",
-      "destination": "/feelings/love-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/sad(.*)",
-      "destination": "/feelings/sad-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/attitude(.*)",
-      "destination": "/feelings/attitude-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/dosti(.*)",
-      "destination": "/feelings/dosti-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/birthday(.*)",
-      "destination": "/feelings/birthday-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/good-morning(.*)",
-      "destination": "/feelings/good-morning-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/good-night(.*)",
-      "destination": "/feelings/good-night-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/motivational(.*)",
-      "destination": "/feelings/motivational-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/breakup(.*)",
-      "destination": "/feelings/breakup-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/bewafa(.*)",
-      "destination": "/feelings/bewafa-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/sorry(.*)",
-      "destination": "/feelings/sorry-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/alone(.*)",
-      "destination": "/feelings/alone-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/privacy",
-      "destination": "/privacy-policy",
-      "permanent": true
-    },
-    {
-      "source": "/terms",
-      "destination": "/terms-and-conditions",
-      "permanent": true
-    },
-    {
-      "source": "/contact",
-      "destination": "/contact-us",
-      "permanent": true
-    },
-    {
-      "source": "/feelings/romantic-love-shayari(.*)",
-      "destination": "/feelings/love-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/romantic-love-shayari(.*)",
-      "destination": "/feelings/love-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/feelings/pyar-bhari-shayari(.*)",
-      "destination": "/feelings/love-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/pyar-bhari-shayari(.*)",
-      "destination": "/feelings/love-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/feelings/mohabbat-shayari(.*)",
-      "destination": "/feelings/love-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/mohabbat-shayari(.*)",
-      "destination": "/feelings/love-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/feelings/dard-bhari-shayari(.*)",
-      "destination": "/feelings/sad-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/dard-bhari-shayari(.*)",
-      "destination": "/feelings/sad-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/feelings/yaad-intezaar-shayari(.*)",
-      "destination": "/feelings/yaad-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/yaad-intezaar-shayari(.*)",
-      "destination": "/feelings/yaad-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/feelings/intezaar-shayari(.*)",
-      "destination": "/feelings/yaad-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/intezaar-shayari(.*)",
-      "destination": "/feelings/yaad-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/feelings/yaadein-shayari(.*)",
-      "destination": "/feelings/yaad-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/yaadein-shayari(.*)",
-      "destination": "/feelings/yaad-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/feelings/naseeb-shayari(.*)",
-      "destination": "/feelings/kismat-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/naseeb-shayari(.*)",
-      "destination": "/feelings/kismat-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/feelings/kismat-bhagya-shayari(.*)",
-      "destination": "/feelings/kismat-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/kismat-bhagya-shayari(.*)",
-      "destination": "/feelings/kismat-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/feelings/smile-shayari(.*)",
-      "destination": "/feelings/khushi-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/smile-shayari(.*)",
-      "destination": "/feelings/khushi-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/feelings/judai-shayari(.*)",
-      "destination": "/feelings/alone-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/judai-shayari(.*)",
-      "destination": "/feelings/alone-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/feelings/zindagi-shayari(.*)",
-      "destination": "/feelings/motivational-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/zindagi-shayari(.*)",
-      "destination": "/feelings/motivational-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/feelings/maafi-shayari(.*)",
-      "destination": "/feelings/sorry-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/maafi-shayari(.*)",
-      "destination": "/feelings/sorry-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/feelings/gussa-shayari(.*)",
-      "destination": "/feelings/sorry-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/gussa-shayari(.*)",
-      "destination": "/feelings/sorry-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/feelings/boy-shayari(.*)",
-      "destination": "/feelings/boys-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/boy-shayari(.*)",
-      "destination": "/feelings/boys-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/feelings/girl-shayari(.*)",
-      "destination": "/feelings/girls-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/girl-shayari(.*)",
-      "destination": "/feelings/girls-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/feelings/two-line-shayari(.*)",
-      "destination": "/feelings/2-line-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/two-line-shayari(.*)",
-      "destination": "/feelings/2-line-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/feelings/maikhana-shayari(.*)",
-      "destination": "/feelings/sharabi-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/maikhana-shayari(.*)",
-      "destination": "/feelings/sharabi-shayari/$1",
-      "permanent": true
-    },
-    {
-      "source": "/feelings",
-      "destination": "/feelings-shayari",
-      "permanent": true
-    },
-    {
-      "source": "/feelings/",
-      "destination": "/feelings-shayari",
-      "permanent": true
-    },
-    {
-      "source": "/festival",
-      "destination": "/festival-shayari",
-      "permanent": true
-    },
-    {
-      "source": "/festival/",
-      "destination": "/festival-shayari",
-      "permanent": true
-    },
-    {
-      "source": "/religious",
-      "destination": "/religious/sanatan-hindu",
-      "permanent": true
-    },
-    {
-      "source": "/religious/",
-      "destination": "/religious/sanatan-hindu",
-      "permanent": true
-    },
-    {
-      "source": "/dharmik-shayari",
-      "destination": "/religious/sanatan-hindu",
-      "permanent": true
-    },
-    {
-      "source": "/family-rituals",
-      "destination": "/newborn-babies-shayari/",
-      "permanent": true
-    },
-    {
-      "source": "/family-rituals/",
-      "destination": "/newborn-babies-shayari/",
-      "permanent": true
-    },
-    {
-      "source": "/sanskar-shayari",
-      "destination": "/newborn-babies-shayari/",
-      "permanent": true
-    },
-    {
-      "source": "/valentine",
-      "destination": "/valentine-week",
-      "permanent": true
-    },
-    {
-      "source": "/valentine/",
-      "destination": "/valentine-week",
-      "permanent": true
-    },
-    {
-      "source": "/valentine-shayari",
-      "destination": "/valentine-week",
-      "permanent": true
-    },
-    {
-      "source": "/moments",
-      "destination": "/zq-moments",
-      "permanent": true
-    },
-    {
-      "source": "/write-shayari",
-      "destination": "/apni-shayari-likhe",
-      "permanent": true
-    },
-    {
-      "source": "/apni-shayari",
-      "destination": "/apni-shayari-likhe",
-      "permanent": true
-    },
-    {
-      "source": "/apni-shayari/",
-      "destination": "/apni-shayari-likhe",
-      "permanent": true
-    },
-    {
-      "source": "/favorites",
-      "destination": "/pasandida-shayari",
-      "permanent": true
-    },
-    {
-      "source": "/pasandida",
-      "destination": "/pasandida-shayari",
-      "permanent": true
-    },
-    {
-      "source": "/pasandida/",
-      "destination": "/pasandida-shayari",
-      "permanent": true
-    }
+    { "source": "/diwali", "destination": "/diwali-shayari", "permanent": true },
+    { "source": "/diwali/:path*", "destination": "/diwali-shayari/:path*", "permanent": true },
+    { "source": "/holi", "destination": "/holi-shayari", "permanent": true },
+    { "source": "/holi/:path*", "destination": "/holi-shayari/:path*", "permanent": true },
+    { "source": "/eid", "destination": "/eid-shayari", "permanent": true },
+    { "source": "/eid/:path*", "destination": "/eid-shayari/:path*", "permanent": true },
+    { "source": "/christmas", "destination": "/christmas-shayari", "permanent": true },
+    { "source": "/christmas/:path*", "destination": "/christmas-shayari/:path*", "permanent": true },
+    { "source": "/new-year", "destination": "/new-year-shayari", "permanent": true },
+    { "source": "/new-year/:path*", "destination": "/new-year-shayari/:path*", "permanent": true },
+    { "source": "/rakhi", "destination": "/rakshabandhan-shayari", "permanent": true },
+    { "source": "/rakhi/:path*", "destination": "/rakshabandhan-shayari/:path*", "permanent": true },
+    { "source": "/rakshabandhan", "destination": "/rakshabandhan-shayari", "permanent": true },
+    { "source": "/rakshabandhan/:path*", "destination": "/rakshabandhan-shayari/:path*", "permanent": true },
+    { "source": "/navratri", "destination": "/navratri-shayari", "permanent": true },
+    { "source": "/navratri/:path*", "destination": "/navratri-shayari/:path*", "permanent": true },
+    { "source": "/dussehra", "destination": "/dussehra-shayari", "permanent": true },
+    { "source": "/dussehra/:path*", "destination": "/dussehra-shayari/:path*", "permanent": true },
+    { "source": "/janmashtami", "destination": "/janmashtami-shayari", "permanent": true },
+    { "source": "/janmashtami/:path*", "destination": "/janmashtami-shayari/:path*", "permanent": true },
+    { "source": "/shivratri", "destination": "/mahashivratri-shayari", "permanent": true },
+    { "source": "/shivratri/:path*", "destination": "/mahashivratri-shayari/:path*", "permanent": true },
+    { "source": "/republic-day", "destination": "/republic-day-shayari", "permanent": true },
+    { "source": "/republic-day/:path*", "destination": "/republic-day-shayari/:path*", "permanent": true },
+    { "source": "/independence-day", "destination": "/independence-day-shayari", "permanent": true },
+    { "source": "/independence-day/:path*", "destination": "/independence-day-shayari/:path*", "permanent": true },
+    { "source": "/love", "destination": "/feelings/love-shayari/", "permanent": true },
+    { "source": "/love/:path*", "destination": "/feelings/love-shayari/:path*", "permanent": true },
+    { "source": "/sad", "destination": "/feelings/sad-shayari/", "permanent": true },
+    { "source": "/sad/:path*", "destination": "/feelings/sad-shayari/:path*", "permanent": true },
+    { "source": "/attitude", "destination": "/feelings/attitude-shayari/", "permanent": true },
+    { "source": "/attitude/:path*", "destination": "/feelings/attitude-shayari/:path*", "permanent": true },
+    { "source": "/dosti", "destination": "/feelings/dosti-shayari/", "permanent": true },
+    { "source": "/dosti/:path*", "destination": "/feelings/dosti-shayari/:path*", "permanent": true },
+    { "source": "/birthday", "destination": "/feelings/birthday-shayari/", "permanent": true },
+    { "source": "/birthday/:path*", "destination": "/feelings/birthday-shayari/:path*", "permanent": true },
+    { "source": "/good-morning", "destination": "/feelings/good-morning-shayari/", "permanent": true },
+    { "source": "/good-morning/:path*", "destination": "/feelings/good-morning-shayari/:path*", "permanent": true },
+    { "source": "/good-night", "destination": "/feelings/good-night-shayari/", "permanent": true },
+    { "source": "/good-night/:path*", "destination": "/feelings/good-night-shayari/:path*", "permanent": true },
+    { "source": "/motivational", "destination": "/feelings/motivational-shayari/", "permanent": true },
+    { "source": "/motivational/:path*", "destination": "/feelings/motivational-shayari/:path*", "permanent": true },
+    { "source": "/breakup", "destination": "/feelings/breakup-shayari/", "permanent": true },
+    { "source": "/breakup/:path*", "destination": "/feelings/breakup-shayari/:path*", "permanent": true },
+    { "source": "/bewafa", "destination": "/feelings/bewafa-shayari/", "permanent": true },
+    { "source": "/bewafa/:path*", "destination": "/feelings/bewafa-shayari/:path*", "permanent": true },
+    { "source": "/sorry", "destination": "/feelings/sorry-shayari/", "permanent": true },
+    { "source": "/sorry/:path*", "destination": "/feelings/sorry-shayari/:path*", "permanent": true },
+    { "source": "/alone", "destination": "/feelings/alone-shayari/", "permanent": true },
+    { "source": "/alone/:path*", "destination": "/feelings/alone-shayari/:path*", "permanent": true },
+    { "source": "/privacy", "destination": "/privacy-policy", "permanent": true },
+    { "source": "/terms", "destination": "/terms-and-conditions", "permanent": true },
+    { "source": "/contact", "destination": "/contact-us", "permanent": true },
+    { "source": "/feelings/romantic-love-shayari", "destination": "/feelings/love-shayari/", "permanent": true },
+    { "source": "/feelings/romantic-love-shayari/:path*", "destination": "/feelings/love-shayari/:path*", "permanent": true },
+    { "source": "/romantic-love-shayari", "destination": "/feelings/love-shayari/", "permanent": true },
+    { "source": "/romantic-love-shayari/:path*", "destination": "/feelings/love-shayari/:path*", "permanent": true },
+    { "source": "/feelings/pyar-bhari-shayari", "destination": "/feelings/love-shayari/", "permanent": true },
+    { "source": "/feelings/pyar-bhari-shayari/:path*", "destination": "/feelings/love-shayari/:path*", "permanent": true },
+    { "source": "/pyar-bhari-shayari", "destination": "/feelings/love-shayari/", "permanent": true },
+    { "source": "/pyar-bhari-shayari/:path*", "destination": "/feelings/love-shayari/:path*", "permanent": true },
+    { "source": "/feelings/mohabbat-shayari", "destination": "/feelings/love-shayari/", "permanent": true },
+    { "source": "/feelings/mohabbat-shayari/:path*", "destination": "/feelings/love-shayari/:path*", "permanent": true },
+    { "source": "/mohabbat-shayari", "destination": "/feelings/love-shayari/", "permanent": true },
+    { "source": "/mohabbat-shayari/:path*", "destination": "/feelings/love-shayari/:path*", "permanent": true },
+    { "source": "/feelings/dard-bhari-shayari", "destination": "/feelings/sad-shayari/", "permanent": true },
+    { "source": "/feelings/dard-bhari-shayari/:path*", "destination": "/feelings/sad-shayari/:path*", "permanent": true },
+    { "source": "/dard-bhari-shayari", "destination": "/feelings/sad-shayari/", "permanent": true },
+    { "source": "/dard-bhari-shayari/:path*", "destination": "/feelings/sad-shayari/:path*", "permanent": true },
+    { "source": "/feelings/yaad-intezaar-shayari", "destination": "/feelings/yaad-shayari/", "permanent": true },
+    { "source": "/feelings/yaad-intezaar-shayari/:path*", "destination": "/feelings/yaad-shayari/:path*", "permanent": true },
+    { "source": "/yaad-intezaar-shayari", "destination": "/feelings/yaad-shayari/", "permanent": true },
+    { "source": "/yaad-intezaar-shayari/:path*", "destination": "/feelings/yaad-shayari/:path*", "permanent": true },
+    { "source": "/feelings/intezaar-shayari", "destination": "/feelings/yaad-shayari/", "permanent": true },
+    { "source": "/feelings/intezaar-shayari/:path*", "destination": "/feelings/yaad-shayari/:path*", "permanent": true },
+    { "source": "/intezaar-shayari", "destination": "/feelings/yaad-shayari/", "permanent": true },
+    { "source": "/intezaar-shayari/:path*", "destination": "/feelings/yaad-shayari/:path*", "permanent": true },
+    { "source": "/feelings/yaadein-shayari", "destination": "/feelings/yaad-shayari/", "permanent": true },
+    { "source": "/feelings/yaadein-shayari/:path*", "destination": "/feelings/yaad-shayari/:path*", "permanent": true },
+    { "source": "/yaadein-shayari", "destination": "/feelings/yaad-shayari/", "permanent": true },
+    { "source": "/yaadein-shayari/:path*", "destination": "/feelings/yaad-shayari/:path*", "permanent": true },
+    { "source": "/feelings/naseeb-shayari", "destination": "/feelings/kismat-shayari/", "permanent": true },
+    { "source": "/feelings/naseeb-shayari/:path*", "destination": "/feelings/kismat-shayari/:path*", "permanent": true },
+    { "source": "/naseeb-shayari", "destination": "/feelings/kismat-shayari/", "permanent": true },
+    { "source": "/naseeb-shayari/:path*", "destination": "/feelings/kismat-shayari/:path*", "permanent": true },
+    { "source": "/feelings/kismat-bhagya-shayari", "destination": "/feelings/kismat-shayari/", "permanent": true },
+    { "source": "/feelings/kismat-bhagya-shayari/:path*", "destination": "/feelings/kismat-shayari/:path*", "permanent": true },
+    { "source": "/kismat-bhagya-shayari", "destination": "/feelings/kismat-shayari/", "permanent": true },
+    { "source": "/kismat-bhagya-shayari/:path*", "destination": "/feelings/kismat-shayari/:path*", "permanent": true },
+    { "source": "/feelings/smile-shayari", "destination": "/feelings/khushi-shayari/", "permanent": true },
+    { "source": "/feelings/smile-shayari/:path*", "destination": "/feelings/khushi-shayari/:path*", "permanent": true },
+    { "source": "/smile-shayari", "destination": "/feelings/khushi-shayari/", "permanent": true },
+    { "source": "/smile-shayari/:path*", "destination": "/feelings/khushi-shayari/:path*", "permanent": true },
+    { "source": "/feelings/judai-shayari", "destination": "/feelings/alone-shayari/", "permanent": true },
+    { "source": "/feelings/judai-shayari/:path*", "destination": "/feelings/alone-shayari/:path*", "permanent": true },
+    { "source": "/judai-shayari", "destination": "/feelings/alone-shayari/", "permanent": true },
+    { "source": "/judai-shayari/:path*", "destination": "/feelings/alone-shayari/:path*", "permanent": true },
+    { "source": "/feelings/zindagi-shayari", "destination": "/feelings/motivational-shayari/", "permanent": true },
+    { "source": "/feelings/zindagi-shayari/:path*", "destination": "/feelings/motivational-shayari/:path*", "permanent": true },
+    { "source": "/zindagi-shayari", "destination": "/feelings/motivational-shayari/", "permanent": true },
+    { "source": "/zindagi-shayari/:path*", "destination": "/feelings/motivational-shayari/:path*", "permanent": true },
+    { "source": "/feelings/maafi-shayari", "destination": "/feelings/sorry-shayari/", "permanent": true },
+    { "source": "/feelings/maafi-shayari/:path*", "destination": "/feelings/sorry-shayari/:path*", "permanent": true },
+    { "source": "/maafi-shayari", "destination": "/feelings/sorry-shayari/", "permanent": true },
+    { "source": "/maafi-shayari/:path*", "destination": "/feelings/sorry-shayari/:path*", "permanent": true },
+    { "source": "/feelings/gussa-shayari", "destination": "/feelings/sorry-shayari/", "permanent": true },
+    { "source": "/feelings/gussa-shayari/:path*", "destination": "/feelings/sorry-shayari/:path*", "permanent": true },
+    { "source": "/gussa-shayari", "destination": "/feelings/sorry-shayari/", "permanent": true },
+    { "source": "/gussa-shayari/:path*", "destination": "/feelings/sorry-shayari/:path*", "permanent": true },
+    { "source": "/feelings/boy-shayari", "destination": "/feelings/boys-shayari/", "permanent": true },
+    { "source": "/feelings/boy-shayari/:path*", "destination": "/feelings/boys-shayari/:path*", "permanent": true },
+    { "source": "/boy-shayari", "destination": "/feelings/boys-shayari/", "permanent": true },
+    { "source": "/boy-shayari/:path*", "destination": "/feelings/boys-shayari/:path*", "permanent": true },
+    { "source": "/feelings/girl-shayari", "destination": "/feelings/girls-shayari/", "permanent": true },
+    { "source": "/feelings/girl-shayari/:path*", "destination": "/feelings/girls-shayari/:path*", "permanent": true },
+    { "source": "/girl-shayari", "destination": "/feelings/girls-shayari/", "permanent": true },
+    { "source": "/girl-shayari/:path*", "destination": "/feelings/girls-shayari/:path*", "permanent": true },
+    { "source": "/feelings/two-line-shayari", "destination": "/feelings/2-line-shayari/", "permanent": true },
+    { "source": "/feelings/two-line-shayari/:path*", "destination": "/feelings/2-line-shayari/:path*", "permanent": true },
+    { "source": "/two-line-shayari", "destination": "/feelings/2-line-shayari/", "permanent": true },
+    { "source": "/two-line-shayari/:path*", "destination": "/feelings/2-line-shayari/:path*", "permanent": true },
+    { "source": "/feelings/maikhana-shayari", "destination": "/feelings/sharabi-shayari/", "permanent": true },
+    { "source": "/feelings/maikhana-shayari/:path*", "destination": "/feelings/sharabi-shayari/:path*", "permanent": true },
+    { "source": "/maikhana-shayari", "destination": "/feelings/sharabi-shayari/", "permanent": true },
+    { "source": "/maikhana-shayari/:path*", "destination": "/feelings/sharabi-shayari/:path*", "permanent": true },
+    { "source": "/feelings", "destination": "/feelings-shayari", "permanent": true },
+    { "source": "/feelings/", "destination": "/feelings-shayari", "permanent": true },
+    { "source": "/festival", "destination": "/festival-shayari", "permanent": true },
+    { "source": "/festival/", "destination": "/festival-shayari", "permanent": true },
+    { "source": "/religious", "destination": "/religious/sanatan-hindu", "permanent": true },
+    { "source": "/religious/", "destination": "/religious/sanatan-hindu", "permanent": true },
+    { "source": "/dharmik-shayari", "destination": "/religious/sanatan-hindu", "permanent": true },
+    { "source": "/family-rituals", "destination": "/newborn-babies-shayari/", "permanent": true },
+    { "source": "/family-rituals/", "destination": "/newborn-babies-shayari/", "permanent": true },
+    { "source": "/sanskar-shayari", "destination": "/newborn-babies-shayari/", "permanent": true },
+    { "source": "/valentine", "destination": "/valentine-week", "permanent": true },
+    { "source": "/valentine/", "destination": "/valentine-week", "permanent": true },
+    { "source": "/valentine-shayari", "destination": "/valentine-week", "permanent": true },
+    { "source": "/moments", "destination": "/zq-moments", "permanent": true },
+    { "source": "/write-shayari", "destination": "/apni-shayari-likhe", "permanent": true },
+    { "source": "/apni-shayari", "destination": "/apni-shayari-likhe", "permanent": true },
+    { "source": "/apni-shayari/", "destination": "/apni-shayari-likhe", "permanent": true },
+    { "source": "/favorites", "destination": "/pasandida-shayari", "permanent": true },
+    { "source": "/pasandida", "destination": "/pasandida-shayari", "permanent": true },
+    { "source": "/pasandida/", "destination": "/pasandida-shayari", "permanent": true }
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
   ]

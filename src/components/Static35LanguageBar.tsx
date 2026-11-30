@@ -7,6 +7,7 @@ import {
   VALENTINE_PRIMARY_12_LIST,
   ValentineLangCode
 } from '../data/valentineWeekMeta';
+import { useGlobalLanguage, TranslatedText } from '../context/GlobalLanguageContext';
 
 interface Static35TopLanguageSelectorProps {
   activeLang: ValentineLangCode;
@@ -22,6 +23,7 @@ export const Static35TopLanguageSelector: React.FC<Static35TopLanguageSelectorPr
   onSelectLanguage
 }) => {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const { ui } = useGlobalLanguage();
   const activeMeta = VALENTINE_LANGUAGE_MAP.get(activeLang) || VALENTINE_LANGUAGES[0];
 
   const indianLangs = useMemo(
@@ -42,12 +44,12 @@ export const Static35TopLanguageSelector: React.FC<Static35TopLanguageSelectorPr
           className="min-h-[42px] px-4 py-2 rounded-2xl bg-[#fff0f3] hover:bg-[#ffe4e8] text-[#991B1B] border border-[#fecdd3] font-extrabold text-[14px] sm:text-[15px] inline-flex items-center gap-2 shadow-2xs cursor-pointer transition-colors"
         >
           <Globe className="w-4 h-4 text-[#e11d48]" />
-          <span>77 Languages: {activeMeta.nativeLabel}</span>
+          <span>{ui.selectLanguageLabel}: {activeMeta.nativeLabel}</span>
           {drawerOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
         </button>
         {isLoadingLang && (
           <span className="text-[13px] font-bold text-[#e11d48] animate-pulse">
-            Loading language...
+            {ui.loadingLangText}
           </span>
         )}
       </div>
@@ -56,7 +58,7 @@ export const Static35TopLanguageSelector: React.FC<Static35TopLanguageSelectorPr
         <div className="mt-3 rounded-2xl bg-white text-slate-900 p-4 sm:p-5 text-left border-2 border-[#fecdd3] shadow-lg space-y-4">
           <div className="space-y-2">
             <p className="text-[13px] font-extrabold uppercase tracking-wider text-[#9f1239]">
-              15 Indian Languages (Pre-Translated Static SEO)
+              {ui.indianLangsHeading}
             </p>
             <div className="flex flex-wrap gap-2">
               {indianLangs.map((lang) => (
@@ -82,7 +84,7 @@ export const Static35TopLanguageSelector: React.FC<Static35TopLanguageSelectorPr
 
           <div className="space-y-2 pt-2 border-t border-[#ffe4e8]">
             <p className="text-[13px] font-extrabold uppercase tracking-wider text-[#9f1239]">
-              20 Global Languages (Pre-Translated Static SEO)
+              {ui.globalLangsHeading}
             </p>
             <div className="flex flex-wrap gap-2">
               {globalLangs.map((lang) => (
@@ -127,6 +129,7 @@ export const Static35BottomLanguageBar: React.FC<Static35BottomLanguageBarProps>
   onSelectLanguage
 }) => {
   const [showMore23, setShowMore23] = useState(false);
+  const { ui } = useGlobalLanguage();
 
   const extraIndian = useMemo(
     () => VALENTINE_EXTRA_23_LIST.filter((l) => l.regionGroup === 'indian'),
@@ -144,11 +147,14 @@ export const Static35BottomLanguageBar: React.FC<Static35BottomLanguageBarProps>
           <span aria-hidden="true" className="text-lg">
             🌐
           </span>
-          <span>Read {sectionLabel} in 35 languages:</span>
+          <span>
+            {ui.readIn35LangsLabel}{' '}
+            <TranslatedText text={sectionLabel} />
+          </span>
         </p>
         {isLoadingLang && (
           <span className="text-[13px] font-bold text-[#e11d48] animate-pulse">
-            Loading language...
+            {ui.loadingLangText}
           </span>
         )}
       </div>
@@ -181,7 +187,7 @@ export const Static35BottomLanguageBar: React.FC<Static35BottomLanguageBarProps>
           onClick={() => setShowMore23((prev) => !prev)}
           className="min-h-[40px] px-3.5 py-1.5 rounded-xl text-[14px] font-extrabold bg-[#991B1B] hover:bg-[#7f1d1d] text-white border border-[#991B1B] inline-flex items-center gap-1 transition-colors cursor-pointer"
         >
-          <span>{showMore23 ? 'Hide 23 Languages' : '+ 23 More'}</span>
+          <span>{showMore23 ? ui.hideLangsBtn : ui.moreLangsBtn}</span>
           {showMore23 ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
         </button>
       </div>
@@ -191,7 +197,7 @@ export const Static35BottomLanguageBar: React.FC<Static35BottomLanguageBarProps>
         <div className="pt-3 border-t border-[#fecdd3] space-y-3">
           <div className="space-y-1.5">
             <span className="block text-[12px] font-extrabold uppercase tracking-wider text-[#9f1239]">
-              More Indian Languages
+              {ui.indianLangsHeading}
             </span>
             <div className="flex flex-wrap items-center gap-2">
               {extraIndian.map((lang) => {
@@ -219,7 +225,7 @@ export const Static35BottomLanguageBar: React.FC<Static35BottomLanguageBarProps>
 
           <div className="space-y-1.5">
             <span className="block text-[12px] font-extrabold uppercase tracking-wider text-[#9f1239]">
-              More Global Languages
+              {ui.globalLangsHeading}
             </span>
             <div className="flex flex-wrap items-center gap-2">
               {extraGlobal.map((lang) => {

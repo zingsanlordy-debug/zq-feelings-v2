@@ -16,15 +16,42 @@ interface CommentsModalProps {
 export const CommentsModal: React.FC<CommentsModalProps> = ({
   isOpen,
   onClose,
-  targetId,
   targetTitle,
   comments,
   onAddComment
 }) => {
-  const { globalLanguage } = useGlobalLanguage();
+  const { globalLanguage, activeLanguageOption, isRtl } = useGlobalLanguage();
   const isHinglishMode = globalLanguage === 'default' || globalLanguage === 'hinglish';
-  const isEnglishMode = globalLanguage === 'english' || globalLanguage === 'english-uk';
   const translatedTargetTitle = useTranslatedText(targetTitle);
+
+  const defaultReaderText = useTranslatedText('प्यारा पाठक 🌸', 'Lovely Reader 🌸');
+  const emptyCommentErrText = useTranslatedText(
+    'कृपया अपनी टिप्पणी लिखें!',
+    'Please write your comment!'
+  );
+  const badLanguagePrefix = useTranslatedText(
+    'अभद्र भाषा या लिंक की अनुमति नहीं है 🙏',
+    'Abusive words or links are not allowed 🙏'
+  );
+  const publishedSuccessText = useTranslatedText(
+    'आपकी टिप्पणी प्रकाशित हो गई ✅ स्वतः सत्यापित',
+    'Comment published ✅ Auto Verified'
+  );
+  const commentsHeading = useTranslatedText('टिप्पणियाँ', 'Comments');
+  const safetyNoteText = useTranslatedText(
+    'सुरक्षित टिप्पणी प्रणाली: अभद्र भाषा और स्पैम स्वतः ब्लॉक किए जाते हैं।',
+    'Safe Comment System: Abusive words and spam are automatically blocked.'
+  );
+  const noCommentsText = useTranslatedText(
+    'अभी तक कोई टिप्पणी नहीं है। पहली खूबसूरत टिप्पणी आप लिखें!',
+    'No comments yet. Be the first to write a lovely comment!'
+  );
+  const yourNamePlaceholder = useTranslatedText('आपका नाम', 'Your Name');
+  const writeCommentPlaceholder = useTranslatedText(
+    'प्यारी टिप्पणी लिखें...',
+    'Write a lovely comment...'
+  );
+  const sendBtnLabel = useTranslatedText('भेजें', 'Send');
 
   const [userName, setUserName] = useState('');
   const [commentText, setCommentText] = useState('');
@@ -38,22 +65,12 @@ export const CommentsModal: React.FC<CommentsModalProps> = ({
     setErrorMsg(null);
     setSuccessMsg(null);
 
-    const defaultReader = isHinglishMode
-      ? 'Pyara Pathak 🌸'
-      : isEnglishMode
-        ? 'Lovely Reader 🌸'
-        : 'प्यारा पाठक 🌸';
+    const defaultReader = isHinglishMode ? 'Pyara Pathak 🌸' : defaultReaderText;
     const name = userName.trim() || defaultReader;
     const text = commentText.trim();
 
     if (!text) {
-      setErrorMsg(
-        isHinglishMode
-          ? 'Kripya apna comment likhein!'
-          : isEnglishMode
-            ? 'Please write your comment!'
-            : 'कृपया अपनी टिप्पणी लिखें!'
-      );
+      setErrorMsg(isHinglishMode ? 'Kripya apna comment likhein!' : emptyCommentErrText);
       return;
     }
 
@@ -61,36 +78,53 @@ export const CommentsModal: React.FC<CommentsModalProps> = ({
     const filterResult = checkIsClean(text, name);
     if (!filterResult.isClean) {
       setErrorMsg(
-        `Apshabd/link mana hai 🙏 - ${
-          filterResult.reason || (isHinglishMode ? 'Ghalat bhasha' : 'आपत्तिजनक भाषा')
-        }`
+        isHinglishMode
+          ? `Apshabd/link mana hai 🙏 - ${filterResult.reason || 'Ghalat bhasha'}`
+          : badLanguagePrefix
       );
       saveBlockedLog(name, text, filterResult.reason || 'Apshabd/link mana hai 🙏');
       return;
+    }
+
+    const localeCode = isHinglishMode ? 'en-IN' : activeLanguageOption?.apiCode || 'en-US';
+    let formattedDate = '';
+    try {
+      formattedDate = new Date().toLocaleDateString(localeCode, {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      });
+    } catch {
+      formattedDate = new Date().toLocaleDateString('en-US', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      });
     }
 
     const newComment: CommentItem = {
       id: `comm-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
       userName: name,
       text: text,
-      date: new Date().toLocaleDateString(isHinglishMode || isEnglishMode ? 'en-IN' : 'hi-IN', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric'
-      }),
+      date: formattedDate,
       likes: 1
     };
 
     recordSuccessfulPost();
     onAddComment(newComment);
     setCommentText('');
-    setSuccessMsg(isHinglishMode ? 'Comment post ho gaya ✅ Auto Verified' : 'Shayari publish ✅ Auto Verified');
+    setSuccessMsg(
+      isHinglishMode ? 'Comment post ho gaya ✅ Auto Verified' : publishedSuccessText
+    );
     setTimeout(() => setSuccessMsg(null), 3000);
   };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
-      <div className="relative w-full max-w-lg bg-white rounded-3xl border border-[#ffe4e8] shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div
+        dir={isRtl ? 'rtl' : 'ltr'}
+        className="relative w-full max-w-lg bg-white rounded-3xl border border-[#ffe4e8] shadow-2xl overflow-hidden flex flex-col max-h-[85vh]"
+      >
         {/* Header */}
         <div className="px-6 py-5 bg-[#fff8f9] border-b border-[#ffe4e8] flex items-center justify-between">
           <div className="flex items-center gap-3 min-w-0">
@@ -99,7 +133,7 @@ export const CommentsModal: React.FC<CommentsModalProps> = ({
             </div>
             <div className="min-w-0">
               <h3 className="text-[26px] font-bold text-[#d94f70] leading-snug">
-                {isHinglishMode || isEnglishMode ? 'Comments' : 'टिप्पणियाँ (Comments)'}
+                {isHinglishMode ? 'Comments' : commentsHeading}
               </h3>
               <p className="text-[15px] text-slate-500 truncate max-w-[230px] sm:max-w-xs">
                 {translatedTargetTitle || targetTitle}
@@ -120,9 +154,7 @@ export const CommentsModal: React.FC<CommentsModalProps> = ({
           <span>
             {isHinglishMode
               ? 'Safe Comment System: Ghalat bhasha aur spam apne aap block kar diye jaate hain.'
-              : isEnglishMode
-                ? 'Safe Comment System: Abusive words and spam are automatically blocked.'
-                : 'सुरक्षित टिप्पणी प्रणाली: अभद्र भाषा व स्पैम स्वतः ब्लॉक किए जाते हैं।'}
+              : safetyNoteText}
           </span>
         </div>
 
@@ -153,9 +185,7 @@ export const CommentsModal: React.FC<CommentsModalProps> = ({
               <span className="text-3xl block mb-2">💬</span>
               {isHinglishMode
                 ? 'Abhi tak koi comment nahi hai. Pehla pyara comment aap likhein!'
-                : isEnglishMode
-                  ? 'No comments yet. Be the first to write a lovely comment!'
-                  : 'अभी तक कोई टिप्पणी नहीं है। पहली खूबसूरत टिप्पणी आप लिखें!'}
+                : noCommentsText}
             </div>
           )}
         </div>
@@ -178,9 +208,7 @@ export const CommentsModal: React.FC<CommentsModalProps> = ({
           <div className="flex flex-col sm:flex-row gap-2.5">
             <input
               type="text"
-              placeholder={
-                isHinglishMode ? 'Aapka Naam' : isEnglishMode ? 'Your Name' : 'आपका नाम'
-              }
+              placeholder={isHinglishMode ? 'Aapka Naam' : yourNamePlaceholder}
               value={userName}
               onChange={(e) => setUserName(e.target.value)}
               className="sm:w-1/3 min-h-[48px] bg-white border border-[#ffe4e8] rounded-xl px-3.5 py-2.5 text-[17px] text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#d94f70]"
@@ -188,13 +216,7 @@ export const CommentsModal: React.FC<CommentsModalProps> = ({
             />
             <input
               type="text"
-              placeholder={
-                isHinglishMode
-                  ? 'Pyara comment likhein...'
-                  : isEnglishMode
-                    ? 'Write a lovely comment...'
-                    : 'प्यारी टिप्पणी लिखें...'
-              }
+              placeholder={isHinglishMode ? 'Pyara comment likhein...' : writeCommentPlaceholder}
               value={commentText}
               onChange={(e) => setCommentText(e.target.value)}
               className="flex-1 min-h-[48px] bg-white border border-[#ffe4e8] rounded-xl px-3.5 py-2.5 text-[17px] text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#d94f70]"
@@ -205,7 +227,7 @@ export const CommentsModal: React.FC<CommentsModalProps> = ({
               className="min-h-[48px] px-5 py-2.5 bg-[#d94f70] hover:bg-[#b32f4f] text-white rounded-xl text-[18px] font-bold flex items-center justify-center gap-2 cursor-pointer shadow-xs active:scale-95 transition-all shrink-0"
             >
               <Send className="w-4 h-4" />
-              <span>{isHinglishMode ? 'Bhejein' : isEnglishMode ? 'Send' : 'भेजें'}</span>
+              <span>{isHinglishMode ? 'Bhejein' : sendBtnLabel}</span>
             </button>
           </div>
         </form>

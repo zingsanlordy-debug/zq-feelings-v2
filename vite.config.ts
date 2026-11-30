@@ -9,7 +9,7 @@ const __dirname = fileURLToPath(new URL('.', import.meta.url));
 
 function fastStaticPackPlugin(): Plugin {
   const packFileRegex =
-    /(?:static35(?:Dialect|Indic1|Indic2|Global1|Global2|Global3)|valentineWeek(?:Indic1|Indic2|Global1|Global2|Global3))\.ts$/;
+    /valentineWeek(?:Indic1|Indic2|Global1|Global2|Global3)\.ts$/;
 
   return {
     name: 'fast-static-pack-json',
@@ -26,9 +26,12 @@ function fastStaticPackPlugin(): Plugin {
       if (!match || start === -1 || end === -1 || end <= start) {
         return null;
       }
-      const compactJson = JSON.stringify(JSON.parse(src.slice(start, end + 1)));
+      let jsonSlice = src.slice(start, end + 1).trim();
+      if (jsonSlice.endsWith(';')) {
+        jsonSlice = jsonSlice.slice(0, -1).trim();
+      }
       return {
-        code: `export const ${match[1]} = JSON.parse(${JSON.stringify(compactJson)});\n`,
+        code: `export const ${match[1]} = JSON.parse(${JSON.stringify(jsonSlice)});\n`,
         map: null,
       };
     },
@@ -71,8 +74,8 @@ export default defineConfig(() => {
         },
         output: {
           manualChunks(id) {
-            if (id.includes('@tensorflow') || id.includes('nsfwjs')) {
-              return 'tf-moderation';
+            if (id.includes('@tensorflow')) {
+              return 'tfjs-vendor';
             }
             if (id.includes('node_modules/firebase') || id.includes('node_modules/@firebase')) {
               return 'firebase-vendor';
@@ -143,6 +146,12 @@ export default defineConfig(() => {
               id.includes('/src/data/valentineWeekMeta')
             ) {
               return 'data-vw-base';
+            }
+            if (id.includes('/src/data/static35/diwali35Data')) {
+              return 'data-diwali35';
+            }
+            if (id.includes('/src/data/static35/christmas35Data')) {
+              return 'data-christmas35';
             }
           },
         },

@@ -36,7 +36,7 @@ export const ShayariDetailPage: React.FC<ShayariDetailPageProps> = ({
   onOpenCardModal,
   onOpenComments
 }) => {
-  const { isRtl } = useGlobalLanguage();
+  const { ui, isRtl } = useGlobalLanguage();
   const translatedTitle = useTranslatedText(shayari.title || 'Shayari');
   const translatedCatName = useTranslatedText(shayari.categoryName || shayari.category);
 
@@ -72,7 +72,7 @@ export const ShayariDetailPage: React.FC<ShayariDetailPageProps> = ({
           className="flex items-center gap-1.5 text-slate-600 hover:text-[#d94f70] transition-colors cursor-pointer"
         >
           <Home className="w-4 h-4 text-[#d94f70]" />
-          <span>Home</span>
+          <span>{ui.btnHome}</span>
         </button>
 
         <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
@@ -110,7 +110,12 @@ export const ShayariDetailPage: React.FC<ShayariDetailPageProps> = ({
         </button>
 
         <span className="text-xs sm:text-sm font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
-          ZQ FEELINGS • 100% Original
+          ZQ FEELINGS •{' '}
+          <TranslatedText
+            text="100% मौलिक"
+            english="100% Original"
+            defaultDisplay="100% Original"
+          />
         </span>
       </div>
 
@@ -167,8 +172,8 @@ export const ShayariDetailPage: React.FC<ShayariDetailPageProps> = ({
               <span>
                 <TranslatedText
                   text={`और भी ${shayari.categoryName || shayari.category} शायरी पढ़ें`}
-                  english={`Read more ${shayari.category} Shayari`}
-                  defaultDisplay={`Read more ${shayari.category} Shayari`}
+                  english={`Read more ${shayari.categoryName || shayari.category} Shayari`}
+                  defaultDisplay={`Read more ${shayari.categoryName || shayari.category} Shayari`}
                 />
               </span>
             </button>

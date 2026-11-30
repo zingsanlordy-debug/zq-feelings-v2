@@ -18,7 +18,7 @@ const BASE_INLINE_LANGS = new Set<ValentineLangCode>([
 ]);
 
 const INDIC_1_LANGS = new Set<ValentineLangCode>(['ta', 'te', 'kn', 'ml', 'mr']);
-const INDIC_2_LANGS = new Set<ValentineLangCode>(['gu', 'bn', 'pa', 'or', 'as', 'ur']);
+const INDIC_2_LANGS = new Set<ValentineLangCode>(['gu', 'bn', 'pa', 'or', 'as', 'ur', 'ne']);
 const GLOBAL_1_LANGS = new Set<ValentineLangCode>(['es', 'pt', 'fr', 'de', 'it', 'nl', 'pl']);
 const GLOBAL_2_LANGS = new Set<ValentineLangCode>(['ja', 'ko', 'zh-CN', 'th', 'vi', 'id', 'tl']);
 const GLOBAL_3_LANGS = new Set<ValentineLangCode>(['ar', 'fa', 'tr', 'ru']);

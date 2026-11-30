@@ -1,12 +1,18 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { ChevronDown, Check, RotateCcw, Search, X } from 'lucide-react';
 import { GLOBAL_LANGUAGES, GlobalLanguageId } from '../utils/globalTranslations';
-import { useGlobalLanguage } from '../context/GlobalLanguageContext';
+import { useGlobalLanguage, useTranslatedText, TranslatedText } from '../context/GlobalLanguageContext';
 
 export const LanguageSelectorDropdown: React.FC = () => {
-  const { globalLanguage, setGlobalLanguage, activeLanguageOption } = useGlobalLanguage();
+  const { globalLanguage, setGlobalLanguage, activeLanguageOption, ui, isRtl } = useGlobalLanguage();
   const isHindiMode = globalLanguage === 'hindi';
   const isEnglishMode = globalLanguage === 'english' || globalLanguage === 'english-uk';
+  const mobileLangWord = useTranslatedText('भाषा', 'Language');
+  const searchPlaceholderText = useTranslatedText(
+    '77+ भाषाएँ खोजें... (नेपाली, मराठी, स्पेनिश, अरबी...)',
+    'Search 77+ languages... (Nepali, Marathi, French, Arabic)'
+  );
+  const autoResetLabel = useTranslatedText('ऑटो / रीसेट', 'Auto / Reset');
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const containerRef = useRef<HTMLDivElement>(null);
@@ -107,11 +113,11 @@ export const LanguageSelectorDropdown: React.FC = () => {
         </span>
 
         <span className="sm:hidden font-outfit text-[12px] font-extrabold tracking-wide text-[#991B1B] leading-none whitespace-nowrap">
-          Language
+          {mobileLangWord}
         </span>
 
         <span className="hidden sm:inline font-outfit text-[14px] font-black tracking-wider text-[#991B1B] uppercase shrink-0">
-          SELECT LANGUAGE
+          {ui.selectLanguageLabel}
         </span>
 
         <span className="text-slate-400 font-bold hidden sm:inline shrink-0" aria-hidden="true">
@@ -145,7 +151,8 @@ export const LanguageSelectorDropdown: React.FC = () => {
       {isOpen && (
         <div
           role="listbox"
-          aria-label="Select Website Language (77+ Languages: Indian & Global)"
+          dir={isRtl ? 'rtl' : 'ltr'}
+          aria-label={ui.selectLanguageLabel}
           className="fixed inset-x-2 top-[60px] sm:inset-x-auto sm:absolute sm:top-full sm:left-0 sm:mt-2 w-auto sm:w-[720px] max-w-[96vw] max-h-[85vh] sm:max-h-[600px] rounded-3xl bg-white border-2 border-[#ffe4e8] shadow-2xl p-3.5 sm:p-5 z-50 flex flex-col overflow-hidden"
         >
           {/* Header Bar + Reset */}
@@ -154,14 +161,21 @@ export const LanguageSelectorDropdown: React.FC = () => {
               <span className="text-2xl">🌐</span>
               <div>
                 <h3 className="font-outfit text-[14px] sm:text-[16px] font-black tracking-wide text-[#991B1B] uppercase">
-                  {isHindiMode ? '77+ Languages (77+ भाषाएँ)' : '77+ Languages'}
+                  {ui.changeLanguageHeading}
                 </h3>
                 <p className="text-[11px] sm:text-[12px] text-slate-500 font-semibold">
-                  {isHindiMode
-                    ? '1 Click = पूरी वेबसाइट, सभी शायरी एक ही भाषा में (Auto-Detect Active)'
-                    : isEnglishMode
-                    ? '1 Click = Entire website & all shayari in one language (Auto-Detect Active)'
-                    : '1 Click = Poori website, sabhi shayari ek hi bhasha me (Auto-Detect Active)'}
+                  {isHindiMode ? (
+                    '1 Click = पूरी वेबसाइट, सभी शायरी एक ही भाषा में'
+                  ) : isEnglishMode ? (
+                    '1 Click = Entire website & all shayari in one language'
+                  ) : globalLanguage === 'default' || globalLanguage === 'hinglish' ? (
+                    '1 Click = Poori website, sabhi shayari ek hi bhasha me'
+                  ) : (
+                    <TranslatedText
+                      text="1 क्लिक = पूरी वेबसाइट और सभी शायरी एक ही भाषा में"
+                      english="1 Click = Entire website & all shayari in one language"
+                    />
+                  )}
                 </p>
               </div>
             </div>
@@ -169,11 +183,11 @@ export const LanguageSelectorDropdown: React.FC = () => {
             <button
               type="button"
               onClick={() => handleSelect('default')}
-              title="Reset to Mobile/Browser Auto Detect"
+              title={autoResetLabel}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#fff8f9] hover:bg-[#fff0f3] border border-[#ffe4e8] text-[12px] font-bold text-slate-700 hover:text-[#991B1B] cursor-pointer transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span>Auto / Reset</span>
+              <span>{autoResetLabel}</span>
             </button>
           </div>
 
@@ -186,7 +200,7 @@ export const LanguageSelectorDropdown: React.FC = () => {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search 77+ languages... (Nepali, Marathi, Maithili, Sindhi, French, Arabic)"
+                placeholder={searchPlaceholderText}
                 className="w-full pl-9 pr-8 py-2 rounded-xl bg-[#fff8f9] border border-[#ffd6df] focus:border-[#d94f70] focus:bg-white focus:outline-none text-[13px] font-bold text-slate-900 placeholder:text-slate-400"
               />
               {searchQuery && (
@@ -209,11 +223,7 @@ export const LanguageSelectorDropdown: React.FC = () => {
               <div>
                 <div className="text-[12px] font-extrabold uppercase tracking-wider text-[#991B1B] mb-2 px-1 flex items-center gap-1.5">
                   <span>🇮🇳</span>
-                  <span>
-                    {isHindiMode
-                      ? '29 Indian & Regional Languages (भारतीय एवं क्षेत्रीय भाषाएँ)'
-                      : '29 Indian & Regional Languages'}
-                  </span>
+                  <span>{ui.indianLangsHeading}</span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {filteredIndian.map((lang) => {
@@ -263,11 +273,7 @@ export const LanguageSelectorDropdown: React.FC = () => {
               <div className="pt-2 border-t border-[#ffe4e8]">
                 <div className="text-[12px] font-extrabold uppercase tracking-wider text-[#991B1B] mb-2 px-1 flex items-center gap-1.5">
                   <span>🌍</span>
-                  <span>
-                    {isHindiMode
-                      ? '48 Global Languages (विश्व की प्रमुख भाषाएँ)'
-                      : '48 Global Languages'}
-                  </span>
+                  <span>{ui.globalLangsHeading}</span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {filteredGlobal.map((lang) => {
@@ -314,7 +320,7 @@ export const LanguageSelectorDropdown: React.FC = () => {
 
             {filteredIndian.length === 0 && filteredGlobal.length === 0 && (
               <div className="py-8 text-center text-slate-500 font-bold text-[14px]">
-                No language found matching "{searchQuery}"
+                <TranslatedText text="कोई भाषा नहीं मिली" english="No language found" /> &ldquo;{searchQuery}&rdquo;
               </div>
             )}
           </div>

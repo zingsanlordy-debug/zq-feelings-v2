@@ -6,7 +6,8 @@ import { ALL_12_MONTHS, ALL_FLAT_SPECIAL_SHAYARIS } from './data';
 import { SpecialDayCard } from './SpecialDayCard';
 import { ShayariPagination } from '../components/ShayariPagination';
 import { getPaginatedSlice } from '../utils/pagination';
-import { useGlobalLanguage, useTranslatedText } from '../context/GlobalLanguageContext';
+import { useGlobalLanguage, useTranslatedText, TranslatedText } from '../context/GlobalLanguageContext';
+import { LanguageType } from '../types/shayari';
 import { AdsterraCategoryBanner } from '../components/DiwaliAds';
 
 interface ZqMansoonSpecialPageProps {
@@ -78,13 +79,13 @@ export const ZqMansoonSpecialPage: React.FC<ZqMansoonSpecialPageProps> = ({
     [selectedMonth]
   );
 
-  const monthHeadingSource = activeMonthObj
-    ? `${activeMonthObj.nameEnglish} Shayari (${activeMonthObj.nameHindi} शायरी)`
-    : '12 Months Special Days Shayari (12 महीने स्पेशल शायरी)';
-  const translatedHeading = useTranslatedText(
-    monthHeadingSource,
-    activeMonthObj ? `${activeMonthObj.nameEnglish} Shayari` : '12 Months Special Days Shayari'
-  );
+  const monthHeadingHindi = activeMonthObj
+    ? `${activeMonthObj.nameHindi} स्पेशल शायरी`
+    : '12 महीने स्पेशल डेज़ शायरी';
+  const monthHeadingEnglish = activeMonthObj
+    ? `${activeMonthObj.nameEnglish} Special Shayari`
+    : '12 Months Special Days Shayari';
+  const translatedHeading = useTranslatedText(monthHeadingHindi, monthHeadingEnglish);
 
   const rawMonthItems = useMemo(
     () =>
@@ -107,7 +108,14 @@ export const ZqMansoonSpecialPage: React.FC<ZqMansoonSpecialPageProps> = ({
     [monthItems, currentPage]
   );
 
-  const pageLanguage = globalLanguage === 'english' ? 'english' : 'hindi';
+  const pageLanguage: LanguageType =
+    globalLanguage === 'english' || globalLanguage === 'english-uk'
+      ? 'english'
+      : globalLanguage === 'hinglish' || globalLanguage === 'default'
+        ? 'hinglish'
+        : globalLanguage === 'urdu'
+          ? 'urdu'
+          : 'hindi';
 
   return (
     <div
@@ -132,15 +140,11 @@ export const ZqMansoonSpecialPage: React.FC<ZqMansoonSpecialPageProps> = ({
           )}
           <h1 className="font-rozha text-[24px] sm:text-[30px] font-bold text-[#d94f70] leading-snug">
             {activeMonthObj ? `${activeMonthObj.heroIcon} ` : '📅 '}
-            {isHinglishMode
-              ? activeMonthObj
-                ? `${activeMonthObj.nameEnglish} Special Shayari`
-                : '12 Months Special Days Shayari'
-              : translatedHeading}
+            {isHinglishMode ? monthHeadingEnglish : translatedHeading}
           </h1>
         </div>
         <span className="px-3.5 py-1 rounded-full bg-[#fff0f3] text-[#d94f70] font-extrabold text-[14px] sm:text-[15px] border border-[#ffe4e8] tabular-nums">
-          {monthItems.length} Shayari
+          {monthItems.length} {ui.shayariNoun}
         </span>
       </div>
 
@@ -167,7 +171,13 @@ export const ZqMansoonSpecialPage: React.FC<ZqMansoonSpecialPageProps> = ({
               }`}
             >
               <span>{m.heroIcon}</span>
-              <span>{m.nameEnglish}</span>
+              <span>
+                {isHinglishMode ? (
+                  m.nameEnglish
+                ) : (
+                  <TranslatedText text={m.nameHindi} english={m.nameEnglish} />
+                )}
+              </span>
             </a>
           );
         })}
@@ -190,11 +200,13 @@ export const ZqMansoonSpecialPage: React.FC<ZqMansoonSpecialPageProps> = ({
             }`}
           >
             <span>✨</span>
-            <span>All ({rawMonthItems.length})</span>
+            <span>
+              {isHinglishMode ? 'All' : <TranslatedText text="सभी" english="All" />} (
+              {rawMonthItems.length})
+            </span>
           </button>
           {activeMonthObj.days.map((day) => {
             const isSelectedDay = selectedDayId === day.id;
-            const dayTitle = globalLanguage === 'hindi' ? day.nameHindi : day.nameEnglish;
             return (
               <button
                 key={day.id}
@@ -211,7 +223,13 @@ export const ZqMansoonSpecialPage: React.FC<ZqMansoonSpecialPageProps> = ({
                 }`}
               >
                 <span>{day.icon}</span>
-                <span>{dayTitle}</span>
+                <span>
+                  {isHinglishMode ? (
+                    day.nameEnglish
+                  ) : (
+                    <TranslatedText text={day.nameHindi} english={day.nameEnglish} />
+                  )}
+                </span>
                 <span className="opacity-80 tabular-nums">({day.shayaris.length})</span>
               </button>
             );

@@ -9387,10 +9387,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "In cold winter winds Santa's message came.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Santa's message came in the cold winds,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -9436,10 +9436,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "On Christmas night under starry skies.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Under the stars on Christmas night,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -9485,10 +9485,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "May the lamp of love burn in every heart today.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Let the lamp of love burn in every heart today,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -9534,10 +9534,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Christmas songs echo in village alleys.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Christmas songs echoed in the village streets,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -9583,10 +9583,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "In city lights may you find loved ones' love.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Find the love of your loved ones in the glow of the city,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -9632,10 +9632,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "The world bows at the feet of Lord Jesus.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "The world bows at the feet of Jesus Christ,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -9681,10 +9681,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Santa arrived at the door with a basket of joy.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Santa came to the door with a bundle of happiness,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -9730,10 +9730,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Candlelight glows on a blanket of snow.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Light of candles on sheets of snow,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -9779,10 +9779,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Childhood memories and Christmas gifts.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Childhood memories and Christmas gifts,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -9828,10 +9828,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Prayers rise from the heart for every dear one.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Prayers came out from the heart for each one of us,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -9877,10 +9877,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Twinkle lights and glowing lamps all around.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Twinkling lamps and lights on banana leaves,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -9926,10 +9926,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Midnight echo of church bells ringing.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "The echo of church bells at twelve o'clock at night,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -9975,10 +9975,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Christmas is incomplete without your memories.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Christmas is incomplete without your memories,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -10024,10 +10024,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Relationships sweetened with chocolate and cake.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Relationships adorned with the sweetness of chocolate and cake,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -10073,10 +10073,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Waiting for you in this wintry evening.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Waiting for you in this winter evening,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -10122,10 +10122,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Rays of hope decorated on the Christmas tree.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "The fringe of hopes decorated on the Christmas tree,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -10171,10 +10171,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Children's cheerful laughter in the courtyard.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Children's laughter in the courtyard of the house,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -10220,10 +10220,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "A sweet Santa came from a distant land.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Our beloved Santa has come from a far away country,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -10269,10 +10269,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "May this world fragrance with Jesus' message.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Let this world be filled with the message of Jesus,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -10318,10 +10318,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Christmas celebration dwells in every breath.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "The celebration of Christmas is present in every breath,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -10367,10 +10367,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Red Santa's cute walk in white snow.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Red Santa's sweet walk in the white snow,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -10416,10 +10416,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "May the Christmas tree glow with loved ones' smiles.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "May the Christmas tree be illuminated with the laughter of loved ones,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -10465,10 +10465,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Merry Christmas friends from the depth of my heart.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Merry Christmas from the bottom of my heart friends,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -10514,10 +10514,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Christmas charm like a village fair.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "The glow of Christmas like village fairs,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -10563,10 +10563,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Twinkling lights on tall city buildings.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Twinkling lights on tall buildings of the city,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -10612,10 +10612,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "May the power of prayers show in velvet nights.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "May the effect of prayers be seen in velvet nights,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -10661,10 +10661,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "December arrived carrying a message of love.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "The month of December brought the message of love,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -10710,10 +10710,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Flowers of joy rain from Santa's bag.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Flowers of happiness showered from Santa's bag,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -10759,10 +10759,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Every corner is filled with colorful gifts.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Every corner is full of colorful gifts,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -10808,10 +10808,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "May every home fragrance with Jesus' grace.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Let every home be fragrant with the mercy of Jesus,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -10857,10 +10857,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "The bond of friendship and the festival of Christmas.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "The bond of friendship and the festival of Christmas,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -10906,10 +10906,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Tea and Christmas tales in the chilly weather.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Cold weather tea and Christmas tales,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -10955,10 +10955,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "If I find you, every day is Christmas.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "If you find me, every day is Christmas.",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -11004,10 +11004,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Drive away darkness with candle flames.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Drive away darkness with candle flame,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -11053,10 +11053,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "May this carnival of joy never fade.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "May this fair of happiness never diminish,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -11102,10 +11102,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Magic is hidden in Santa Claus's cap.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "There is magic hidden in Santa Claus's hat,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -11151,10 +11151,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Christmas morning brought new rays of hope.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Christmas morning brought a ray of new hope,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -11200,10 +11200,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Warmth of hearts in December's chill.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Warmth of hearts in the cold of December,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -11249,10 +11249,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Every moment spent with loved ones is special.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Every moment spent with loved ones is special,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -11298,10 +11298,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "May Lord Jesus' blessing always be with us.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "May the blessings of Jesus Christ always be with you,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -11347,10 +11347,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Christmas is like stars descending on earth.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "It's like Christmas if the stars come down to earth,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -11396,10 +11396,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Sweetness of relationships and Christmas cake.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "The sweetness of relationships and Christmas cake,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -11445,10 +11445,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Christmas has its own color in village soil.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Christmas's own color in village soil,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -11494,10 +11494,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Santa's smile in the rush of the city.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Santa's smile in the hustle and bustle of the city,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -11543,10 +11543,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "May every prayer be accepted on this Christmas night.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "May every prayer be accepted this Christmas night,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -11592,10 +11592,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Mobile screen decorated with loving messages.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "May your mobile screen be decorated with loving messages,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -11641,10 +11641,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Children play with snowballs on this holy day.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Let children play with snow balls on this auspicious day,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -11690,10 +11690,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Home shines in the glow of Christmas lights.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "The house shines in Christmas lights,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -11739,10 +11739,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "There is no greater gift than your smile.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "There is no greater gift than your laughter,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -11788,10 +11788,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "The whole world dances on Lord Jesus' birth anniversary.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "The whole world danced on the birth anniversary of Lord Jesus,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -11837,10 +11837,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "May you get what you ask from the heart on this festival.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "May you get whatever you desire from your heart on this festival.",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -11886,10 +11886,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Santa's sleigh and the blue sky.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Santa's buggy and the blue color of the sky,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -11935,10 +11935,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Love wrapped in the blanket of cold nights.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Love wrapped in the blanket of cold nights,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -11984,10 +11984,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Spread a smile on every face today.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Spread a smile on every face today,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -12033,10 +12033,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Fragrance of the holy Christmas festival spreads.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "The fragrance of the holy Christmas festival is spreading,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -12082,10 +12082,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Friends gather to welcome Santa.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Friends, let us welcome Santa together.",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -12131,10 +12131,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Every moment of Christmas becomes special.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "May every moment of Christmas become special,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -12180,10 +12180,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "May no night of sorrow ever enter life.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "May there never be any night of sorrow in life,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -12229,10 +12229,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "May Jesus' divine light illuminate your destiny.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "May the light of Jesus illuminate your destiny,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -12278,10 +12278,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Happy Merry Christmas greetings my life partner.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Merry Christmas my friend,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -12327,10 +12327,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Night silence and sweet church tunes.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "The silence of the night and the sweet tune of the church,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -12376,10 +12376,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Santa's surprise and children's happiness.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Santa's surprise and children's happiness,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -12425,10 +12425,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Discussion of Christmas at the village square.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Christmas discussion at the village chaupal,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -12474,10 +12474,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Mall decoration and Christmas excitement.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Mall decorations and Christmas cheer,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -12523,10 +12523,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "A gift of joy on December's farewell.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "A gift of happiness on the farewell of December,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -12572,10 +12572,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Merry Christmas songs echo everywhere.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "May the carols of Merry Christmas echo everywhere,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -12621,10 +12621,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "May God's grace shower upon your family.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "May God's blessings be upon your family,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -12670,10 +12670,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Santa's arrival in the world of dreams.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Santa arrives in the dream world,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -12719,10 +12719,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Hearts meet on the pretext of this Christmas.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Let's meet heart to heart this Christmas,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -12768,10 +12768,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "May Christmas festival add sweetness to life.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "May the festival of Christmas add sweetness to life,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -12817,10 +12817,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "My head bows at the court of Jesus.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "My head is bowed in the court of Jesus,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -12866,10 +12866,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Feeling of warmth in winter sunlight.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Feeling warm in the winter sun,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -12915,10 +12915,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Every festival is complete when you are near.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "If you are near, every festival is complete.",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -12964,10 +12964,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Light the lamps of joy together friends.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Light the lamps of happiness together friend,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -13013,10 +13013,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Christmas evening brings countless gifts.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "May Christmas evening bring many gifts,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -13062,10 +13062,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Elders' blessings and youngsters' love.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Blessings of elders and love of younger ones,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -13111,10 +13111,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Decorated gathering and Christmas cheer.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Decorated gathering and Christmas joy,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -13160,10 +13160,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "A new spark of hope in every heart.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "A new spark of hope in every heart,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -13209,10 +13209,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "May the entire courtyard fragrance with Lord's grace.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "The whole courtyard is fragrant with the grace of God,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -13258,10 +13258,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Merry Christmas from the depth of my heart.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Merry Christmas from the bottom of my heart,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -13307,10 +13307,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Lovely match of white snow and red Santa.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Lovely combination of white snow and red Santa,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -13356,10 +13356,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "May Lord Jesus' glory be in every home.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "May Jesus Christ be glorified in every home,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -13405,10 +13405,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Christmas function in the village school.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Christmas function in village school,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -13454,10 +13454,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Christmas buzz in city parties.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Christmas fun in city parties,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -13503,10 +13503,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Every Christmas night spent with dear ones.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Spend every Christmas night with your loved ones,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -13552,10 +13552,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Warmth of love in December's chill.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "The warmth of love in the cold of December,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -13601,10 +13601,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Receive precious gifts from Santa's bag.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Precious gifts received from Santa's bag,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -13650,10 +13650,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Everyone's name echoes in church prayer.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Let everyone's name echo in the prayers of the church,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -13699,10 +13699,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "I find Christmas peace in your arms.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "May I find the solace of Christmas in your arms,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -13748,10 +13748,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "May every path be illuminated with joy.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "May every path be illuminated with happiness,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -13797,10 +13797,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Jesus' message is love and peace.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "The message of Lord Jesus is love and peace,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -13846,10 +13846,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Noise of cold winds and peace of heart.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "The sound of cold winds and peace of heart,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -13895,10 +13895,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "May Christmas festival bring spring in life.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Bringing the Christmas festival out into life,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -13944,10 +13944,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "May the sky be decorated with sparklers of joy.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "The sky decorated with sparkles of happiness,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -13993,10 +13993,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Celebrate Christmas together with friends.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Celebrate Christmas with friends,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -14042,10 +14042,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "May every day of life be as pleasant as Christmas.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "May every day of life be as pleasant as Christmas,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -14091,10 +14091,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "May Santa Claus bring new hopes for you.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "May Santa Claus bring you new hopes,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -14140,10 +14140,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "New dreams decorate this December night.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "New dreams come true on this December night,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -14189,10 +14189,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "May every wish be fulfilled by God's grace.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "May every wish be fulfilled by the grace of God,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",
@@ -14238,10 +14238,10 @@ export const FESTIVALS_PART_2: Shayari[] = [
       "Mubarak ho aapko christmas ka yeh paawan tyohar."
     ],
     "linesEnglish": [
-      "Infinite best wishes for Merry Christmas 2027.",
-      "May joy and happiness knock on your door.",
-      "With blessings of Lord Christ forevermore,",
-      "Celebrating Christmas together as one core."
+      "Best wishes for a Merry Christmas 2027,",
+      "May every door of yours be filled with happiness.",
+      "Your world decorated with the grace of Lord Jesus,",
+      "Happy to you this holy festival of Christmas."
     ],
     "tags": [
       "Happy Christmas",

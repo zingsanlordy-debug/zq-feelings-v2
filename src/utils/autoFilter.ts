@@ -548,20 +548,48 @@ export function checkIsClean(text: string, userName?: string): CleanCheckResult 
 }
 
 /**
- * Formats a timestamp (ms) into a friendly relative "time ago" string.
+ * Formats a timestamp (ms) into a friendly localized relative "time ago" string.
  */
-export function formatTimeAgo(timestampMs: number, nowMs = Date.now()): string {
+export function formatTimeAgo(
+  timestampMs: number,
+  nowMs = Date.now(),
+  locale = 'en'
+): string {
   const launchDateMs = new Date('2026-11-04T00:00:00Z').getTime();
   const validTimestamp = Math.max(timestampMs, launchDateMs);
   const diffSeconds = Math.max(0, Math.floor((nowMs - validTimestamp) / 1000));
-  if (diffSeconds < 45) return 'Just now';
+  const cleanLocale = locale && locale !== 'hi-Latn' ? locale : 'en';
+
+  const formatRel = (value: number, unit: Intl.RelativeTimeFormatUnit): string | null => {
+    try {
+      if (typeof Intl !== 'undefined' && typeof Intl.RelativeTimeFormat === 'function') {
+        const rtf = new Intl.RelativeTimeFormat(cleanLocale, { numeric: 'auto', style: 'short' });
+        return rtf.format(value, unit);
+      }
+    } catch {
+      // fallback below
+    }
+    return null;
+  };
+
+  if (diffSeconds < 45) {
+    return formatRel(0, 'second') || 'Just now';
+  }
   const diffMinutes = Math.floor(diffSeconds / 60);
-  if (diffMinutes < 60) return `${diffMinutes} min ago`;
+  if (diffMinutes < 60) {
+    return formatRel(-diffMinutes, 'minute') || `${diffMinutes} min ago`;
+  }
   const diffHours = Math.floor(diffMinutes / 60);
-  if (diffHours < 24) return `${diffHours} hr ago`;
+  if (diffHours < 24) {
+    return formatRel(-diffHours, 'hour') || `${diffHours} hr ago`;
+  }
   const diffDays = Math.floor(diffHours / 24);
-  if (diffDays <= 0) return 'Today';
-  if (diffDays === 1) return '1 day ago';
-  if (diffDays <= 14) return `${diffDays} days ago`;
-  return '14 days ago';
+  if (diffDays <= 0) {
+    return formatRel(0, 'day') || 'Today';
+  }
+  if (diffDays === 1) {
+    return formatRel(-1, 'day') || '1 day ago';
+  }
+  const clampedDays = Math.min(diffDays, 14);
+  return formatRel(-clampedDays, 'day') || `${clampedDays} days ago`;
 }

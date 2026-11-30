@@ -66,7 +66,7 @@ export const FavoritesPage: React.FC<FavoritesPageProps> = ({
         </div>
 
         <h1 className="font-rozha text-[26px] sm:text-[32px] font-bold tracking-wide text-[#d94f70] leading-[1.45] break-words py-1">
-          {favTitle} ({ui.btnPasandida} - {favoriteShayaris.length})
+          {favTitle} ({favoriteShayaris.length})
         </h1>
 
         <p className="mt-2 text-[18px] text-slate-600 font-semibold">

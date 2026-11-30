@@ -5,7 +5,7 @@ import { ShayariCard } from './ShayariCard';
 import { ShayariPagination } from './ShayariPagination';
 import { getPaginatedSlice } from '../utils/pagination';
 import { Shayari, FontStyleId, ReligiousCategory } from '../types/shayari';
-import { useGlobalLanguage, useTranslatedText } from '../context/GlobalLanguageContext';
+import { useGlobalLanguage, useTranslatedText, TranslatedText } from '../context/GlobalLanguageContext';
 import { AdsterraCategoryBanner } from './DiwaliAds';
 
 interface ReligiousPageProps {
@@ -90,12 +90,15 @@ export const ReligiousPage: React.FC<ReligiousPageProps> = ({
     [categoryShayaris, currentPage]
   );
 
+  const isHinglishMode = globalLanguage === 'default' || globalLanguage === 'hinglish';
   const cardLanguage =
-    globalLanguage === 'english'
+    globalLanguage === 'english' || globalLanguage === 'english-uk'
       ? 'english'
       : globalLanguage === 'urdu'
         ? 'urdu'
-        : 'hindi';
+        : isHinglishMode
+          ? 'hinglish'
+          : 'hindi';
 
   return (
     <div
@@ -124,7 +127,7 @@ export const ReligiousPage: React.FC<ReligiousPageProps> = ({
           </h1>
         </div>
         <span className="px-3.5 py-1 rounded-full bg-[#fff0f3] text-[#d94f70] font-extrabold text-[14px] sm:text-[15px] border border-[#ffe4e8] tabular-nums">
-          {categoryShayaris.length} Shayari
+          {categoryShayaris.length} {ui.shayariNoun}
         </span>
       </div>
 
@@ -162,7 +165,7 @@ export const ReligiousPage: React.FC<ReligiousPageProps> = ({
       {/* All 4 Religious Categories Switcher */}
       <section className="pt-6 border-t-2 border-[#ffe4e8] space-y-4">
         <h2 className="font-rozha text-[22px] sm:text-[26px] font-bold text-[#d94f70]">
-          🙏 All Religious Shayari Categories
+          🙏 {ui.navReligious}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {RELIGIOUS_CATEGORIES.map((rel) => {
@@ -187,7 +190,11 @@ export const ReligiousPage: React.FC<ReligiousPageProps> = ({
                 <span className="flex items-center gap-2 min-w-0">
                   <span className="text-xl shrink-0">{rel.icon}</span>
                   <span className="text-[14px] font-extrabold whitespace-normal [word-break:normal] [overflow-wrap:normal] leading-tight">
-                    {rel.englishTitle}
+                    <TranslatedText
+                      text={rel.name}
+                      english={rel.englishTitle}
+                      defaultDisplay={rel.englishTitle}
+                    />
                   </span>
                 </span>
                 <span className="text-[12px] font-bold tabular-nums shrink-0">{rel.count}</span>

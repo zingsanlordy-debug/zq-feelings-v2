@@ -25,16 +25,18 @@ export const ZqOfficialPage: React.FC<ZqOfficialPageProps> = ({
   onOpenCardModal,
   onOpenComments
 }) => {
-  const { globalLanguage, ui } = useGlobalLanguage();
+  const { globalLanguage, ui, isRtl } = useGlobalLanguage();
   const isHinglishMode = globalLanguage === 'default' || globalLanguage === 'hinglish';
   const isEnglishMode = globalLanguage === 'english' || globalLanguage === 'english-uk';
   const [selectedCategory, setSelectedCategory] = useState<string>('love');
   const effectiveLanguage: LanguageType =
-    globalLanguage === 'english'
+    isEnglishMode
       ? 'english'
       : globalLanguage === 'urdu'
         ? 'urdu'
-        : 'hindi';
+        : isHinglishMode
+          ? 'hinglish'
+          : 'hindi';
   const heroTheme = getCategoryGradientTheme(selectedCategory, 'feelings');
 
   const filteredList =
@@ -43,7 +45,10 @@ export const ZqOfficialPage: React.FC<ZqOfficialPageProps> = ({
       : officialShayaris.filter((s) => s.category === selectedCategory);
 
   return (
-    <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8 bg-white">
+    <div
+      dir={isRtl ? 'rtl' : 'ltr'}
+      className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8 bg-white"
+    >
       {/* Top Breadcrumb & Page Banner */}
       <div className="flex flex-wrap items-center justify-between gap-3 text-base sm:text-lg text-slate-700">
         <div className="flex items-center gap-2">
@@ -63,7 +68,8 @@ export const ZqOfficialPage: React.FC<ZqOfficialPageProps> = ({
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-slate-900 text-sm sm:text-base font-black shadow-md border border-amber-300">
           <Crown className="w-5 h-5 text-amber-900 fill-amber-900" />
           <span>
-            👑 Official <span className="zq-feelings-logo">ZQ FEELINGS</span> (Verified)
+            👑 Official <span className="zq-feelings-logo">ZQ FEELINGS</span> (
+            <TranslatedText text="सत्यापित" english="Verified" defaultDisplay="Verified" />)
           </span>
         </div>
       </div>
@@ -99,11 +105,15 @@ export const ZqOfficialPage: React.FC<ZqOfficialPageProps> = ({
         <div className="flex items-center gap-2.5 mb-5">
           <Filter className="w-6 h-6 text-[#d94f70]" />
           <h2 className="text-[26px] font-bold text-[#d94f70] tracking-wide">
-            {isHinglishMode
-              ? 'ZQ Categories Chunein'
-              : isEnglishMode
-                ? 'Choose ZQ Category'
-                : 'ZQ श्रेणियां चुनें (Choose Category)'}
+            {isHinglishMode ? (
+              'ZQ Categories Chunein'
+            ) : (
+              <TranslatedText
+                text="ZQ श्रेणियाँ चुनें"
+                english="Choose ZQ Category"
+                defaultDisplay="Choose ZQ Category"
+              />
+            )}
           </h2>
         </div>
 
@@ -116,11 +126,19 @@ export const ZqOfficialPage: React.FC<ZqOfficialPageProps> = ({
                 : 'bg-white text-slate-900 border-[#ffe4e8] hover:border-[#d94f70] hover:text-[#d94f70]'
             }`}
           >
-            {isHinglishMode
-              ? `🌟 Sabhi Official (${officialShayaris.length})`
-              : isEnglishMode
-                ? `🌟 All Official (${officialShayaris.length})`
-                : `🌟 सभी Official (${officialShayaris.length})`}
+            {isHinglishMode ? (
+              `🌟 Sabhi Official (${officialShayaris.length})`
+            ) : (
+              <>
+                🌟{' '}
+                <TranslatedText
+                  text="सभी आधिकारिक"
+                  english="All Official"
+                  defaultDisplay="All Official"
+                />{' '}
+                ({officialShayaris.length})
+              </>
+            )}
           </button>
 
           {ALL_CATEGORIES_FOR_POSTING.map((cat) => {
@@ -137,7 +155,13 @@ export const ZqOfficialPage: React.FC<ZqOfficialPageProps> = ({
                 }`}
               >
                 <span className="text-2xl">{cat.icon}</span>
-                <span>{cat.name}</span>
+                <span>
+                  {isHinglishMode ? (
+                    cat.name
+                  ) : (
+                    <TranslatedText text={cat.name} english={cat.name} defaultDisplay={cat.name} />
+                  )}
+                </span>
                 {count > 0 && (
                   <span className="text-sm bg-[#d94f70]/20 text-[#d94f70] px-2 py-0.5 rounded-full font-bold ml-1">
                     {count}
@@ -160,7 +184,14 @@ export const ZqOfficialPage: React.FC<ZqOfficialPageProps> = ({
                 <span>
                   👑 Official <span className="zq-feelings-logo">ZQ FEELINGS</span>
                 </span>
-                <span className="text-emerald-900 text-xs font-bold">✅ Auto Verified</span>
+                <span className="text-emerald-900 text-xs font-bold">
+                  ✅{' '}
+                  <TranslatedText
+                    text="ऑटो सत्यापित"
+                    english="Auto Verified"
+                    defaultDisplay="Auto Verified"
+                  />
+                </span>
               </div>
 
               <ShayariCard
@@ -180,18 +211,26 @@ export const ZqOfficialPage: React.FC<ZqOfficialPageProps> = ({
         <div className="text-center py-16 bg-[#fff8f9] rounded-3xl border-2 border-dashed border-[#ffe4e8] p-7 space-y-3">
           <div className="text-5xl">👑</div>
           <h3 className="text-[26px] font-bold text-slate-800">
-            {isHinglishMode
-              ? 'Is category me abhi ZQ Official shayari jodi ja rahi hai'
-              : isEnglishMode
-                ? 'ZQ Official shayari is being added to this category soon'
-                : 'इस श्रेणी में अभी ZQ Official शायरी जोड़ी जा रही है'}
+            {isHinglishMode ? (
+              'Is category me abhi ZQ Official shayari jodi ja rahi hai'
+            ) : (
+              <TranslatedText
+                text="इस श्रेणी में अभी ZQ Official शायरी जोड़ी जा रही है"
+                english="ZQ Official shayari is being added to this category soon"
+                defaultDisplay="ZQ Official shayari is being added to this category soon"
+              />
+            )}
           </h3>
           <p className="text-[18px] text-slate-600 max-w-md mx-auto font-medium">
-            {isHinglishMode
-              ? 'Kripya dusri category chunein ya neeche Admin Panel se nayi official shayari post karein.'
-              : isEnglishMode
-                ? 'Please select another category or post new official shayari from the admin panel below.'
-                : 'कृपया दूसरी श्रेणी चुनें अथवा नीचे एडमिन पैनल से नई आधिकारिक शायरी पोस्ट करें।'}
+            {isHinglishMode ? (
+              'Kripya dusri category chunein ya neeche Admin Panel se nayi official shayari post karein.'
+            ) : (
+              <TranslatedText
+                text="कृपया दूसरी श्रेणी चुनें अथवा नीचे एडमिन पैनल से नई आधिकारिक शायरी पोस्ट करें।"
+                english="Please select another category or post new official shayari from the admin panel below."
+                defaultDisplay="Please select another category or post new official shayari from the admin panel below."
+              />
+            )}
           </p>
         </div>
       )}

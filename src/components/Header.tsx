@@ -2,6 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { ArrowLeft, Heart, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { LanguageSelectorDropdown } from './LanguageSelectorDropdown';
 import { useGlobalLanguage, useTranslatedText } from '../context/GlobalLanguageContext';
+import {
+  STATIC35_CODE_BY_GLOBAL_ID,
+  buildFeelingsCleanPath
+} from '../data/static35/static35Meta';
+import { buildValentineCleanPath } from '../data/valentineWeekMeta';
 
 export type AppRoute =
   | 'home'
@@ -42,112 +47,39 @@ export const EXACT_HOME_SEO_DESCRIPTION =
 interface MenuNavItem {
   route: AppRoute;
   href: string;
-  labelHi: string;
-  labelHinglish?: string;
-  labelEn: string;
-  labelUr: string;
+  emoji: string;
+  uiKey:
+    | 'btnHome'
+    | 'btnFeeling'
+    | 'btnFestival'
+    | 'navValentineWeek'
+    | 'navReligious'
+    | 'navFamilyRituals'
+    | 'btnSpecialDays'
+    | 'btnWriteShayari'
+    | 'btnZqMoments'
+    | 'btnPasandida'
+    | 'navAbout'
+    | 'navPrivacy'
+    | 'navTerms'
+    | 'navContact';
 }
 
 const MENU_NAV_ITEMS: ReadonlyArray<MenuNavItem> = [
-  {
-    route: 'home',
-    href: '/',
-    labelHi: '🏠 Home (मुख्य पृष्ठ)',
-    labelHinglish: '🏠 Home',
-    labelEn: '🏠 Home',
-    labelUr: '🏠 ہوم (Home)'
-  },
-  {
-    route: 'feelings',
-    href: '/feelings-shayari',
-    labelHi: '💗 Feelings Shayari',
-    labelEn: '💗 Feelings Shayari',
-    labelUr: '💗 احساسات شاعری'
-  },
-  {
-    route: 'festival',
-    href: '/festival-shayari',
-    labelHi: '🎉 Festival Shayari',
-    labelEn: '🎉 Festival Shayari',
-    labelUr: '🎉 تہوار شاعری'
-  },
-  {
-    route: 'valentine-week',
-    href: '/valentine-week',
-    labelHi: '🌹 Valentine Week (7–21 Feb)',
-    labelEn: '🌹 Valentine Week (7–21 Feb)',
-    labelUr: '🌹 ویلنٹائن ویک'
-  },
-  {
-    route: 'religious',
-    href: '/religious/sanatan-hindu',
-    labelHi: '🙏 Religious Shayari',
-    labelEn: '🙏 Religious Shayari',
-    labelUr: '🙏 مذہبی شاعری'
-  },
-  {
-    route: 'family-rituals',
-    href: '/newborn-babies-shayari/',
-    labelHi: '👶 Sanskar & Family Rituals',
-    labelEn: '👶 Sanskar & Family Rituals',
-    labelUr: '👶 خاندانی رسومات'
-  },
-  {
-    route: 'zq-mansoon-special',
-    href: '/12-months-special-days-shayari',
-    labelHi: '📅 12 Months Special',
-    labelEn: '📅 12 Months Special',
-    labelUr: '📅 12 ماہ کے خصوصی ایام'
-  },
-  {
-    route: 'public-wall',
-    href: '/apni-shayari-likhe',
-    labelHi: '✍️ Apni Shayari Likhe',
-    labelEn: '✍️ Write Your Shayari',
-    labelUr: '✍️ اپنی شاعری لکھیں'
-  },
-  {
-    route: 'zq-moments',
-    href: '/zq-moments',
-    labelHi: '📸 ZQ Moments',
-    labelEn: '📸 ZQ Moments',
-    labelUr: '📸 زیڈ کیو لمحات'
-  },
-  {
-    route: 'favorites',
-    href: '/pasandida-shayari',
-    labelHi: '❤️ Pasandida (Saved)',
-    labelEn: '❤️ Saved Favorites',
-    labelUr: '❤️ پسندیدہ شاعری'
-  },
-  {
-    route: 'about',
-    href: '/about-us',
-    labelHi: 'ℹ️ About Us',
-    labelEn: 'ℹ️ About Us',
-    labelUr: 'ℹ️ ہمارے بارے میں'
-  },
-  {
-    route: 'privacy',
-    href: '/privacy-policy',
-    labelHi: '🛡️ Privacy Policy',
-    labelEn: '🛡️ Privacy Policy',
-    labelUr: '🛡️ پرائیویسی پالیسی'
-  },
-  {
-    route: 'terms',
-    href: '/terms-and-conditions',
-    labelHi: '📄 Terms & Conditions',
-    labelEn: '📄 Terms & Conditions',
-    labelUr: '📄 قواعد و ضوابط'
-  },
-  {
-    route: 'contact',
-    href: '/contact-us',
-    labelHi: '✉️ Contact Us',
-    labelEn: '✉️ Contact Us',
-    labelUr: '✉️ ہم سے رابطہ کریں'
-  }
+  { route: 'home', href: '/', emoji: '🏠', uiKey: 'btnHome' },
+  { route: 'feelings', href: '/feelings-shayari', emoji: '💗', uiKey: 'btnFeeling' },
+  { route: 'festival', href: '/festival-shayari', emoji: '🎉', uiKey: 'btnFestival' },
+  { route: 'valentine-week', href: '/valentine-week', emoji: '🌹', uiKey: 'navValentineWeek' },
+  { route: 'religious', href: '/religious/sanatan-hindu', emoji: '🙏', uiKey: 'navReligious' },
+  { route: 'family-rituals', href: '/newborn-babies-shayari/', emoji: '👶', uiKey: 'navFamilyRituals' },
+  { route: 'zq-mansoon-special', href: '/12-months-special-days-shayari', emoji: '📅', uiKey: 'btnSpecialDays' },
+  { route: 'public-wall', href: '/apni-shayari-likhe', emoji: '✍️', uiKey: 'btnWriteShayari' },
+  { route: 'zq-moments', href: '/zq-moments', emoji: '📸', uiKey: 'btnZqMoments' },
+  { route: 'favorites', href: '/pasandida-shayari', emoji: '❤️', uiKey: 'btnPasandida' },
+  { route: 'about', href: '/about-us', emoji: 'ℹ️', uiKey: 'navAbout' },
+  { route: 'privacy', href: '/privacy-policy', emoji: '🛡️', uiKey: 'navPrivacy' },
+  { route: 'terms', href: '/terms-and-conditions', emoji: '📄', uiKey: 'navTerms' },
+  { route: 'contact', href: '/contact-us', emoji: '✉️', uiKey: 'navContact' }
 ];
 
 export const Header: React.FC<HeaderProps> = ({
@@ -185,6 +117,14 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   const fullHomeDescription = useTranslatedText(EXACT_HOME_SEO_DESCRIPTION);
+  const translatedDesktopSeoTitle = useTranslatedText(
+    'ऑल इन वन शायरी कलेक्शन - लव, सैड, फेस्टिवल, दिवाली, होली, सनातन हिंदू, इस्लामिक मुस्लिम व हिंदी उर्दू इंग्लिश स्पेशल शायरी | ZQ-FEELINGS - दिल की आवाज़',
+    EXACT_HOME_SEO_TITLE
+  );
+  const desktopHeroTitle =
+    globalLanguage === 'default' || globalLanguage === 'hinglish'
+      ? EXACT_HOME_SEO_TITLE
+      : translatedDesktopSeoTitle;
 
   return (
     <header className="w-full max-w-full border-b border-[#ffe4e8] bg-white shadow-xs">
@@ -241,16 +181,8 @@ export const Header: React.FC<HeaderProps> = ({
                   type="search"
                   value={searchQuery}
                   onChange={(e) => onSearchChange(e.target.value)}
-                  placeholder={
-                    globalLanguage === 'english' || globalLanguage === 'english-uk'
-                      ? 'Search Shayari... (Love, Sad, Diwali)'
-                      : globalLanguage === 'urdu'
-                        ? 'شاعری تلاش کریں... (محبت، درد، دیوالی)'
-                        : globalLanguage === 'hindi'
-                          ? 'शायरी खोजें... (Love, Sad, Rose Day, Diwali)'
-                          : 'Shayari khojein... (Love, Sad, Rose Day, Diwali)'
-                  }
-                  aria-label="Search Shayari"
+                  placeholder={ui.searchPlaceholder}
+                  aria-label={ui.searchPlaceholder}
                   className="w-full min-h-[36px] sm:min-h-[42px] pl-9 sm:pl-10 pr-8 sm:pr-9 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl bg-[#fff8f9] border border-[#ffd6df] focus:border-[#d94f70] focus:bg-white focus:outline-none text-[13px] sm:text-[15px] font-semibold text-slate-900 placeholder:text-slate-400 transition-colors"
                 />
                 {searchQuery && (
@@ -282,8 +214,8 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => setIsDarkMode((prev) => !prev)}
-              aria-label={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              title={isDarkMode ? 'Light Mode' : 'Dark Mode'}
+              aria-label={isDarkMode ? ui.lightModeLabel : ui.darkModeLabel}
+              title={isDarkMode ? ui.lightModeLabel : ui.darkModeLabel}
               className="min-h-[34px] min-w-[34px] sm:min-h-[42px] sm:min-w-[42px] inline-flex items-center justify-center p-1.5 sm:p-2 rounded-xl sm:rounded-2xl bg-[#fff8f9] hover:bg-[#fff0f3] border border-[#ffe4e8] text-[#d94f70] transition-colors cursor-pointer"
             >
               {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
@@ -293,7 +225,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-expanded={menuOpen}
-              aria-label="Toggle Navigation Menu"
+              aria-label={ui.menuLabel}
               className={`min-h-[34px] sm:min-h-[42px] inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl sm:rounded-2xl border text-[12px] sm:text-[14px] font-extrabold transition-colors cursor-pointer ${
                 menuOpen
                   ? 'bg-[#d94f70] text-white border-[#d94f70]'
@@ -301,7 +233,7 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               {menuOpen ? <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Menu className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
-              <span>Menu</span>
+              <span>{ui.menuLabel}</span>
             </button>
           </div>
         </div>
@@ -315,19 +247,24 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
               {MENU_NAV_ITEMS.map((item) => {
                 const active = currentRoute === item.route;
-                const label =
-                  globalLanguage === 'english' || globalLanguage === 'english-uk'
-                    ? item.labelEn
-                    : globalLanguage === 'urdu'
-                      ? item.labelUr
-                      : globalLanguage === 'hinglish' || globalLanguage === 'default'
-                        ? item.labelHinglish || item.labelHi
-                        : item.labelHi;
+                const uiLabel = ui[item.uiKey];
+                const label = uiLabel.startsWith(item.emoji) ? uiLabel : `${item.emoji} ${uiLabel}`;
+
+                const activeStaticCode =
+                  globalLanguage !== 'default'
+                    ? STATIC35_CODE_BY_GLOBAL_ID[globalLanguage] || 'hi'
+                    : 'hi';
+                const localizedHref =
+                  item.route === 'feelings'
+                    ? buildFeelingsCleanPath('all', activeStaticCode, 1, false)
+                    : item.route === 'valentine-week'
+                      ? buildValentineCleanPath(undefined, activeStaticCode, false)
+                      : item.href;
 
                 return (
                   <a
                     key={item.route}
-                    href={item.href}
+                    href={localizedHref}
                     onClick={(e) => handleLinkClick(e, item.route)}
                     className={`min-h-[42px] px-3.5 py-2 rounded-xl border text-[14px] font-extrabold flex items-center transition-colors cursor-pointer ${
                       active
@@ -353,8 +290,8 @@ export const Header: React.FC<HeaderProps> = ({
           {/* 1. VERY TOP — SHORT ON MOBILE, EXACT SEO TITLE ON DESKTOP */}
           <div className="text-center max-w-5xl mx-auto">
             <h1 className="text-[17px] sm:text-[26px] md:text-[30px] font-extrabold tracking-tight text-[#991B1B] leading-[1.3] sm:leading-[1.4]">
-              <span className="sm:hidden">Dil Ki Awaaz - Best Shayari Collection</span>
-              <span className="hidden sm:inline">{EXACT_HOME_SEO_TITLE}</span>
+              <span className="sm:hidden">{ui.heroTitle}</span>
+              <span className="hidden sm:inline">{desktopHeroTitle}</span>
             </h1>
           </div>
 
@@ -368,16 +305,16 @@ export const Header: React.FC<HeaderProps> = ({
               ) : (
                 <div className="space-y-1.5 text-center">
                   <p className="text-[13px] font-bold text-[#9f1239] leading-[1.35]">
-                    Love, Sad, Attitude aur har Festival ke liye shayari hai.
+                    {ui.heroShortDesc}
                   </p>
                   <p className="text-[12.5px] font-extrabold leading-[1.5] flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
-                    <span className="text-[#d94f70]">11,340+ Shayari</span>
+                    <span className="text-[#d94f70]">{ui.heroStatShayari}</span>
                     <span className="text-slate-400">•</span>
-                    <span className="text-[#7c3aed]">77 Languages</span>
+                    <span className="text-[#7c3aed]">{ui.heroStatLanguages}</span>
                     <span className="text-slate-400">•</span>
-                    <span className="text-[#059669]">204+ Categories</span>
+                    <span className="text-[#059669]">{ui.heroStatCategories}</span>
                     <span className="text-slate-400">•</span>
-                    <span className="text-[#d97706]">240+ Stylish Fonts</span>
+                    <span className="text-[#d97706]">{ui.heroStatFonts}</span>
                   </p>
                 </div>
               )}
@@ -386,7 +323,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => setIsDescExpanded((prev) => !prev)}
                 className="mt-1.5 inline-block text-[12px] font-extrabold text-[#d94f70] underline cursor-pointer"
               >
-                {isDescExpanded ? 'Show Less' : 'Read More'}
+                {isDescExpanded ? ui.showLessBtn : ui.readMoreBtn}
               </button>
             </div>
 

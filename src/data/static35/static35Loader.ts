@@ -14,83 +14,58 @@ const loadedLanguageMaps = new Map<ValentineLangCode, Static35LangMap>();
 const inflightPackPromises = new Map<string, Promise<void>>();
 
 const BASE_INLINE_LANGS = new Set<ValentineLangCode>(['hi', 'hi-Latn', 'en-US']);
-const DIALECT_LANGS = new Set<ValentineLangCode>(['bho', 'bgc', 'en-GB']);
-const INDIC_1_LANGS = new Set<ValentineLangCode>(['ta', 'te', 'kn', 'ml', 'mr']);
-const INDIC_2_LANGS = new Set<ValentineLangCode>(['gu', 'bn', 'pa', 'or', 'as', 'ur']);
-const GLOBAL_1_LANGS = new Set<ValentineLangCode>(['es', 'pt', 'fr', 'de', 'it', 'nl', 'pl']);
-const GLOBAL_2_LANGS = new Set<ValentineLangCode>(['ja', 'ko', 'zh-CN', 'th', 'vi', 'id', 'tl']);
-const GLOBAL_3_LANGS = new Set<ValentineLangCode>(['ar', 'fa', 'tr', 'ru']);
+const STATIC35_PACK_LANGS = new Set<ValentineLangCode>([
+  'bho', 'bgc', 'en-GB',
+  'ta', 'te', 'kn', 'ml', 'mr',
+  'gu', 'bn', 'pa', 'or', 'as', 'ur', 'ne',
+  'es', 'pt', 'fr', 'de', 'it', 'nl', 'pl',
+  'ja', 'ko', 'zh-CN', 'th', 'vi', 'id', 'tl',
+  'ar', 'fa', 'tr', 'ru'
+]);
 
-function registerPackData(
-  packRecord: Record<string, Record<string, Static35EntryTuple>>
-): void {
-  for (const [langKey, entries] of Object.entries(packRecord)) {
-    loadedLanguageMaps.set(langKey as ValentineLangCode, entries);
+async function fetchAndDecompressStatic35Pack(lang: ValentineLangCode): Promise<Static35LangMap> {
+  const res = await fetch(`/static35/${encodeURIComponent(lang)}.bin`);
+  if (!res.ok) {
+    throw new Error(`Failed to load static35 pack for ${lang}: HTTP ${res.status}`);
   }
+  const buf = await res.arrayBuffer();
+  if (typeof DecompressionStream !== 'undefined') {
+    const ds = new DecompressionStream('gzip');
+    const decompressedStream = new Blob([buf]).stream().pipeThrough(ds);
+    return (await new Response(decompressedStream).json()) as Static35LangMap;
+  }
+  return JSON.parse(new TextDecoder().decode(buf)) as Static35LangMap;
 }
 
 /**
- * Loads the pre-translated static bundle for `lang` from local code-split chunks.
+ * Loads the pre-translated static bundle for `lang` from per-language compressed static assets.
  * Makes ZERO external API or machine-translation calls at runtime.
  */
 export async function ensureStatic35LanguageLoaded(lang: ValentineLangCode): Promise<void> {
   if (BASE_INLINE_LANGS.has(lang) || loadedLanguageMaps.has(lang)) {
     return;
   }
-
-  let packKey = '';
-  let loader: (() => Promise<void>) | null = null;
-
-  if (DIALECT_LANGS.has(lang)) {
-    packKey = 'dialect';
-    loader = async () => {
-      const mod = await import('./static35Dialect');
-      registerPackData(mod.STATIC35_PACK_DIALECT);
-    };
-  } else if (INDIC_1_LANGS.has(lang)) {
-    packKey = 'indic1';
-    loader = async () => {
-      const mod = await import('./static35Indic1');
-      registerPackData(mod.STATIC35_PACK_INDIC_1);
-    };
-  } else if (INDIC_2_LANGS.has(lang)) {
-    packKey = 'indic2';
-    loader = async () => {
-      const mod = await import('./static35Indic2');
-      registerPackData(mod.STATIC35_PACK_INDIC_2);
-    };
-  } else if (GLOBAL_1_LANGS.has(lang)) {
-    packKey = 'global1';
-    loader = async () => {
-      const mod = await import('./static35Global1');
-      registerPackData(mod.STATIC35_PACK_GLOBAL_1);
-    };
-  } else if (GLOBAL_2_LANGS.has(lang)) {
-    packKey = 'global2';
-    loader = async () => {
-      const mod = await import('./static35Global2');
-      registerPackData(mod.STATIC35_PACK_GLOBAL_2);
-    };
-  } else if (GLOBAL_3_LANGS.has(lang)) {
-    packKey = 'global3';
-    loader = async () => {
-      const mod = await import('./static35Global3');
-      registerPackData(mod.STATIC35_PACK_GLOBAL_3);
-    };
+  if (!STATIC35_PACK_LANGS.has(lang)) {
+    return;
   }
 
-  if (!loader) return;
-
-  const existingPromise = inflightPackPromises.get(packKey);
+  const existingPromise = inflightPackPromises.get(lang);
   if (existingPromise) {
     await existingPromise;
     return;
   }
 
-  const promise = loader().finally(() => {
-    inflightPackPromises.delete(packKey);
-  });
-  inflightPackPromises.set(packKey, promise);
+  const promise = fetchAndDecompressStatic35Pack(lang)
+    .then((entries) => {
+      loadedLanguageMaps.set(lang, entries);
+    })
+    .catch((err) => {
+      console.warn(`[static35Loader] Unable to load pack for ${lang}:`, err);
+    })
+    .finally(() => {
+      inflightPackPromises.delete(lang);
+    });
+  inflightPackPromises.set(lang, promise);
   await promise;
 }
 

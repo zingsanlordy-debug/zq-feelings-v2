@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ImageOff, X } from 'lucide-react';
+import { useTranslatedText } from '../context/GlobalLanguageContext';
 
 interface DynamicMomentPhotoGridProps {
   photos: string[];
@@ -28,6 +29,8 @@ const PhotoTile: React.FC<PhotoTileProps> = ({
   onPhotoClick
 }) => {
   const [failed, setFailed] = useState(false);
+  const photoWord = useTranslatedText('फोटो', 'Photo');
+  const removeWord = useTranslatedText('हटाएं', 'Remove');
 
   return (
     <div
@@ -36,12 +39,12 @@ const PhotoTile: React.FC<PhotoTileProps> = ({
       {failed ? (
         <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-rose-50 to-slate-100 text-slate-500 p-3 text-center">
           <ImageOff className="w-6 h-6 text-[#d94f70]/70 mb-1" />
-          <span className="text-[13px] font-medium">Photo {index + 1}</span>
+          <span className="text-[13px] font-medium">{photoWord} {index + 1}</span>
         </div>
       ) : (
         <img
           src={src}
-          alt={`${altPrefix} photo ${index + 1} of ${total}`}
+          alt={`${altPrefix} ${photoWord} ${index + 1}/${total}`}
           referrerPolicy="no-referrer"
           loading="lazy"
           onError={() => setFailed(true)}
@@ -59,7 +62,7 @@ const PhotoTile: React.FC<PhotoTileProps> = ({
             e.stopPropagation();
             onRemovePhoto(index);
           }}
-          aria-label={`Remove photo ${index + 1}`}
+          aria-label={`${removeWord} ${photoWord} ${index + 1}`}
           className="absolute top-2 right-2 min-w-[36px] min-h-[36px] w-9 h-9 rounded-full bg-slate-950/75 hover:bg-red-600 text-white flex items-center justify-center shadow-sm transition-colors cursor-pointer"
         >
           <X className="w-4 h-4" />

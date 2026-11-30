@@ -11,7 +11,7 @@ import { ShayariCard } from './ShayariCard';
 import { ShayariPagination } from './ShayariPagination';
 import { getPaginatedSlice } from '../utils/pagination';
 import { Shayari, FontStyleId, MaafiSubCategory } from '../types/shayari';
-import { useGlobalLanguage, useTranslatedText } from '../context/GlobalLanguageContext';
+import { useGlobalLanguage, useTranslatedText, TranslatedText } from '../context/GlobalLanguageContext';
 import {
   VALENTINE_LANGUAGE_MAP,
   VALENTINE_LANGUAGES,
@@ -256,9 +256,9 @@ export const FeelingsPage: React.FC<FeelingsPageProps> = ({
         ? rawCatIntroText
         : translatedCatIntroText;
 
-  const [visibleCardCount, setVisibleCardCount] = useState<number>(10);
+  const [visibleCardCount, setVisibleCardCount] = useState<number>(25);
   useEffect(() => {
-    setVisibleCardCount(10);
+    setVisibleCardCount(25);
   }, [activeCategory, maafiSubCategory, activeLang, currentPage]);
 
   useEffect(() => {
@@ -304,7 +304,7 @@ export const FeelingsPage: React.FC<FeelingsPageProps> = ({
             </h1>
           </div>
           <span className="px-3.5 py-1 rounded-full bg-[#fff0f3] text-[#d94f70] font-extrabold text-[14px] sm:text-[15px] border border-[#ffe4e8] tabular-nums">
-            {categoryShayaris.length} Shayari • {effectiveNativeLabel}
+            {categoryShayaris.length} {ui.shayariNoun} • {effectiveNativeLabel}
           </span>
         </div>
 
@@ -353,9 +353,7 @@ export const FeelingsPage: React.FC<FeelingsPageProps> = ({
                 }
                 className="px-6 py-2.5 rounded-2xl bg-[#fff0f3] hover:bg-[#d94f70] text-[#d94f70] hover:text-white border border-[#ffd6df] font-bold text-[14px] transition-all cursor-pointer shadow-2xs"
               >
-                {isHinglishMode
-                  ? `Aur Shayari Load Karein (${pagination.pageItems.length - visibleCardCount} Baaki) ↓`
-                  : `और शायरी लोड करें (${pagination.pageItems.length - visibleCardCount} बाकी) ↓`}
+                {ui.loadMoreShayari} ({pagination.pageItems.length - visibleCardCount}) ↓
               </button>
             </div>
           )}
@@ -379,14 +377,13 @@ export const FeelingsPage: React.FC<FeelingsPageProps> = ({
           {catSeoDetail?.relatedCategoryIds && catSeoDetail.relatedCategoryIds.length > 0 && (
             <section className="mt-8 pt-6 border-t-2 border-[#ffe4e8] space-y-3">
               <h3 className="font-rozha text-[18px] sm:text-[20px] font-bold text-[#d94f70]">
-                {isHinglishMode
-                  ? '🔗 Aapko Yeh Shayari Bhi Pasand Aayegi (Related Categories):'
-                  : '🔗 आपको यह शायरी भी पसंद आएगी (Related Categories):'}
+                🔗 {ui.relatedCategoriesHeading}
               </h3>
               <div className="flex flex-wrap gap-2.5">
                 {catSeoDetail.relatedCategoryIds.map((relId) => {
                   const relDetail = getCategorySeoDetail(relId);
                   if (!relDetail) return null;
+                  const cleanEngName = relDetail.categoryName.replace(/\s+Shayari$/i, '');
                   return (
                     <a
                       key={relId}
@@ -401,11 +398,18 @@ export const FeelingsPage: React.FC<FeelingsPageProps> = ({
                       }}
                       className="px-3.5 py-2 rounded-xl bg-[#fff8f9] hover:bg-[#fff0f3] border border-[#ffd6df] hover:border-[#d94f70] text-[13px] sm:text-[14px] font-bold text-slate-800 hover:text-[#d94f70] transition-all shadow-2xs"
                     >
-                      {relDetail.categoryName} (
-                      {isHinglishMode
-                        ? convertHindiTitleToHinglish(relDetail.hindiName)
-                        : relDetail.hindiName}
-                      ) →
+                      {isHinglishMode ? (
+                        `${relDetail.categoryName} (${convertHindiTitleToHinglish(relDetail.hindiName)}) →`
+                      ) : (
+                        <>
+                          <TranslatedText
+                            text={relDetail.hindiName}
+                            english={cleanEngName}
+                            defaultDisplay={cleanEngName}
+                          />{' '}
+                          →
+                        </>
+                      )}
                     </a>
                   );
                 })}
@@ -419,9 +423,7 @@ export const FeelingsPage: React.FC<FeelingsPageProps> = ({
               <div className="flex items-center gap-2">
                 <span className="text-2xl select-none">💡</span>
                 <h2 className="font-rozha text-[22px] sm:text-[24px] font-bold text-[#d94f70]">
-                  {isHinglishMode
-                    ? `${catSeoDetail.categoryName} - Aksar Pooche Jaane Wale Sawaal (FAQ)`
-                    : `${catSeoDetail.categoryName} - अक्सर पूछे जाने वाले सवाल (FAQ)`}
+                  {displayHeading} — {ui.faqHeading}
                 </h2>
               </div>
               <div className="space-y-3">
@@ -431,10 +433,18 @@ export const FeelingsPage: React.FC<FeelingsPageProps> = ({
                     className="bg-[#fff8f9] border border-[#ffe4e8] rounded-2xl p-4 sm:p-5 shadow-2xs"
                   >
                     <h3 className="font-bold text-[16px] sm:text-[17px] text-slate-900 mb-2">
-                      {isHinglishMode ? convertHindiLineToHinglish(faq.question) : faq.question}
+                      {isHinglishMode ? (
+                        convertHindiLineToHinglish(faq.question)
+                      ) : (
+                        <TranslatedText text={faq.question} />
+                      )}
                     </h3>
                     <p className="text-[14px] sm:text-[15px] text-slate-700 leading-relaxed font-medium">
-                      {isHinglishMode ? convertHindiLineToHinglish(faq.answer) : faq.answer}
+                      {isHinglishMode ? (
+                        convertHindiLineToHinglish(faq.answer)
+                      ) : (
+                        <TranslatedText text={faq.answer} />
+                      )}
                     </p>
                   </div>
                 ))}
@@ -451,13 +461,22 @@ export const FeelingsPage: React.FC<FeelingsPageProps> = ({
       {/* ALL FEELINGS CATEGORIES */}
       <section className="pt-6 border-t-2 border-[#ffe4e8] space-y-5">
         <h2 className="font-rozha text-[22px] sm:text-[26px] font-bold text-[#d94f70]">
-          💗 All Feelings Shayari Categories
+          💗 {ui.allFeelings}
         </h2>
 
         <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
           {FEELINGS_CATEGORIES.map((cat) => {
             const isCurrent = activeCategory === cat.id && maafiSubCategory === 'general';
             const catHref = buildFeelingsCleanPath(cat.id, activeLang, 1);
+            const cleanEng = cat.name.replace(/\s+Shayari$/i, '');
+            const hinglishLabel =
+              cat.id === 'boys'
+                ? 'Ladkon Ki Shayari'
+                : cat.id === 'girls'
+                  ? 'Ladkiyon Ki Shayari'
+                  : cat.id === '2-line'
+                    ? 'Do Line'
+                    : cleanEng;
             return (
               <a
                 key={cat.id}
@@ -478,13 +497,15 @@ export const FeelingsPage: React.FC<FeelingsPageProps> = ({
               >
                 <span className="text-lg shrink-0">{cat.icon}</span>
                 <span className="text-[13px] sm:text-[14px] font-extrabold whitespace-normal [word-break:normal] [overflow-wrap:normal] leading-tight">
-                  {cat.id === 'boys'
-                    ? 'Ladkon Ki Shayari'
-                    : cat.id === 'girls'
-                      ? 'Ladkiyon Ki Shayari'
-                      : cat.id === '2-line'
-                        ? 'Do Line'
-                        : cat.name.replace(/\s+Shayari$/i, '')}
+                  {isHinglishMode ? (
+                    hinglishLabel
+                  ) : (
+                    <TranslatedText
+                      text={cat.hindiName.replace(/\s+शायरी$/i, '')}
+                      english={cleanEng}
+                      defaultDisplay={cleanEng}
+                    />
+                  )}
                 </span>
               </a>
             );
@@ -513,7 +534,15 @@ export const FeelingsPage: React.FC<FeelingsPageProps> = ({
               >
                 <span className="text-lg shrink-0">{mSub.icon}</span>
                 <span className="text-[13px] sm:text-[14px] font-extrabold whitespace-normal [word-break:normal] [overflow-wrap:normal] leading-tight">
-                  {mSub.englishTitle}
+                  {isHinglishMode ? (
+                    mSub.englishTitle
+                  ) : (
+                    <TranslatedText
+                      text={mSub.name}
+                      english={mSub.englishTitle}
+                      defaultDisplay={mSub.englishTitle}
+                    />
+                  )}
                 </span>
               </a>
             );

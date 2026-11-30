@@ -107,6 +107,8 @@ const ShayariCardView: React.FC<ResolvedCardViewProps> = ({
   targetSpeechLang,
   isRtl
 }) => {
+  const { globalLanguage, activeLanguageOption, ui } = useGlobalLanguage();
+
   const computedTimeAgo = useMemo(() => {
     if (timeAgoLabel) return timeAgoLabel;
     let hash = 0;
@@ -115,8 +117,8 @@ const ShayariCardView: React.FC<ResolvedCardViewProps> = ({
     }
     const now = Date.now();
     const millis = now - hash * 24 * 60 * 60 * 1000 - (hash % 5) * 3600 * 1000;
-    return formatTimeAgo(millis, now);
-  }, [timeAgoLabel, shayari.id]);
+    return formatTimeAgo(millis, now, activeLanguageOption?.apiCode || 'en');
+  }, [timeAgoLabel, shayari.id, activeLanguageOption]);
 
   const [likes, setLikes] = useState(() => {
     if (shayari.initialLikes && shayari.initialLikes >= 10 && shayari.initialLikes <= 35) {
@@ -132,7 +134,6 @@ const ShayariCardView: React.FC<ResolvedCardViewProps> = ({
   const [hasLiked, setHasLiked] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const { fontSizeMode } = useFontSize();
-  const { globalLanguage, ui } = useGlobalLanguage();
 
   const activeLangForFont = (
     globalLanguage && globalLanguage !== 'default'
@@ -308,15 +309,8 @@ const ShayariCardView: React.FC<ResolvedCardViewProps> = ({
                 <>
                   <button
                     onClick={handleSpeak}
-                    title={
-                      globalLanguage === 'hinglish' || globalLanguage === 'default'
-                        ? isSpeaking
-                          ? 'Awaaz band karein'
-                          : 'Shayari sunein (Listen)'
-                        : isSpeaking
-                          ? 'आवाज़ बंद करें'
-                          : 'शायरी सुनें (Listen)'
-                    }
+                    title={isSpeaking ? ui.stopListenTooltip : ui.listenTooltip}
+                    aria-label={isSpeaking ? ui.stopListenTooltip : ui.listenTooltip}
                     className={`min-h-[46px] min-w-[46px] sm:min-h-[52px] sm:min-w-[52px] p-2.5 sm:p-3 rounded-2xl text-[18px] font-bold transition-all cursor-pointer border flex items-center justify-center ${
                       isSpeaking
                         ? 'bg-[#d94f70] text-white border-[#d94f70] animate-pulse'
@@ -328,11 +322,8 @@ const ShayariCardView: React.FC<ResolvedCardViewProps> = ({
 
                   <button
                     onClick={() => onToggleFavorite(shayari.id)}
-                    title={
-                      globalLanguage === 'hinglish' || globalLanguage === 'default'
-                        ? 'Pasandida mein save karein'
-                        : 'पसंदीदा में जोड़ें'
-                    }
+                    title={ui.saveFavTooltip}
+                    aria-label={ui.saveFavTooltip}
                     className={`min-h-[46px] min-w-[46px] sm:min-h-[52px] sm:min-w-[52px] p-2.5 sm:p-3 rounded-2xl text-[18px] font-bold transition-all cursor-pointer border flex items-center justify-center ${
                       isFavorite
                         ? 'bg-[#fff0f3] text-[#d94f70] border-[#d94f70]'
@@ -349,18 +340,14 @@ const ShayariCardView: React.FC<ResolvedCardViewProps> = ({
                   type="button"
                   onClick={onDelete}
                   disabled={isDeleting}
-                  title={
-                    globalLanguage === 'hinglish' || globalLanguage === 'default'
-                      ? 'Shayari delete karein'
-                      : 'शायरी डिलीट करें (Delete Shayari)'
-                  }
-                  aria-label="Delete Shayari"
+                  title={ui.deleteLabel}
+                  aria-label={ui.deleteLabel}
                   className={`min-h-[46px] ${
                     showDeleteLabel ? 'px-4 py-2.5 gap-1.5' : 'min-w-[46px] p-2.5'
                   } rounded-2xl text-[16px] font-bold transition-all cursor-pointer border flex items-center justify-center bg-red-50 text-red-600 border-red-200 hover:bg-red-600 hover:text-white hover:border-red-600 disabled:opacity-50`}
                 >
                   <Trash2 className="w-5 h-5 shrink-0" />
-                  {showDeleteLabel && <span>{isDeleting ? 'Deleting...' : 'Delete'}</span>}
+                  {showDeleteLabel && <span>{isDeleting ? '...' : ui.deleteLabel}</span>}
                 </button>
               )}
             </div>
@@ -427,7 +414,7 @@ const ShayariCardView: React.FC<ResolvedCardViewProps> = ({
           )}
           <span className="text-[14px] text-slate-500 font-semibold">· {computedTimeAgo}</span>
           {displayLines.length === 2 && (
-            <span className="text-[14px] text-amber-800 font-bold">· ⚡ 2 Lines Status</span>
+            <span className="text-[14px] text-amber-800 font-bold">· {ui.twoLineStatusBadge}</span>
           )}
         </div>
       </div>
@@ -436,7 +423,7 @@ const ShayariCardView: React.FC<ResolvedCardViewProps> = ({
       <div className="px-4 py-2.5 bg-white border-t border-b border-[#ffe4e8] flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <span className="text-[13px] font-bold text-slate-700 whitespace-nowrap">
-            Styles: {availableFonts.length} Fonts →
+            {ui.stylishFontsLabel} {availableFonts.length} →
           </span>
         </div>
         <div className="flex items-center gap-1 flex-1 min-w-0 justify-end">
@@ -511,13 +498,8 @@ const ShayariCardView: React.FC<ResolvedCardViewProps> = ({
             {onOpenComments && (
               <button
                 onClick={() => onOpenComments(shayari)}
-                title={
-                  globalLanguage === 'hinglish' || globalLanguage === 'default'
-                    ? 'Comments dekhein aur likhein'
-                    : globalLanguage === 'english' || globalLanguage === 'english-uk'
-                      ? 'View & write comments'
-                      : 'टिप्पणी देखें व लिखें (Comments)'
-                }
+                title={ui.commentsLabel}
+                aria-label={ui.commentsLabel}
                 className="min-h-[40px] flex items-center gap-1.5 px-3 py-2 rounded-xl text-[14px] font-bold text-slate-800 bg-white border border-[#ffe4e8] hover:text-[#d94f70] hover:bg-[#fff0f3] cursor-pointer transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
@@ -539,7 +521,8 @@ const ShayariCardView: React.FC<ResolvedCardViewProps> = ({
                     selectedFont
                   )
                 }
-                title={ui.downloadBtn}
+                title={ui.downloadCardTooltip}
+                aria-label={ui.downloadCardTooltip}
                 className="min-h-[40px] flex items-center gap-1.5 px-3 py-2 rounded-xl text-[14px] font-bold text-slate-800 bg-white border border-[#ffe4e8] hover:text-[#d94f70] hover:bg-[#fff0f3] cursor-pointer transition-colors"
               >
                 <Download className="w-4 h-4" />
@@ -584,8 +567,8 @@ const ShayariCardView: React.FC<ResolvedCardViewProps> = ({
             href={whatsappShareUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Share on WhatsApp"
-            title="Share on WhatsApp"
+            aria-label={ui.shareWhatsappTooltip}
+            title={ui.shareWhatsappTooltip}
             className={`min-h-[40px] ${
               onlyCopyAndWhatsapp ? 'flex-1' : 'flex-1 sm:flex-initial'
             } flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-[14px] font-bold text-white bg-[#25D366] hover:bg-[#20ba59] shadow-sm hover:shadow-md transition-all cursor-pointer active:scale-95 border border-[#20ba59]`}
@@ -601,14 +584,14 @@ const ShayariCardView: React.FC<ResolvedCardViewProps> = ({
             href={facebookShareUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Share on Facebook"
-            title="Share on Facebook"
+            aria-label={ui.shareFacebookTooltip}
+            title={ui.shareFacebookTooltip}
             className="min-h-[40px] flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-[14px] font-bold text-white bg-[#1877F2] hover:bg-[#1666d1] shadow-sm hover:shadow-md transition-all cursor-pointer active:scale-95 border border-[#1666d1]"
           >
             <svg aria-hidden="true" className="w-4 h-4 fill-white shrink-0" viewBox="0 0 24 24">
               <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
             </svg>
-            <span className="hidden sm:inline">Facebook</span>
+            <span className="hidden sm:inline">{ui.facebookBtn}</span>
           </a>
         </div>
 
@@ -733,7 +716,6 @@ const LiveShayariCardBranch: React.FC<ShayariCardProps> = (props) => {
 export const ShayariCard: React.FC<ShayariCardProps> = (props) => {
   if (
     props.staticLangCode &&
-    !props.shayari.id.startsWith('christmas-') &&
     hasStatic35ContentForShayari(props.shayari, props.staticLangCode)
   ) {
     return <Static35ShayariCardBranch {...props} staticLangCode={props.staticLangCode} />;

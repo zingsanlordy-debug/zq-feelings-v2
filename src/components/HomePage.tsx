@@ -30,8 +30,15 @@ import {
   VALENTINE_CATEGORIES,
   ValentineCategoryId,
   ValentineCategoryMeta,
-  ValentineLangCode
+  ValentineLangCode,
+  buildValentineCleanPath
 } from '../data/valentineWeekMeta';
+import {
+  STATIC35_CODE_BY_GLOBAL_ID,
+  buildFeelingsCleanPath,
+  buildHoliday35CleanPath,
+  isHoliday35Category
+} from '../data/static35/static35Meta';
 import { ShayariCard } from './ShayariCard';
 import { ShayariPagination } from './ShayariPagination';
 import { getPaginatedSlice } from '../utils/pagination';
@@ -231,9 +238,13 @@ const ValentineHomeCard: React.FC<ValentineHomeCardProps> = ({
   const hasPretranslatedClickHere = Boolean(UI_TRANSLATIONS[uiKey]?.clickHere);
   const clickHereLabel = hasPretranslatedClickHere ? ui.clickHere : dynamicClickHere;
 
+  const activeStaticLang: ValentineLangCode =
+    STATIC35_CODE_BY_GLOBAL_ID[globalLanguage] ||
+    (globalLanguage === 'default' || globalLanguage === 'hinglish' ? 'hi-Latn' : 'hi');
+
   return (
     <a
-      href={`/valentine-week/${vCat.id}-shayari`}
+      href={buildValentineCleanPath(vCat.id, activeStaticLang, false)}
       onClick={(e) => {
         e.preventDefault();
         onOpenValentineWeek(vCat.id);
@@ -257,7 +268,9 @@ const ValentineHomeCard: React.FC<ValentineHomeCardProps> = ({
         <h3 className="font-rozha text-[22px] font-bold text-slate-900 group-hover:text-[#d94f70] leading-snug">
           {categoryDateTitle}
         </h3>
-        <p className="text-[16px] font-bold text-[#d94f70] mt-0.5">{secondaryTitle}</p>
+        {(globalLanguage === 'default' || globalLanguage === 'hinglish') && (
+          <p className="text-[16px] font-bold text-[#d94f70] mt-0.5">{secondaryTitle}</p>
+        )}
         <p className="mt-2.5 text-[14px] text-slate-600 font-medium leading-relaxed line-clamp-2">
           {translatedSubtitle}
         </p>
@@ -294,6 +307,9 @@ export const HomePage: React.FC<HomePageProps> = ({
   const isHinglishMode = globalLanguage === 'default' || globalLanguage === 'hinglish';
   const hTitle = (s: string) => (isHinglishMode ? convertHindiTitleToHinglish(s) : s);
   const hLine = (s: string) => (isHinglishMode ? convertHindiLineToHinglish(s) : s);
+  const activeStaticLang: ValentineLangCode =
+    STATIC35_CODE_BY_GLOBAL_ID[globalLanguage] ||
+    (isHinglishMode ? 'hi-Latn' : 'hi');
   const momentsDesc = useTranslatedText(ui.homeMomentsDesc);
   const openMomentsText = useTranslatedText(ui.openZqMoments);
   const valentineSectionHeading = useHomeValentineText(
@@ -319,20 +335,20 @@ export const HomePage: React.FC<HomePageProps> = ({
 
     for (const f of FEELINGS_CATEGORIES) {
       let eng = f.name.replace(/\s+Shayari$/i, '');
-      if (f.id === 'boys') eng = 'Ladkon Ki Shayari';
-      if (f.id === 'girls') eng = 'Ladkiyon Ki Shayari';
-      if (f.id === '2-line') eng = 'Do Line';
+      if (f.id === 'boys') eng = 'Boys Shayari';
+      if (f.id === 'girls') eng = 'Girls Shayari';
+      if (f.id === '2-line') eng = '2 Line Shayari';
       if (f.id === 'sad-love') eng = 'Sad Love';
       if (f.id === 'heart-touching') eng = 'Heart Touching';
       if (f.id === 'miss-you') eng = 'Miss You';
-      if (f.id === 'matlabi-duniya') eng = 'Matlabi Duniya';
-      if (f.id === 'bhai-behen') eng = 'Bhai Behen';
+      if (f.id === 'matlabi-duniya') eng = 'Selfish World';
+      if (f.id === 'bhai-behen') eng = 'Brother & Sister';
       if (f.id === 'attitude') eng = 'Attitude';
       if (f.id === 'breakup') eng = 'Breakup';
       if (f.id === 'emotional') eng = 'Emotional';
-      if (f.id === 'sharabi') eng = 'Sharabi';
-      if (f.id === 'khwab') eng = 'Khwab';
-      if (f.id === 'sorry') eng = 'Sorry (Maafi)';
+      if (f.id === 'sharabi') eng = 'Sharabi Shayari';
+      if (f.id === 'khwab') eng = 'Dreams Shayari';
+      if (f.id === 'sorry') eng = 'Sorry (Apology)';
       if (f.id === 'funny') eng = 'Funny';
       map.set(f.id, {
         id: f.id,
@@ -408,7 +424,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               {orderedFeelingChips.map((chip) => (
                 <a
                   key={chip.id}
-                  href={chip.href}
+                  href={buildFeelingsCleanPath(chip.id, activeStaticLang, 1)}
                   onClick={(e) => {
                     e.preventDefault();
                     onOpenFeelings(chip.id);
@@ -426,9 +442,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                         defaultDisplay={chip.englishName}
                       />
                     </span>
-                    <span className="block text-[12px] font-semibold text-slate-500 group-hover:text-pink-100 whitespace-normal [word-break:normal] [overflow-wrap:normal]">
-                      {hTitle(chip.hindiName)}
-                    </span>
+                    {isHinglishMode && (
+                      <span className="block text-[12px] font-semibold text-slate-500 group-hover:text-pink-100 whitespace-normal [word-break:normal] [overflow-wrap:normal]">
+                        {hTitle(chip.hindiName)}
+                      </span>
+                    )}
                   </span>
                 </a>
               ))}
@@ -460,10 +478,9 @@ export const HomePage: React.FC<HomePageProps> = ({
             {/* 27 Festival Chips */}
             <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5">
               {orderedFestivalChips.map((fest) => {
-                const festHref =
-                  fest.id === 'new-year' || fest.id === 'christmas'
-                    ? `/hi/${fest.id}-shayari`
-                    : `/${fest.id}-shayari`;
+                const festHref = isHoliday35Category(fest.id)
+                  ? buildHoliday35CleanPath(fest.id, activeStaticLang, 1)
+                  : `/${fest.id}-shayari`;
                 return (
                 <a
                   key={fest.id}
@@ -485,9 +502,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                         defaultDisplay={fest.name}
                       />
                     </span>
-                    <span className="block text-[12px] font-semibold text-slate-500 group-hover:text-amber-100 whitespace-normal [word-break:normal] [overflow-wrap:normal]">
-                      {hTitle(fest.hindiName)}
-                    </span>
+                    {isHinglishMode && (
+                      <span className="block text-[12px] font-semibold text-slate-500 group-hover:text-amber-100 whitespace-normal [word-break:normal] [overflow-wrap:normal]">
+                        {hTitle(fest.hindiName)}
+                      </span>
+                    )}
                   </span>
                 </a>
                 );
@@ -497,7 +516,11 @@ export const HomePage: React.FC<HomePageProps> = ({
             {/* 12 Months (January to December) Chips Inside Festival Column for Clean Balancing */}
             <div className="pt-2 border-t border-[#ffe4e8] space-y-2.5">
               <h3 className="text-[15px] font-extrabold text-[#991B1B] tracking-wide uppercase">
-                📅 12 Months Special (January &ndash; December)
+                <TranslatedText
+                  text="📅 12 महीने स्पेशल (जनवरी – दिसम्बर)"
+                  english="📅 12 Months Special (January – December)"
+                  defaultDisplay="📅 12 Months Special (January – December)"
+                />
               </h3>
               <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 gap-2">
                 {MONTHS_META.map((m) => (
@@ -521,9 +544,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                           defaultDisplay={m.nameEnglish}
                         />
                       </span>
-                      <span className="block text-[11px] font-semibold text-slate-500 group-hover:text-pink-100 whitespace-normal [word-break:normal] [overflow-wrap:normal]">
-                        {hTitle(m.nameHindi)}
-                      </span>
+                      {isHinglishMode && (
+                        <span className="block text-[11px] font-semibold text-slate-500 group-hover:text-pink-100 whitespace-normal [word-break:normal] [overflow-wrap:normal]">
+                          {hTitle(m.nameHindi)}
+                        </span>
+                      )}
                     </span>
                   </a>
                 ))}
@@ -544,7 +569,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           <a
-            href="/valentine-week"
+            href={buildValentineCleanPath(undefined, activeStaticLang, false)}
             onClick={(e) => {
               e.preventDefault();
               onOpenValentineWeek();
@@ -601,7 +626,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <span
                     className={`px-3 py-1 rounded-xl text-[13px] font-extrabold border ${rel.badgeColor}`}
                   >
-                    {rel.count} Shayari
+                    {rel.count} {ui.shayariNoun}
                   </span>
                 </div>
 
@@ -612,9 +637,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                     defaultDisplay={rel.englishTitle}
                   />
                 </h3>
-                <p className="text-[16px] font-bold text-[#d94f70] mt-0.5">{hTitle(rel.hindiTitle)}</p>
+                {isHinglishMode && (
+                  <p className="text-[16px] font-bold text-[#d94f70] mt-0.5">{hTitle(rel.hindiTitle)}</p>
+                )}
                 <p className="mt-2.5 text-[14px] text-slate-600 font-medium leading-relaxed line-clamp-2">
-                  {hLine(rel.subtitle)}
+                  {isHinglishMode ? hLine(rel.subtitle) : <TranslatedText text={rel.subtitle} />}
                 </p>
               </div>
 
@@ -663,7 +690,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <span
                       className={`px-3 py-1 rounded-xl text-[13px] font-extrabold border ${accent.badgeColor}`}
                     >
-                      {ritual.count} Shayari
+                      {ritual.count} {ui.shayariNoun}
                     </span>
                   </div>
 
@@ -674,11 +701,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                       defaultDisplay={ritual.englishTitle}
                     />
                   </h3>
-                  <p className="text-[16px] font-bold text-[#d94f70] mt-0.5">
-                    {hTitle(ritual.hindiTitle)}
-                  </p>
+                  {isHinglishMode && (
+                    <p className="text-[16px] font-bold text-[#d94f70] mt-0.5">
+                      {hTitle(ritual.hindiTitle)}
+                    </p>
+                  )}
                   <p className="mt-2.5 text-[14px] text-slate-600 font-medium leading-relaxed line-clamp-2">
-                    {hLine(ritual.subtitle)}
+                    {isHinglishMode ? hLine(ritual.subtitle) : <TranslatedText text={ritual.subtitle} />}
                   </p>
                 </div>
 
@@ -700,7 +729,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="space-y-2 max-w-2xl">
             <h2 className="font-rozha text-[26px] sm:text-[30px] font-bold text-[#d94f70] leading-snug flex items-center gap-2.5">
               <Pencil className="w-7 h-7 text-[#d94f70] shrink-0" />
-              <span>{isHinglishMode ? 'Apni Shayari Likhe' : 'Apni Shayari Likhe (अपनी शायरी लिखें)'}</span>
+              <span>{ui.btnWriteShayari}</span>
             </h2>
             <p className="text-[17px] sm:text-[18px] text-slate-700 leading-relaxed">
               <TranslatedText

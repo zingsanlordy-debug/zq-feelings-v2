@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowLeft, Check, Copy, FileText, Heart, Info, Mail, Scale, ShieldCheck } from 'lucide-react';
-import { useGlobalLanguage } from '../context/GlobalLanguageContext';
+import { useGlobalLanguage, TranslatedText } from '../context/GlobalLanguageContext';
 
 export type LegalTabId = 'privacy' | 'terms' | 'disclaimer' | 'about' | 'contact';
 
@@ -15,20 +15,14 @@ const SECONDARY_CONTACT_EMAIL = 'zingsanlordy@gmail.com';
 
 const LEGAL_TABS: ReadonlyArray<{
   id: LegalTabId;
-  label: string;
-  hindiLabel: string;
+  uiKey: 'navAbout' | 'navPrivacy' | 'navTerms' | 'navDisclaimer' | 'navContact';
   href: string;
 }> = [
-  { id: 'about', label: 'About Us', hindiLabel: 'हमारे बारे में', href: '/about-us' },
-  { id: 'privacy', label: 'Privacy Policy', hindiLabel: 'गोपनीयता नीति', href: '/privacy-policy' },
-  {
-    id: 'terms',
-    label: 'Terms & Conditions',
-    hindiLabel: 'नियम व शर्तें',
-    href: '/terms-and-conditions'
-  },
-  { id: 'disclaimer', label: 'Disclaimer', hindiLabel: 'अस्वीकरण', href: '/disclaimer' },
-  { id: 'contact', label: 'Contact Us', hindiLabel: 'संपर्क करें', href: '/contact-us' }
+  { id: 'about', uiKey: 'navAbout', href: '/about-us' },
+  { id: 'privacy', uiKey: 'navPrivacy', href: '/privacy-policy' },
+  { id: 'terms', uiKey: 'navTerms', href: '/terms-and-conditions' },
+  { id: 'disclaimer', uiKey: 'navDisclaimer', href: '/disclaimer' },
+  { id: 'contact', uiKey: 'navContact', href: '/contact-us' }
 ];
 
 export const LegalPage: React.FC<LegalPageProps> = ({
@@ -36,7 +30,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
   onSelectTab,
   onNavigateHome
 }) => {
-  const { globalLanguage, ui } = useGlobalLanguage();
+  const { globalLanguage, ui, isRtl } = useGlobalLanguage();
   const isHindiMode = globalLanguage === 'hindi';
   const isHinglishMode = globalLanguage === 'default' || globalLanguage === 'hinglish';
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -52,7 +46,10 @@ export const LegalPage: React.FC<LegalPageProps> = ({
   };
 
   return (
-    <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-7 bg-white">
+    <div
+      dir={isRtl ? 'rtl' : 'ltr'}
+      className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-7 bg-white"
+    >
       {/* Top Back to Home + Navigation Tabs */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#ffe4e8] pb-4">
         <a
@@ -84,7 +81,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
                     : 'bg-[#fff8f9] text-slate-800 border-[#ffe4e8] hover:border-[#d94f70] hover:text-[#d94f70]'
                 }`}
               >
-                {isHindiMode ? t.hindiLabel : t.label}
+                {ui[t.uiKey]}
               </a>
             );
           })}
@@ -97,9 +94,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
           <div className="flex items-center gap-3">
             <Info className="w-7 h-7 text-[#d94f70] shrink-0" />
             <h1 className="font-rozha text-[28px] sm:text-[34px] font-bold text-[#991B1B]">
-              {isHindiMode
-                ? 'About Us — ZQ FEELINGS (दिल की आवाज़)'
-                : 'About Us — ZQ FEELINGS (Dil Ki Awaaz)'}
+              {ui.navAbout} — ZQ FEELINGS
             </h1>
           </div>
 
@@ -149,19 +144,23 @@ export const LegalPage: React.FC<LegalPageProps> = ({
           ) : (
             <div className="space-y-4 text-[17px] leading-[1.85] text-slate-800">
               <p>
-                <strong>ZQ FEELINGS - Dil Ki Awaaz</strong> is a 100% original, heartfelt all-in-one
-                Shayari platform featuring poetry for every emotion (Love, Sad, Yaad, Attitude, Dosti,
-                Maafi), 27 Indian Festivals, 15 days of Valentine Week Special (7 Feb – 21 Feb),
-                Religious Faith collections, Family Rituals, and Special Days across all 12 months.
+                <strong>ZQ FEELINGS - Dil Ki Awaaz</strong>{' '}
+                <TranslatedText
+                  text="एक 100% मौलिक और दिल से लिखा गया ऑल-इन-वन शायरी मंच है, जहाँ आपको हर भावना, 27 भारतीय त्यौहारों, 15 दिनों के वैलेंटाइन वीक स्पेशल (7 फरवरी – 21 फरवरी), धार्मिक आस्था, पारिवारिक रस्मों और पूरे 12 महीनों के खास दिनों के लिए बेहतरीन शायरियाँ मिलती हैं।"
+                  english="is a 100% original, heartfelt all-in-one Shayari platform featuring poetry for every emotion (Love, Sad, Yaad, Attitude, Dosti, Maafi), 27 Indian Festivals, 15 days of Valentine Week Special (7 Feb – 21 Feb), Religious Faith collections, Family Rituals, and Special Days across all 12 months."
+                />
               </p>
               <p>
-                Every verse is crafted with warmth and clean language. You can style any Shayari with{' '}
-                <strong>240+ Stylish Fonts</strong>, copy it in one click, download custom Photo
-                Cards, or share directly on WhatsApp and Facebook.
+                <TranslatedText
+                  text="हमारी हर शायरी मानवीय संवेदना, परिवार के अपनत्व और साफ़-सुथरी भाषा के साथ तैयार की गई है। आप किसी भी शायरी को 240+ स्टाइलिश फ़ॉन्ट्स में बदलकर एक क्लिक में कॉपी कर सकते हैं, फोटो कार्ड डाउनलोड कर सकते हैं, या सीधे WhatsApp और Facebook पर शेयर कर सकते हैं।"
+                  english="Every verse is crafted with warmth and clean language. You can style any Shayari with 240+ Stylish Fonts, copy it in one click, download custom Photo Cards, or share directly on WhatsApp and Facebook."
+                />
               </p>
               <p>
-                With <strong>“Write Your Shayari”</strong> and <strong>“ZQ Moments 💗”</strong>,
-                readers can also share their own original poetry and moments safely.
+                <TranslatedText
+                  text="इसके साथ ही अपनी खुद की मौलिक शायरी और स्टेटस मोमेंट्स भी सुरक्षित रूप से साझा कर सकते हैं।"
+                  english="With Write Your Shayari and ZQ Moments, readers can also share their own original poetry and moments safely."
+                />
               </p>
             </div>
           )}
@@ -174,7 +173,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
           <div className="flex items-center gap-3">
             <ShieldCheck className="w-7 h-7 text-[#d94f70] shrink-0" />
             <h1 className="font-rozha text-[28px] sm:text-[34px] font-bold text-[#991B1B]">
-              {isHindiMode ? 'Privacy Policy (गोपनीयता नीति)' : 'Privacy Policy'}
+              {ui.navPrivacy}
             </h1>
           </div>
 
@@ -305,53 +304,74 @@ export const LegalPage: React.FC<LegalPageProps> = ({
             <div className="space-y-5 text-[17px] leading-[1.85] text-slate-800">
               <section className="space-y-1.5">
                 <h2 className="text-[20px] font-extrabold text-slate-900">
-                  1. No Mandatory Sign-Up
+                  <TranslatedText
+                    text="1. बिना अकाउंट सुरक्षित ब्राउज़िंग"
+                    english="1. No Mandatory Sign-Up"
+                  />
                 </h2>
                 <p>
-                  On ZQ FEELINGS - Dil Ki Awaaz, you can read all Shayari, switch across 77+
-                  languages, copy verses, and download Photo Cards without any login or password.
+                  <TranslatedText
+                    text="ZQ FEELINGS - Dil Ki Awaaz पर आप बिना किसी लॉगिन, पासवर्ड या व्यक्तिगत जानकारी दिए सभी शायरियाँ पढ़ सकते हैं, 77+ भाषाओं में बदल सकते हैं, कॉपी कर सकते हैं और फोटो कार्ड डाउनलोड कर सकते हैं।"
+                    english="On ZQ FEELINGS - Dil Ki Awaaz, you can read all Shayari, switch across 77+ languages, copy verses, and download Photo Cards without any login or password."
+                  />
                 </p>
               </section>
 
               <section className="space-y-1.5">
                 <h2 className="text-[20px] font-extrabold text-slate-900">
-                  2. Browser Local Storage &amp; Favorites
+                  <TranslatedText
+                    text="2. ब्राउज़र लोकल स्टोरेज और पसंदीदा"
+                    english="2. Browser Local Storage & Favorites"
+                  />
                 </h2>
                 <p>
-                  When you save a Shayari to Favorites or pick a font size or language, that preference
-                  is stored locally in your own browser&apos;s Local Storage and can be cleared anytime.
+                  <TranslatedText
+                    text="जब आप किसी शायरी को पसंदीदा में सेव करते हैं या फ़ॉन्ट साइज़ व भाषा चुनते हैं, तो वह सेटिंग आपके अपने ब्राउज़र के लोकल स्टोरेज में सुरक्षित रहती है। आप इसे कभी भी हटा सकते हैं।"
+                    english="When you save a Shayari to Favorites or pick a font size or language, that preference is stored locally in your own browser's Local Storage and can be cleared anytime."
+                  />
                 </p>
               </section>
 
               <section className="space-y-1.5">
                 <h2 className="text-[20px] font-extrabold text-slate-900">
-                  3. Community Safety &amp; Auto-Moderation
+                  <TranslatedText
+                    text="3. सामुदायिक सुरक्षा और ऑटो-मॉडरेशन"
+                    english="3. Community Safety & Auto-Moderation"
+                  />
                 </h2>
                 <p>
-                  Posts submitted to “Write Your Shayari” and “ZQ Moments” go through automated safety
-                  and spam filtering so the community remains respectful for all readers.
+                  <TranslatedText
+                    text="पाठकों द्वारा साझा की जाने वाली रचनाएँ ऑटोमैटिक भाषा और स्पैम फ़िल्टर से गुज़रती हैं ताकि वेबसाइट हर पाठक के लिए सम्मानजनक बनी रहे।"
+                    english="Posts submitted to Write Your Shayari and ZQ Moments go through automated safety and spam filtering so the community remains respectful for all readers."
+                  />
                 </p>
               </section>
 
               <section className="space-y-2">
                 <h2 className="text-[20px] font-extrabold text-slate-900">
-                  4. Cookies, Google AdSense &amp; DoubleClick DART Cookie Policy
+                  <TranslatedText
+                    text="4. कुकीज़, Google AdSense और DoubleClick DART नीति"
+                    english="4. Cookies, Google AdSense & DoubleClick DART Cookie Policy"
+                  />
                 </h2>
                 <p>
-                  We never sell or share user personal data. To support free access, third-party
-                  advertising partners such as <strong>Google AdSense</strong> may use standard
-                  cookies and web beacons.
+                  <TranslatedText
+                    text="हम किसी भी उपयोगकर्ता का निजी डेटा किसी तीसरे पक्ष को बेचते या साझा नहीं करते। वेबसाइट के निःशुल्क संचालन हेतु Google AdSense जैसे विज्ञापन भागीदार मानक कुकीज़ और वेब बीकन का उपयोग कर सकते हैं।"
+                    english="We never sell or share user personal data. To support free access, third-party advertising partners such as Google AdSense may use standard cookies and web beacons."
+                  />
                 </p>
                 <p>
-                  Google uses the <strong>DoubleClick DART Cookie</strong> to serve relevant ads. You
-                  may opt out anytime via{' '}
+                  <TranslatedText
+                    text="Google प्रासंगिक विज्ञापन दिखाने के लिए DoubleClick DART Cookie का उपयोग करता है। आप कभी भी Google Ads Settings पर जाकर ऑप्ट-आउट कर सकते हैं:"
+                    english="Google uses the DoubleClick DART Cookie to serve relevant ads. You may opt out anytime via Google Ads Settings:"
+                  />{' '}
                   <a
                     href="https://adssettings.google.com"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-extrabold text-[#991B1B] underline"
                   >
-                    Google Ads Settings (adssettings.google.com)
+                    adssettings.google.com
                   </a>
                   .
                 </p>
@@ -367,7 +387,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
           <div className="flex items-center gap-3">
             <FileText className="w-7 h-7 text-[#d94f70] shrink-0" />
             <h1 className="font-rozha text-[28px] sm:text-[34px] font-bold text-[#991B1B]">
-              {isHindiMode ? 'Terms & Conditions (नियम व शर्तें)' : 'Terms & Conditions'}
+              {ui.navTerms}
             </h1>
           </div>
 
@@ -445,32 +465,46 @@ export const LegalPage: React.FC<LegalPageProps> = ({
             <div className="space-y-5 text-[17px] leading-[1.85] text-slate-800">
               <section className="space-y-1.5">
                 <h2 className="text-[20px] font-extrabold text-slate-900">
-                  1. Personal Sharing Allowed
+                  <TranslatedText
+                    text="1. व्यक्तिगत शेयरिंग की अनुमति"
+                    english="1. Personal Sharing Allowed"
+                  />
                 </h2>
                 <p>
-                  You are free to copy and share Shayari from ZQ FEELINGS with friends and family on
-                  WhatsApp, Facebook, Instagram Status, and personal messages.
+                  <TranslatedText
+                    text="आप ZQ FEELINGS पर उपलब्ध शायरियों को अपने दोस्तों व परिवार के साथ WhatsApp, Facebook, Instagram Status और शुभकामना संदेशों में निःशुल्क कॉपी व शेयर कर सकते हैं।"
+                    english="You are free to copy and share Shayari from ZQ FEELINGS with friends and family on WhatsApp, Facebook, Instagram Status, and personal messages."
+                  />
                 </p>
               </section>
 
               <section className="space-y-1.5">
                 <h2 className="text-[20px] font-extrabold text-slate-900">
-                  2. Prohibition of Bulk Scraping
+                  <TranslatedText
+                    text="2. बल्क कॉपी और स्क्रैपिंग निषेध"
+                    english="2. Prohibition of Bulk Scraping"
+                  />
                 </h2>
                 <p>
-                  Automated scraping or bulk copying of the database to republish on commercial apps
-                  or websites without permission is prohibited.
+                  <TranslatedText
+                    text="वेबसाइट के संपूर्ण डेटाबेस को बॉट्स या स्क्रैपिंग द्वारा कॉपी करके किसी अन्य व्यावसायिक वेबसाइट या ऐप पर बिना अनुमति पुनः प्रकाशित करना वर्जित है।"
+                    english="Automated scraping or bulk copying of the database to republish on commercial apps or websites without permission is prohibited."
+                  />
                 </p>
               </section>
 
               <section className="space-y-1.5">
                 <h2 className="text-[20px] font-extrabold text-slate-900">
-                  3. User Submissions, Auto-Filter &amp; 3-Report Auto-Delete
+                  <TranslatedText
+                    text="3. पाठकों की रचनाएँ, ऑटो-फ़िल्टर और 3-रिपोर्ट ऑटो-डिलीट"
+                    english="3. User Submissions, Auto-Filter & 3-Report Auto-Delete"
+                  />
                 </h2>
                 <p>
-                  Submissions require confirming an Original Content Declaration. Logos, links,
-                  profanity, or heavily duplicated text are blocked automatically, and any guest post
-                  receiving <strong>3 Reports</strong> is automatically removed.
+                  <TranslatedText
+                    text="रचना पोस्ट करते समय मूल सामग्री घोषणा स्वीकार करना अनिवार्य है। लिंक, गाली या कॉपी कंटेंट अपने आप ब्लॉक हो जाता है, और 3 रिपोर्ट आने पर पोस्ट तुरंत हट जाती है।"
+                    english="Submissions require confirming an Original Content Declaration. Logos, links, profanity, or heavily duplicated text are blocked automatically, and any guest post receiving 3 Reports is automatically removed."
+                  />
                 </p>
               </section>
             </div>
@@ -484,9 +518,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
           <div className="flex items-center gap-3">
             <Scale className="w-7 h-7 text-[#d94f70] shrink-0" />
             <h1 className="font-rozha text-[28px] sm:text-[34px] font-bold text-[#991B1B]">
-              {isHindiMode
-                ? 'Disclaimer, UGC Safe Harbor & DMCA Policy (अस्वीकरण)'
-                : 'Disclaimer, UGC Safe Harbor & DMCA Policy'}
+              {ui.navDisclaimer}
             </h1>
           </div>
 
@@ -550,15 +582,16 @@ export const LegalPage: React.FC<LegalPageProps> = ({
           ) : (
             <div className="space-y-5 text-[17px] leading-[1.85] text-slate-800">
               <p>
-                <strong>100% Original Content Commitment:</strong> All curated Shayari across main
-                categories on ZQ FEELINGS - Dil Ki Awaaz is originally crafted. All fonts used are
-                open-licensed (Google Fonts / Unicode).
+                <TranslatedText
+                  text="100% मौलिक सामग्री प्रतिबद्धता: ZQ FEELINGS - Dil Ki Awaaz पर प्रकाशित सभी मुख्य श्रेणियों की शायरियाँ मौलिक रूप से तैयार की गई हैं। वेबसाइट पर प्रयुक्त सभी फ़ॉन्ट्स ओपन लाइसेंस (Google Fonts / Unicode) के अंतर्गत मुक्त हैं।"
+                  english="100% Original Content Commitment: All curated Shayari across main categories on ZQ FEELINGS - Dil Ki Awaaz is originally crafted. All fonts used are open-licensed (Google Fonts / Unicode)."
+                />
               </p>
               <p>
-                <strong>Guest User Content &amp; DMCA Takedown:</strong> Posts in “ZQ Moments” and
-                “Write Your Shayari” are submitted by guests under an originality declaration. If any
-                content infringes copyright, click <strong>Report</strong> (auto-deleted at 3 reports)
-                or email us at{' '}
+                <TranslatedText
+                  text="अतिथि सामग्री और DMCA नीति: पाठकों द्वारा साझा की गई पोस्ट मौलिकता घोषणा के साथ प्रकाशित होती हैं। यदि किसी सामग्री पर कॉपीराइट आपत्ति हो, तो Report बटन से सूचित करें (3 रिपोर्ट पर ऑटो-डिलीट) या ईमेल करें:"
+                  english="Guest User Content & DMCA Takedown: Posts in ZQ Moments and Write Your Shayari are submitted by guests under an originality declaration. If any content infringes copyright, click Report (auto-deleted at 3 reports) or email us at:"
+                />{' '}
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="font-extrabold text-[#991B1B] underline"
@@ -568,8 +601,10 @@ export const LegalPage: React.FC<LegalPageProps> = ({
                 .
               </p>
               <p>
-                We deeply respect all faiths, cultures, and family traditions. Reach out anytime by
-                email and we will review within 24–48 hours.
+                <TranslatedText
+                  text="हम सभी धर्मों, संस्कृतियों और पारिवारिक परंपराओं का सम्मान करते हैं। किसी भी सुझाव या प्रश्न के लिए ईमेल करें—हम 24–48 घंटों में समीक्षा करेंगे।"
+                  english="We deeply respect all faiths, cultures, and family traditions. Reach out anytime by email and we will review within 24–48 hours."
+                />
               </p>
             </div>
           )}
@@ -582,16 +617,21 @@ export const LegalPage: React.FC<LegalPageProps> = ({
           <div className="flex items-center gap-3">
             <Mail className="w-7 h-7 text-[#d94f70] shrink-0" />
             <h1 className="font-rozha text-[28px] sm:text-[34px] font-bold text-[#991B1B]">
-              {isHindiMode ? 'Contact Us (संपर्क करें)' : 'Contact Us'}
+              {ui.navContact}
             </h1>
           </div>
 
           <p className="text-[17px] leading-[1.85] text-slate-800">
-            {isHindiMode
-              ? 'किसी भी सुझाव, फीडबैक, सहयोग (Collaboration) या सहायता के लिए आप सीधे हमारे आधिकारिक ईमेल पते पर संपर्क कर सकते हैं:'
-              : isHinglishMode
-              ? 'Kisi bhi sujhav, feedback, collaboration ya madad ke liye aap seedhe hamare official email address par contact kar sakte hain:'
-              : 'For any suggestions, feedback, collaborations, or support, feel free to reach out to our official email address:'}
+            {isHindiMode ? (
+              'किसी भी सुझाव, फीडबैक, सहयोग (Collaboration) या सहायता के लिए आप सीधे हमारे आधिकारिक ईमेल पते पर संपर्क कर सकते हैं:'
+            ) : isHinglishMode ? (
+              'Kisi bhi sujhav, feedback, collaboration ya madad ke liye aap seedhe hamare official email address par contact kar sakte hain:'
+            ) : (
+              <TranslatedText
+                text="किसी भी सुझाव, फीडबैक, सहयोग या सहायता के लिए हमारे आधिकारिक ईमेल पर संपर्क करें:"
+                english="For any suggestions, feedback, collaborations, or support, feel free to reach out to our official email address:"
+              />
+            )}
           </p>
 
           <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-white border-2 border-[#ffd6df] p-5">
@@ -611,21 +651,23 @@ export const LegalPage: React.FC<LegalPageProps> = ({
               {copiedEmail ? (
                 <>
                   <Check className="w-4 h-4" />
-                  <span>Email Copied!</span>
+                  <span>{ui.copiedBtn}</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-4 h-4" />
-                  <span>Copy Email</span>
+                  <span>{ui.copyBtn}</span>
                 </>
               )}
             </button>
           </div>
 
           <p className="text-[15px] text-slate-600 font-medium">
-            {isHindiMode
-              ? 'अतिरिक्त संपादकीय संपर्क (Editorial Support):'
-              : 'Editorial Support:'}{' '}
+            <TranslatedText
+              text="संपादकीय सहायता:"
+              english="Editorial Support:"
+              defaultDisplay="Editorial Support:"
+            />{' '}
             <a
               href={`mailto:${SECONDARY_CONTACT_EMAIL}`}
               className="font-bold text-[#991B1B] hover:text-[#d94f70]"
@@ -636,7 +678,14 @@ export const LegalPage: React.FC<LegalPageProps> = ({
 
           <div className="pt-2 flex items-center gap-2 text-[15px] font-bold text-[#d94f70]">
             <Heart className="w-4 h-4 fill-[#d94f70]" />
-            <span>ZQ FEELINGS - Dil Ki Awaaz Support &amp; DMCA Team</span>
+            <span>
+              ZQ FEELINGS —{' '}
+              <TranslatedText
+                text="सहायता एवं DMCA टीम"
+                english="Support & DMCA Team"
+                defaultDisplay="Support & DMCA Team"
+              />
+            </span>
           </div>
         </article>
       )}

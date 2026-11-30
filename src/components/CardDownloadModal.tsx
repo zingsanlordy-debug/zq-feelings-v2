@@ -18,11 +18,12 @@ export const CardDownloadModal: React.FC<CardDownloadModalProps> = ({
   selectedFont,
   onClose
 }) => {
-  const { globalLanguage, ui } = useGlobalLanguage();
+  const { globalLanguage, ui, isRtl } = useGlobalLanguage();
   const [copied, setCopied] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
   const isHinglishMode = globalLanguage === 'default' || globalLanguage === 'hinglish';
   const translatedTitle = useTranslatedText(shayari?.title || '');
+  const cardPreviewHeading = useTranslatedText('शायरी कार्ड प्रीव्यू', 'Shayari Card Preview');
 
   if (!shayari) return null;
 
@@ -33,10 +34,11 @@ export const CardDownloadModal: React.FC<CardDownloadModalProps> = ({
   const categoryTheme = getCategoryGradientTheme(shayari.category, shayari.categoryType);
 
   const displayLines = shayari.lines.map((l) => transformShayariLine(l, selectedFont));
+  const resolvedTitle = translatedTitle || shayari.title;
 
   const handleCopyText = () => {
     const textToCopy = formatShayariCopyText({
-      title: shayari.title,
+      title: resolvedTitle,
       lines: displayLines,
       category: String(shayari.category || ''),
       tags: shayari.tags
@@ -47,12 +49,15 @@ export const CardDownloadModal: React.FC<CardDownloadModalProps> = ({
   };
 
   const whatsappShareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(
-    `🌸 *${shayari.title}* 🌸\n\n${displayLines.map((l) => `"${l}"`).join('\n')}\n\n💖 *ZQ FEELINGS - Dil Ki Awaaz*\n👉 ${window.location.origin}`
+    `🌸 *${resolvedTitle}* 🌸\n\n${displayLines.map((l) => `"${l}"`).join('\n')}\n\n💖 *ZQ FEELINGS - Dil Ki Awaaz*\n👉 ${window.location.origin}`
   )}`;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
-      <div className="relative w-full max-w-lg bg-white border border-[#ffe4e8] rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col max-h-[92vh] overflow-y-auto">
+      <div
+        dir={isRtl ? 'rtl' : 'ltr'}
+        className="relative w-full max-w-lg bg-white border border-[#ffe4e8] rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col max-h-[92vh] overflow-y-auto"
+      >
         {/* Close Button */}
         <button
           onClick={onClose}
@@ -62,11 +67,7 @@ export const CardDownloadModal: React.FC<CardDownloadModalProps> = ({
         </button>
 
         <h3 className="font-rozha text-[26px] font-bold text-[#d94f70] mb-5 text-center leading-snug pr-8">
-          {isHinglishMode
-            ? 'Shayari Card Preview'
-            : globalLanguage === 'english' || globalLanguage === 'english-uk'
-              ? 'Shayari Card Preview'
-              : 'शायरी कार्ड प्रीव्यू (Shayari Card)'}
+          {isHinglishMode ? 'Shayari Card Preview' : cardPreviewHeading}
         </h3>
 
         {/* The Card for visual export */}

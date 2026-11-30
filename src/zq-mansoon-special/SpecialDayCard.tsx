@@ -13,7 +13,6 @@ import {
 } from 'lucide-react';
 import { Shayari, FontStyleId, LanguageType } from '../types/shayari';
 import {
-  FONT_OPTIONS,
   getFontsForLanguage,
   transformShayariLine,
   HINDI_FONTS_30
@@ -69,7 +68,7 @@ export const SpecialDayCard: React.FC<SpecialDayCardProps> = ({
     canDecrease
   } = useFontSize();
 
-  const { globalLanguage, setGlobalLanguage, ui, speechLangCode } = useGlobalLanguage();
+  const { globalLanguage, ui, speechLangCode, isRtl: globalIsRtl } = useGlobalLanguage();
   const isHinglishMode = globalLanguage === 'default' || globalLanguage === 'hinglish';
 
   useEffect(() => {
@@ -123,7 +122,7 @@ export const SpecialDayCard: React.FC<SpecialDayCardProps> = ({
       ? `${window.location.origin}/${item.monthId}-special-shayari`
       : `https://dil-ki-awaaz.vercel.app/${item.monthId}-special-shayari`;
 
-  const sharePayloadText = `🌸 *${translatedDayName} (${item.dayNameEnglish})* 🌸\n📅 ${item.dateLabel}\n\n${displayLines
+  const sharePayloadText = `🌸 *${translatedDayName}* 🌸\n📅 ${item.dateLabel}\n\n${displayLines
     .map((line) => `"${line}"`)
     .join('\n')}\n\n💖 *ZQ FEELINGS - Dil Ki Awaaz*\n${specialPageUrl}`;
 
@@ -197,7 +196,10 @@ export const SpecialDayCard: React.FC<SpecialDayCardProps> = ({
   };
 
   return (
-    <article className="group relative rounded-3xl bg-[#fff8f9] border-2 border-[#ffe4e8] shadow-xs hover:shadow-lg hover:border-[#d94f70]/50 transition-all duration-300 overflow-hidden flex flex-col">
+    <article
+      dir={isRtl || globalIsRtl ? 'rtl' : 'ltr'}
+      className="group relative rounded-3xl bg-[#fff8f9] border-2 border-[#ffe4e8] shadow-xs hover:shadow-lg hover:border-[#d94f70]/50 transition-all duration-300 overflow-hidden flex flex-col"
+    >
       {/* Card Header: Icon, Date/Title, Listen & Favorites Heart */}
       <div className="p-5 sm:p-6 pb-4 space-y-2.5 border-b border-[#ffe4e8] bg-white">
         <div className="flex items-start justify-between gap-2.5 w-full">
@@ -209,11 +211,11 @@ export const SpecialDayCard: React.FC<SpecialDayCardProps> = ({
               <div className="flex flex-wrap items-center gap-1.5 text-[14px] font-bold text-slate-600">
                 <span className="text-[#d94f70] font-extrabold">{item.dateLabel}</span>
                 <span aria-hidden="true">·</span>
-                <span>
-                  {translatedMonthName} ({item.monthNameEnglish})
-                </span>
+                <span>{isHinglishMode ? item.monthNameEnglish : translatedMonthName}</span>
                 <span aria-hidden="true">·</span>
-                <span>{rawLines.length} Lines</span>
+                <span>
+                  {rawLines.length} {ui.linesNoun}
+                </span>
               </div>
             </div>
           </div>
@@ -223,7 +225,7 @@ export const SpecialDayCard: React.FC<SpecialDayCardProps> = ({
             <button
               type="button"
               onClick={handleSpeak}
-              title={isSpeaking ? 'Awaaz band karein' : 'Shayari sunein (Listen)'}
+              title={isSpeaking ? ui.stopListenTooltip : ui.listenTooltip}
               className={`min-h-[46px] min-w-[46px] p-2.5 rounded-2xl text-[18px] font-bold transition-all cursor-pointer border flex items-center justify-center ${
                 isSpeaking
                   ? 'bg-[#d94f70] text-white border-[#d94f70]'
@@ -236,8 +238,8 @@ export const SpecialDayCard: React.FC<SpecialDayCardProps> = ({
             <button
               type="button"
               onClick={() => onToggleFavorite(shayari.id)}
-              title="Pasandida (Favorites) mein save karein"
-              aria-label="Toggle Favorite"
+              title={ui.saveFavTooltip}
+              aria-label={ui.saveFavTooltip}
               className={`min-h-[46px] min-w-[46px] p-2.5 rounded-2xl text-[18px] font-bold transition-all cursor-pointer border flex items-center justify-center ${
                 isFavorite
                   ? 'bg-[#fff0f3] text-[#d94f70] border-[#d94f70]'
@@ -250,25 +252,18 @@ export const SpecialDayCard: React.FC<SpecialDayCardProps> = ({
         </div>
 
         <h3
-          dir={isRtl ? 'rtl' : 'ltr'}
+          dir={isRtl || globalIsRtl ? 'rtl' : 'ltr'}
           className="w-full flex-1 min-w-0 text-[21px] sm:text-[24px] font-bold text-[#d94f70] leading-snug whitespace-normal [word-break:normal] [overflow-wrap:normal]"
         >
-          {translatedDayName}
+          {isHinglishMode ? item.dayNameEnglish : translatedDayName}
         </h3>
-        <p className="text-[14px] text-slate-500 font-semibold whitespace-normal [word-break:normal] [overflow-wrap:normal]">
-          {item.dayNameEnglish}
-        </p>
       </div>
 
       {/* Font Size (- / +) Controls */}
       <div className="px-4 sm:px-5 py-2 bg-[#fff0f3]/65 border-b border-[#ffe4e8] flex items-center justify-end">
         <div
           className="inline-flex items-center gap-1 bg-white px-2 py-1 rounded-xl border border-[#ffe4e8]"
-          title={
-            isHinglishMode
-              ? 'Font Size kam ya zyada karein (- / +)'
-              : 'फ़ॉन्ट साइज़ घटाएं या बढ़ाएं (Font Size - / +)'
-          }
+          title={ui.fontSizeTooltip}
         >
           <button
             type="button"
@@ -351,7 +346,7 @@ export const SpecialDayCard: React.FC<SpecialDayCardProps> = ({
         <div className="flex items-center justify-between mb-2.5">
           <span className="text-[15px] font-bold text-slate-800 flex items-center gap-2">
             <span>
-              {isHinglishMode ? `${availableFonts.length} Stylish Fonts:` : `${availableFonts.length} स्टाइलिश फ़ॉन्ट्स:`}
+              {availableFonts.length} {ui.stylishFontsLabel}:
             </span>
             <span className="text-[#d94f70] font-extrabold">{currentFontOption.name}</span>
           </span>
@@ -438,7 +433,7 @@ export const SpecialDayCard: React.FC<SpecialDayCardProps> = ({
             <svg aria-hidden="true" className="w-5 h-5 fill-white shrink-0" viewBox="0 0 24 24">
               <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
             </svg>
-            <span>Facebook</span>
+            <span>{ui.facebookBtn}</span>
           </a>
         </div>
 
@@ -489,7 +484,7 @@ export const SpecialDayCard: React.FC<SpecialDayCardProps> = ({
               className="min-h-[46px] flex items-center gap-2 px-4 py-2 rounded-xl text-[16px] font-bold text-[#d94f70] bg-[#fff0f3] hover:bg-[#d94f70] hover:text-white border border-[#ffe4e8] hover:border-[#d94f70] cursor-pointer transition-all shadow-2xs"
             >
               <Download className="w-4 h-4 shrink-0" />
-              <span>Download Image</span>
+              <span>{ui.downloadImageBtn}</span>
             </button>
           )}
         </div>

@@ -12,7 +12,7 @@ import {
   FontStyleId,
   FamilyRitualCategory
 } from '../types/shayari';
-import { useGlobalLanguage, useTranslatedText } from '../context/GlobalLanguageContext';
+import { useGlobalLanguage, useTranslatedText, TranslatedText } from '../context/GlobalLanguageContext';
 import { AdsterraCategoryBanner } from './DiwaliAds';
 
 interface FamilyRitualsPageProps {
@@ -103,7 +103,15 @@ export const FamilyRitualsPage: React.FC<FamilyRitualsPageProps> = ({
     [categoryShayaris, currentPage]
   );
 
-  const cardLanguage = globalLanguage === 'english' ? 'english' : 'hindi';
+  const isHinglishMode = globalLanguage === 'default' || globalLanguage === 'hinglish';
+  const cardLanguage =
+    globalLanguage === 'english' || globalLanguage === 'english-uk'
+      ? 'english'
+      : globalLanguage === 'urdu'
+        ? 'urdu'
+        : isHinglishMode
+          ? 'hinglish'
+          : 'hindi';
 
   return (
     <div
@@ -132,7 +140,7 @@ export const FamilyRitualsPage: React.FC<FamilyRitualsPageProps> = ({
           </h1>
         </div>
         <span className="px-3.5 py-1 rounded-full bg-[#fff0f3] text-[#d94f70] font-extrabold text-[14px] sm:text-[15px] border border-[#ffe4e8] tabular-nums">
-          {categoryShayaris.length} Shayari
+          {categoryShayaris.length} {ui.shayariNoun}
         </span>
       </div>
 
@@ -170,7 +178,7 @@ export const FamilyRitualsPage: React.FC<FamilyRitualsPageProps> = ({
       {/* All 4 Sanskar & Family Rituals Switcher */}
       <section className="pt-6 border-t-2 border-[#ffe4e8] space-y-4">
         <h2 className="font-rozha text-[22px] sm:text-[26px] font-bold text-[#d94f70]">
-          👶 All Sanskar &amp; Family Rituals Categories
+          👶 {ui.navFamilyRituals}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {FAMILY_RITUALS_CATEGORIES.map((ritual) => {
@@ -195,7 +203,11 @@ export const FamilyRitualsPage: React.FC<FamilyRitualsPageProps> = ({
                 <span className="flex items-center gap-2 min-w-0">
                   <span className="text-xl shrink-0">{ritual.icon}</span>
                   <span className="text-[14px] font-extrabold whitespace-normal [word-break:normal] [overflow-wrap:normal] leading-tight">
-                    {ritual.englishTitle}
+                    <TranslatedText
+                      text={ritual.name}
+                      english={ritual.englishTitle}
+                      defaultDisplay={ritual.englishTitle}
+                    />
                   </span>
                 </span>
                 <span className="text-[12px] font-bold tabular-nums shrink-0">{ritual.count}</span>

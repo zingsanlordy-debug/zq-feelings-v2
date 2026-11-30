@@ -55,12 +55,11 @@ if (configuredOrigin !== DEFAULT_PRODUCTION_ORIGIN) {
   }
 }
 
-// Pre-render the 135+ core SEO landing pages by default (<0.1s, lightweight dist upload on Vercel/Netlify).
-// Set FULL_STATIC_PRERENDER=true (or run npm run build:static) to pre-render all 4,900+ sitemap URLs.
-const isFullStaticCloudDeploy = Boolean(
+// Pre-render ALL 5,368+ sitemap URLs into static localized HTML files in dist/ so Googlebot always gets HTTP 200.
+// Set FULL_STATIC_PRERENDER=false only if intentionally skipping full sitemap pre-rendering.
+const isFullStaticCloudDeploy =
   process.env.FULL_STATIC_PRERENDER === 'true' ||
-    process.env.FULL_STATIC_PRERENDER === '1'
-);
+  process.env.FULL_STATIC_PRERENDER === '1';
 
 const routesToPrerender = new Set();
 
@@ -131,13 +130,14 @@ for (const lang of SSR_VALENTINE_LANGS) {
   }
 }
 
-// Guarantee all languages x 5 pages of Christmas are pre-rendered into static HTML
+// Guarantee all languages x 5 pages of Christmas & New Year are pre-rendered into static HTML
 for (const lang of SSR_VALENTINE_LANGS) {
   for (let pg = 1; pg <= 5; pg++) {
     const iso = lang.isoPrefix || 'hi';
-    const basePath = `/${iso}/christmas-shayari`;
-    const fullPath = pg === 1 ? basePath : `${basePath}/page/${pg}`;
-    routesToPrerender.add(fullPath);
+    const xmasBase = `/${iso}/christmas-shayari`;
+    routesToPrerender.add(pg === 1 ? xmasBase : `${xmasBase}/page/${pg}`);
+    const nyBase = `/${iso}/new-year-shayari`;
+    routesToPrerender.add(pg === 1 ? nyBase : `${nyBase}/page/${pg}`);
   }
 }
 
