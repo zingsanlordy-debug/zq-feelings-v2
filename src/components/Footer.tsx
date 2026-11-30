@@ -11,7 +11,8 @@ import {
   buildFeelingsCleanPath,
   buildHoliday35CleanPath
 } from '../data/static35/static35Meta';
-import { buildValentineCleanPath } from '../data/valentineWeekMeta';
+import { buildValentineCleanPath, ValentineLangCode } from '../data/valentineWeekMeta';
+import { FOOTER_36_COPY } from '../data/footer36Translations';
 
 interface FooterProps {
   onNavigateHome: () => void;
@@ -42,22 +43,15 @@ export const Footer: React.FC<FooterProps> = ({
 }) => {
   const { globalLanguage, ui, isRtl } = useGlobalLanguage();
   const isHinglishMode = globalLanguage === 'default' || globalLanguage === 'hinglish';
-  const activeStaticCode =
+  const activeStaticCode = (
     globalLanguage !== 'default'
       ? STATIC35_CODE_BY_GLOBAL_ID[globalLanguage] || 'hi'
-      : 'hi';
-  const aboutDesc = useTranslatedText(
-    'ZQ FEELINGS - दिल की आवाज़ 11,340+ हिंदी शायरी, स्टेटस, त्यौहार विशेस, फीलिंग्स शायरी और 12 महीनों के खास दिनों का 204+ Categories और 77 Languages वाला सबसे बड़ा मंच है, जहाँ Copy & Share बटन, 240+ Stylish Fonts और अपनी शायरी (Apna Moment) लिखने की सुविधा मिलती है।',
-    'ZQ FEELINGS - Dil Ki Awaaz is the largest clean home with 11,340+ Shayaris, Status, Festival Wishes, 204+ Categories, 77 Languages, Copy & Share buttons, 240+ Stylish Fonts, and Apna Moment writing feature.'
-  );
-  const contactHint = useTranslatedText(
-    'सुझाव, सहयोग या किसी भी प्रश्न के लिए हमसे संपर्क करें:',
-    'Contact us for feedback, collaboration, or any inquiries:'
-  );
-  const privacyHint = useTranslatedText(
-    'आपकी पसंदीदा और लिखी गई शायरी आपके डिवाइस के ब्राउज़र में सुरक्षित रहती है।',
-    'Your favorite and written shayaris remain safely saved in your browser.'
-  );
+      : 'hi'
+  ) as ValentineLangCode;
+  const staticFooter = FOOTER_36_COPY[activeStaticCode] || FOOTER_36_COPY.hi;
+  const aboutDesc = staticFooter.aboutDesc;
+  const contactHint = staticFooter.contactHint;
+  const privacyHint = staticFooter.privacyHint;
 
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
@@ -114,7 +108,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <span>- Dil Ki Awaaz</span>
               </a>
               <p className="text-[15px] sm:text-[16px] font-semibold text-[#f472b6]">
-                Best New Shayari 2026 / 2027 - Dil Ki Awaaz
+                {staticFooter.tagline}
               </p>
               <h2 className="text-[26px] font-bold text-white leading-snug">
                 {ui.footerAboutHeading}
@@ -213,21 +207,21 @@ export const Footer: React.FC<FooterProps> = ({
                   onClick={(e) => handleNavClick(e, () => onNavigateFeelings('love'))}
                   className="text-slate-300 hover:text-[#f472b6] transition-colors cursor-pointer font-medium"
                 >
-                  <TranslatedText text="लव शायरी" english="Love Shayari" defaultDisplay="Love Shayari" />
+                  {staticFooter.loveLink}
                 </a>
                 <a
                   href={buildFeelingsCleanPath('sad', activeStaticCode, 1, false)}
                   onClick={(e) => handleNavClick(e, () => onNavigateFeelings('sad'))}
                   className="text-slate-300 hover:text-[#f472b6] transition-colors cursor-pointer font-medium"
                 >
-                  <TranslatedText text="सैड शायरी" english="Sad Shayari" defaultDisplay="Sad Shayari" />
+                  {staticFooter.sadLink}
                 </a>
                 <a
                   href={buildHoliday35CleanPath('diwali', activeStaticCode, 1)}
                   onClick={(e) => handleNavClick(e, () => onNavigateFestival('diwali'))}
                   className="text-slate-300 hover:text-[#f472b6] transition-colors cursor-pointer font-medium"
                 >
-                  <TranslatedText text="दिवाली शायरी" english="Diwali Shayari" defaultDisplay="Diwali Shayari" />
+                  {staticFooter.diwaliLink}
                 </a>
                 {onNavigateFavorites && (
                   <a
@@ -450,70 +444,38 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="mt-5 space-y-5 text-[18px] leading-[1.8] text-slate-300">
               <section className="space-y-1.5">
                 <h3 className="text-[22px] font-bold text-white">
-                  <TranslatedText text="1. परिचय" english="1. Overview" defaultDisplay="1. Overview" />
+                  {staticFooter.privacyTitle1}
                 </h3>
                 <p>
                   <span className="zq-feelings-logo text-white">ZQ FEELINGS</span> -{' '}
-                  <TranslatedText
-                    text="आपकी गोपनीयता का सम्मान करता है। आप बिना अकाउंट बनाए सभी शायरी, स्टेटस और शुभकामनाएँ पढ़, कॉपी और शेयर कर सकते हैं।"
-                    english="values your privacy. You can browse, read, copy, translate, and share Shayari, Status, Festival Wishes, Feelings Shayari, and 12 Months Special Days poetry without creating an account or submitting personal credentials."
-                    defaultDisplay="Dil Ki Awaaz values your privacy. You can browse, read, copy, translate, and share Shayari, Status, Festival Wishes, Feelings Shayari, and 12 Months Special Days poetry without creating an account."
-                  />
+                  {staticFooter.privacyBody1}
                 </p>
               </section>
 
               <section className="space-y-1.5">
                 <h3 className="text-[22px] font-bold text-white">
-                  <TranslatedText
-                    text="2. लोकल स्टोरेज और सेव की गई शायरी"
-                    english="2. Local Storage & Saved Shayari"
-                    defaultDisplay="2. Local Storage & Saved Shayari"
-                  />
+                  {staticFooter.privacyTitle2}
                 </h3>
                 <p>
-                  <TranslatedText
-                    text="जब आप कोई शायरी पसंद करते हैं या अपनी शायरी लिखते हैं, तो वह आपके ब्राउज़र के लोकल स्टोरेज में सुरक्षित रहती है और आप इसे कभी भी हटा सकते हैं।"
-                    english="When you like a shayari or write your own poetry, your entries are stored locally in your browser's Local Storage so they remain available in your favorites list. You can remove saved items anytime directly from the website."
-                    defaultDisplay={
-                      isHinglishMode
-                        ? "Jab aap koi shayari pasand karte hain ya apni shayari likhte hain, to woh aapke browser ke Local Storage me surakshit rehti hai aur aap use kabhi bhi hata sakte hain."
-                        : "When you like a shayari or write your own poetry, your entries are stored locally in your browser's Local Storage."
-                    }
-                  />
+                  {staticFooter.privacyBody2}
                 </p>
               </section>
 
               <section className="space-y-1.5">
                 <h3 className="text-[22px] font-bold text-white">
-                  <TranslatedText
-                    text="3. सुरक्षित सामग्री"
-                    english="3. Content Safety"
-                    defaultDisplay="3. Content Safety"
-                  />
+                  {staticFooter.privacyTitle3}
                 </h3>
                 <p>
-                  <TranslatedText
-                    text="सम्मानजनक अनुभव बनाए रखने के लिए, उपयोगकर्ता द्वारा लिखी गई सामग्री स्वचालित भाषा और स्पैम फ़िल्टर से होकर गुजरती है।"
-                    english="To maintain a respectful community experience, user-written entries pass through an automated language and link filter that prevents abusive words and spam URLs."
-                    defaultDisplay="To maintain a respectful community experience, user-written entries pass through an automated language and link filter that prevents abusive words and spam URLs."
-                  />
+                  {staticFooter.privacyBody3}
                 </p>
               </section>
 
               <section className="space-y-1.5">
                 <h3 className="text-[22px] font-bold text-white">
-                  <TranslatedText
-                    text="4. कुकीज़ और तृतीय-पक्ष सेवाएँ"
-                    english="4. Cookies, Google AdSense & Third-Party Sharing"
-                    defaultDisplay="4. Cookies, Google AdSense & Third-Party Sharing"
-                  />
+                  {staticFooter.privacyTitle4}
                 </h3>
                 <p>
-                  <TranslatedText
-                    text="हम आपकी व्यक्तिगत जानकारी नहीं बेचते हैं। Google AdSense जैसी तृतीय-पक्ष सेवाएँ प्रासंगिक विज्ञापन दिखाने के लिए कुकीज़ का उपयोग कर सकती हैं।"
-                    english="We do not sell or trade personal information. Third-party vendors, including Google AdSense, may use cookies to serve relevant ads based on visits to this and other websites."
-                    defaultDisplay="We do not sell or trade personal information. Third-party vendors, including Google AdSense, may use cookies to serve relevant ads."
-                  />{' '}
+                  {staticFooter.privacyBody4}{' '}
                   <a
                     href="https://adssettings.google.com"
                     target="_blank"
@@ -547,7 +509,7 @@ export const Footer: React.FC<FooterProps> = ({
                 onClick={() => setPrivacyOpen(false)}
                 className="px-6 py-2.5 rounded-xl bg-[#d94f70] hover:bg-[#c23d5e] text-white text-[18px] font-bold transition-colors cursor-pointer"
               >
-                <TranslatedText text="बंद करें" english="Close" defaultDisplay="Close" />
+                {staticFooter.closeBtn}
               </button>
             </div>
           </div>

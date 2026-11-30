@@ -130,10 +130,14 @@ for (const lang of SSR_VALENTINE_LANGS) {
   }
 }
 
-// Guarantee all languages x 5 pages of Christmas & New Year are pre-rendered into static HTML
+// Guarantee all 36 languages x 10 pages of Christmas & New Year + 36-lang hubs are pre-rendered into static HTML
 for (const lang of SSR_VALENTINE_LANGS) {
-  for (let pg = 1; pg <= 5; pg++) {
-    const iso = lang.isoPrefix || 'hi';
+  const iso = lang.isoPrefix || 'hi';
+  const feelHubBase = lang.code === 'hi' ? '/feelings-shayari' : `/feelings-shayari/${lang.slug}`;
+  routesToPrerender.add(feelHubBase);
+  const valHubBase = lang.code === 'hi' ? '/valentine-week' : `/valentine-week/${lang.slug}`;
+  routesToPrerender.add(valHubBase);
+  for (let pg = 1; pg <= 10; pg++) {
     const xmasBase = `/${iso}/christmas-shayari`;
     routesToPrerender.add(pg === 1 ? xmasBase : `${xmasBase}/page/${pg}`);
     const nyBase = `/${iso}/new-year-shayari`;

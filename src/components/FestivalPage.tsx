@@ -28,6 +28,7 @@ import {
 import { DIWALI_35_FAQS, DIWALI_35_SEO } from '../data/static35/diwali35Data';
 import { CHRISTMAS_35_FAQS, CHRISTMAS_35_SEO } from '../data/static35/christmas35Data';
 import { NEW_YEAR_35_FAQS, NEW_YEAR_35_SEO, hasNewYear35Lang } from '../data/static35/newYear35Data';
+import { FESTIVAL_GRID_36_LABELS } from '../data/footer36Translations';
 import { DiwaliOfferBox } from './DiwaliOfferBox';
 import { AdsterraCategoryBanner } from './DiwaliAds';
 
@@ -450,6 +451,7 @@ export const FestivalPage: React.FC<FestivalPageProps> = ({
           {isStatic35Holiday && holidayMeta && (
             <Static35BottomLanguageBar
               sectionLabel={`${holidayMeta.name} Shayari (${holidayMeta.dateLabel})`}
+              preTranslatedSectionLabel={activeCategory === 'diwali' ? undefined : staticHolidayHeading}
               activeLang={activeLang}
               isLoadingLang={isLoadingLang}
               buildHref={(lang) => buildHoliday35CleanPath(activeCategory, lang)}
@@ -503,6 +505,8 @@ export const FestivalPage: React.FC<FestivalPageProps> = ({
                 <span className="text-[13px] sm:text-[14px] font-extrabold whitespace-normal [word-break:normal] [overflow-wrap:normal] leading-tight">
                   {isHinglishMode ? (
                     fest.name
+                  ) : isStatic35Holiday && activeCategory !== 'diwali' ? (
+                    FESTIVAL_GRID_36_LABELS[activeLang]?.[fest.id] || fest.name
                   ) : (
                     <TranslatedText
                       text={fest.hindiName}

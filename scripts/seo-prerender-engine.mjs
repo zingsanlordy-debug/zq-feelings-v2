@@ -190,7 +190,14 @@ const SSR_HOLIDAY_35 = {
   diwali: { id: 'diwali', name: 'Diwali', shortName: 'Diwali', hindiName: 'दीपावली', dateLabel: '8 November', count: 125 }
 };
 
-import { SSR_DIWALI_35_SEO, SSR_CHRISTMAS_35_SEO, SSR_NEW_YEAR_35_SEO } from './holiday35SeoData.mjs';
+import {
+  SSR_DIWALI_35_SEO,
+  SSR_CHRISTMAS_35_SEO,
+  SSR_CHRISTMAS_35_FAQS,
+  SSR_NEW_YEAR_35_SEO,
+  SSR_NEW_YEAR_35_FAQS
+} from './holiday35SeoData.mjs';
+import { SSR_VALENTINE_36_SEO } from './valentine36SeoData.mjs';
 
 function getSsrDiwali35Seo(code) {
   return SSR_DIWALI_35_SEO[code] || SSR_DIWALI_35_SEO['en-US'] || SSR_DIWALI_35_SEO['hi'];
@@ -200,10 +207,20 @@ function getSsrChristmas35Seo(code) {
   return SSR_CHRISTMAS_35_SEO[code] || SSR_CHRISTMAS_35_SEO['en-US'] || SSR_CHRISTMAS_35_SEO['hi'];
 }
 
+function getSsrChristmas35Faqs(code) {
+  const list = SSR_CHRISTMAS_35_FAQS[code] || SSR_CHRISTMAS_35_FAQS['en-US'] || SSR_CHRISTMAS_35_FAQS['hi'];
+  return Array.isArray(list) ? list.map((f) => ({ question: f.question, answer: f.answer })) : undefined;
+}
+
 function getSsrNewYear35Seo(code) {
   return Object.prototype.hasOwnProperty.call(SSR_NEW_YEAR_35_SEO, code)
     ? SSR_NEW_YEAR_35_SEO[code]
     : null;
+}
+
+function getSsrNewYear35Faqs(code) {
+  const list = SSR_NEW_YEAR_35_FAQS[code] || SSR_NEW_YEAR_35_FAQS['en-US'] || SSR_NEW_YEAR_35_FAQS['hi'];
+  return Array.isArray(list) ? list.map((f) => ({ question: f.question, answer: f.answer })) : undefined;
 }
 
 export const SSR_VALENTINE_DAYS = [
@@ -638,10 +655,12 @@ const SSR_FEELINGS_MERGE_MAP = {
   emotional: 'emotional',
   'sad-love': 'sad-love',
   khwab: 'khwab',
+  'khwab-touching': 'khwab',
   'matlabi-duniya': 'matlabi-duniya',
   funny: 'funny',
   sharabi: 'sharabi',
   maikhana: 'sharabi',
+  'own-se-maafi': 'sorry',
   'self-love': 'self-love',
   selflove: 'self-love',
   sukoon: 'sukoon'
@@ -1109,55 +1128,57 @@ export function resolveServerSeoMeta(rawPathname) {
   }
 
   const buildValentineMeta = (dayMeta, langMeta, pg = activePage) => {
+    const safePg = dayMeta ? Math.min(Math.max(1, pg), 2) : 1;
     const hasCustomLang = !!(langMeta && langMeta.code !== 'hi');
+    const code = langMeta?.code || 'hi';
+    const v36 = SSR_VALENTINE_36_SEO[code] || SSR_VALENTINE_36_SEO['hi'];
 
     if (dayMeta) {
+      const cat = v36.categories[dayMeta.id];
       const basePath = `/valentine-week/${dayMeta.id}-shayari`;
       const langBasePath = hasCustomLang ? `${basePath}/${langMeta.slug}` : basePath;
-      const canonicalPath = buildPaginatedCleanPath(langBasePath, pg);
-      const valentinePageSuffix = pg >= 2 ? `/page/${pg}` : undefined;
+      const canonicalPath = buildPaginatedCleanPath(langBasePath, safePg);
+      const valentinePageSuffix = safePg >= 2 ? `/page/${safePg}` : undefined;
 
-      const valDayBaseTopic = hasCustomLang
-        ? `${dayMeta.shortName} Shayari in ${langMeta.englishName}`
-        : `${dayMeta.shortName} Shayari`;
-      const valDayTopic = pg >= 2 ? `${valDayBaseTopic} - Page ${pg}` : valDayBaseTopic;
+      const title =
+        safePg >= 2
+          ? `${cat.seoTitle.replace(/\s*\|\s*ZQ Feelings.*$/, '')} - Page ${safePg} | ZQ Feelings`
+          : cat.seoTitle;
+      const description =
+        safePg >= 2 ? `${cat.seoDescription} (Page ${safePg})` : cat.seoDescription;
+      const h1 = safePg >= 2 ? `${cat.h1} - Page ${safePg}` : cat.h1;
 
       return {
-        title: formatTopicSeoTitle(valDayTopic, hasCustomLang ? langMeta : undefined),
-        description: formatTopicSeoDescription(valDayTopic, hasCustomLang ? langMeta : undefined),
-        h1: hasCustomLang
-          ? `${dayMeta.shortName} Shayari in ${langMeta.englishName}`
-          : `${dayMeta.shortName} Shayari`,
+        title,
+        description,
+        h1,
         canonicalPath,
         valentineBasePath: basePath,
         valentinePageSuffix,
         langCode: langMeta?.hreflang || 'hi',
         robots: 'index, follow',
+        faqs: cat.faqs,
         breadcrumbs: [
           { name: 'Home', path: '/' },
           { name: 'Valentine Week Special', path: '/valentine-week' },
           { name: `${dayMeta.shortName} Shayari`, path: basePath },
           ...(hasCustomLang ? [{ name: langMeta.englishName, path: langBasePath }] : []),
-          ...(pg >= 2 ? [{ name: `Page ${pg}`, path: canonicalPath }] : [])
+          ...(safePg >= 2 ? [{ name: `Page ${safePg}`, path: canonicalPath }] : [])
         ]
       };
     }
 
     const baseHubPath = '/valentine-week';
     const canonicalHubPath = hasCustomLang ? `${baseHubPath}/${langMeta.slug}` : baseHubPath;
-    const valHubTopic = hasCustomLang
-      ? `Valentine Week Shayari in ${langMeta.englishName}`
-      : 'Valentine Week Shayari';
     return {
-      title: formatTopicSeoTitle(valHubTopic, hasCustomLang ? langMeta : undefined),
-      description: formatTopicSeoDescription(valHubTopic, hasCustomLang ? langMeta : undefined),
-      h1: hasCustomLang
-        ? `Valentine Week Special in ${langMeta.englishName} - 15 Days - 600 Shayari`
-        : 'Valentine Week Special - 7 Feb to 21 Feb - 15 Days - 600 Shayari',
+      title: v36.hub.seoTitle,
+      description: v36.hub.seoDescription,
+      h1: v36.hub.h1,
       canonicalPath: canonicalHubPath,
       valentineBasePath: baseHubPath,
       langCode: langMeta?.hreflang || 'hi',
       robots: 'index, follow',
+      faqs: v36.hub.faqs,
       breadcrumbs: [
         { name: 'Home', path: '/' },
         { name: 'Valentine Week Special', path: baseHubPath },
@@ -1182,8 +1203,11 @@ export function resolveServerSeoMeta(rawPathname) {
   if (cleanSlug.startsWith('valentine-week/')) {
     const segments = cleanSlug.split('/').filter(Boolean);
     if (segments.length >= 2) {
-      const seg1Stripped = segments[1].replace(/-shayari$/, '');
-      const matchedDay = SSR_VALENTINE_DAYS.find((d) => d.id === seg1Stripped);
+      const rawSeg1Stripped = segments[1].replace(/-shayari$/, '');
+      const seg1Stripped = rawSeg1Stripped === 'rey' ? 'rose-day' : rawSeg1Stripped;
+      const matchedDay = SSR_VALENTINE_DAYS.find(
+        (d) => d.id === seg1Stripped || d.id.replace(/-day$/, '') === seg1Stripped
+      );
       if (matchedDay) {
         const parsedLang = segments[2] ? resolveValentineLang(segments[2]) : undefined;
         return buildValentineMeta(matchedDay, parsedLang, activePage);
@@ -1265,16 +1289,17 @@ export function resolveServerSeoMeta(rawPathname) {
     };
   };
 
-  const buildMaafiMeta = (m, langMeta = SSR_VALENTINE_LANGS[0], pg = activePage) => {
+  const buildMaafiMeta = (m, langMeta = SSR_VALENTINE_LANGS[0], _pg = activePage) => {
+    const pg = 1;
     const hasCustomLang = langMeta.code !== 'hi';
     const hindiBase = m.slug;
     const langBasePath = buildSsrFeelingsPath(hindiBase, langMeta, 1);
     const canonicalPath = buildSsrFeelingsPath(hindiBase, langMeta, pg);
-    const pageSuffix = pg >= 2 ? `/page/${pg}` : undefined;
+    const pageSuffix = undefined;
     const maafiBaseTopic = hasCustomLang
       ? `${m.englishTitle} Shayari in ${langMeta.englishName}`
       : `${m.englishTitle} Shayari`;
-    const maafiTopic = pg >= 2 ? `${maafiBaseTopic} - Page ${pg}` : maafiBaseTopic;
+    const maafiTopic = maafiBaseTopic;
 
     return {
       title: formatTopicSeoTitle(maafiTopic, hasCustomLang ? langMeta : undefined),
@@ -1289,13 +1314,13 @@ export function resolveServerSeoMeta(rawPathname) {
         { name: 'Home', path: '/' },
         { name: 'Feelings Shayari', path: '/feelings-shayari' },
         { name: `${m.englishTitle} Shayari`, path: hindiBase },
-        ...(hasCustomLang ? [{ name: langMeta.englishName, path: langBasePath }] : []),
-        ...(pg >= 2 ? [{ name: `Page ${pg}`, path: canonicalPath }] : [])
+        ...(hasCustomLang ? [{ name: langMeta.englishName, path: langBasePath }] : [])
       ]
     };
   };
 
-  const buildFeelingMeta = (f, langMeta = SSR_VALENTINE_LANGS[0], pg = activePage) => {
+  const buildFeelingMeta = (f, langMeta = SSR_VALENTINE_LANGS[0], rawPg = activePage) => {
+    const pg = Math.min(Math.max(1, rawPg), 10);
     const hasCustomLang = langMeta.code !== 'hi';
     const hindiBase = f.slug;
     const langBasePath = buildSsrFeelingsPath(hindiBase, langMeta, 1);
@@ -1348,7 +1373,13 @@ export function resolveServerSeoMeta(rawPathname) {
     };
   };
 
-  const buildHoliday35Meta = (holidayId, langMeta = SSR_VALENTINE_LANGS[0], pg = activePage) => {
+  const buildHoliday35Meta = (holidayId, langMeta = SSR_VALENTINE_LANGS[0], rawPg = activePage) => {
+    const pg =
+      holidayId === 'diwali'
+        ? Math.min(Math.max(1, rawPg), 5)
+        : holidayId === 'christmas' || holidayId === 'new-year'
+          ? Math.min(Math.max(1, rawPg), 10)
+          : Math.max(1, rawPg);
     const holMeta = SSR_HOLIDAY_35[holidayId];
     const hasCustomLang = langMeta.code !== 'hi';
 
@@ -1397,15 +1428,18 @@ export function resolveServerSeoMeta(rawPathname) {
           ? `${cSeo.title.replace(/\s*\|\s*ZQ Feelings.*$/, '')} - Page ${pg} | ZQ Feelings`
           : cSeo.title;
       const description = pg >= 2 ? `${cSeo.description} (Page ${pg})` : cSeo.description;
+      const h1 = pg >= 2 ? `${cSeo.h1} - Page ${pg}` : cSeo.h1;
 
       return {
         title,
         description,
+        h1,
         canonicalPath,
         hreflangPrefixSlug: 'christmas-shayari',
         valentinePageSuffix: pageSuffix,
         langCode: langMeta.hreflang,
         robots: 'index, follow',
+        faqs: getSsrChristmas35Faqs(langMeta.code),
         breadcrumbs: [
           { name: 'Home', path: '/' },
           { name: 'Festival Shayari', path: '/festival-shayari' },
@@ -1440,6 +1474,7 @@ export function resolveServerSeoMeta(rawPathname) {
           valentinePageSuffix: pageSuffix,
           langCode: langMeta.hreflang,
           robots: 'index, follow',
+          faqs: getSsrNewYear35Faqs(langMeta.code),
           breadcrumbs: [
             { name: 'Home', path: '/' },
             { name: 'Festival Shayari', path: '/festival-shayari' },
@@ -1518,9 +1553,7 @@ export function resolveServerSeoMeta(rawPathname) {
 
   if (cleanSlug.startsWith('feelings-shayari/')) {
     const hubLang = resolveValentineLang(cleanSlug.slice('feelings-shayari/'.length));
-    if (hubLang) {
-      return buildFeelingsHubMeta(hubLang, activePage);
-    }
+    return buildFeelingsHubMeta(hubLang || SSR_VALENTINE_LANGS[0], activePage);
   }
 
   if (cleanSlug.includes('/')) {
@@ -1575,6 +1608,27 @@ export function resolveServerSeoMeta(rawPathname) {
         }
         if (pathSegs[0] === 'diwali-shayari' || pathSegs[0] === 'diwali') {
           return buildHoliday35Meta('diwali', maybeSuffixLang, activePage);
+        }
+      }
+      if (
+        pathSegs[0] !== 'feelings' &&
+        pathSegs[0] !== 'religious' &&
+        pathSegs[0] !== 'family-rituals' &&
+        pathSegs[0] !== 'valentine-week' &&
+        pathSegs[0] !== 'maafi'
+      ) {
+        if (pathSegs[1] === 'new-year-shayari' || pathSegs[1] === 'new-year') {
+          return buildHoliday35Meta('new-year', SSR_VALENTINE_LANGS[0], activePage);
+        }
+        if (
+          pathSegs[1] === 'christmas-shayari' ||
+          pathSegs[1] === 'christmas' ||
+          pathSegs[1] === 'christmas-day-shayari'
+        ) {
+          return buildHoliday35Meta('christmas', SSR_VALENTINE_LANGS[0], activePage);
+        }
+        if (pathSegs[1] === 'diwali-shayari' || pathSegs[1] === 'diwali') {
+          return buildHoliday35Meta('diwali', SSR_VALENTINE_LANGS[0], activePage);
         }
       }
     }
@@ -1735,6 +1789,11 @@ export function resolveServerSeoMeta(rawPathname) {
       return resolvedFeel.kind === 'maafi'
         ? buildMaafiMeta(resolvedFeel.meta, parsedLang, activePage)
         : buildFeelingMeta(resolvedFeel.meta, parsedLang, activePage);
+    }
+
+    const langHubCandidate = resolveValentineLang(subPath);
+    if (langHubCandidate && !feelSegs[2]) {
+      return buildFeelingsHubMeta(langHubCandidate, activePage);
     }
   }
 

@@ -32,6 +32,7 @@ import {
 import { DIWALI_35_FAQS, DIWALI_35_SEO } from '../data/static35/diwali35Data';
 import { CHRISTMAS_35_FAQS, CHRISTMAS_35_SEO } from '../data/static35/christmas35Data';
 import { NEW_YEAR_35_FAQS, NEW_YEAR_35_SEO, hasNewYear35Lang } from '../data/static35/newYear35Data';
+import { getValentine36Copy } from '../data/valentineWeek36Seo';
 import { getCategorySeoDetail } from '../data/categories/categorySeoContent';
 
 export interface ParsedSeoRoute {
@@ -352,7 +353,25 @@ export function parseLocationToRoute(pathname: string, hash = ''): ParsedSeoRout
       paginatedRoutes.has(base.route) &&
       !(base.route === 'valentine-week' && !base.valentineFocusCat)
     ) {
-      return { ...base, page: extractedPage };
+      let safePage = extractedPage;
+      if (base.route === 'valentine-week' && base.valentineFocusCat) {
+        safePage = Math.min(safePage, 2);
+      } else if (base.route === 'feelings' && base.feelingsCat) {
+        if (MAAFI_SUBCATEGORIES_META.some((m) => m.id === base.feelingsCat)) {
+          return base;
+        }
+        if (base.feelingsCat !== 'all') {
+          safePage = Math.min(safePage, 10);
+        }
+      } else if (base.route === 'festival') {
+        if (base.festivalCat === 'diwali') safePage = Math.min(safePage, 5);
+        else if (base.festivalCat === 'christmas' || base.festivalCat === 'new-year') {
+          safePage = Math.min(safePage, 10);
+        }
+      }
+      if (safePage >= 2) {
+        return { ...base, page: safePage };
+      }
     }
     return base;
   };
@@ -453,8 +472,11 @@ export function parseLocationToRoute(pathname: string, hash = ''): ParsedSeoRout
   if (cleanSlug.startsWith('valentine-week/')) {
     const segments = cleanSlug.split('/').filter(Boolean); // ['valentine-week', seg1, seg2?]
     if (segments.length >= 2) {
-      const seg1Stripped = segments[1].replace(/-shayari$/, '');
-      const matchedValDay = VALENTINE_CATEGORIES.find((c) => c.id === seg1Stripped);
+      const rawSeg1Stripped = segments[1].replace(/-shayari$/, '');
+      const seg1Stripped = rawSeg1Stripped === 'rey' ? 'rose-day' : rawSeg1Stripped;
+      const matchedValDay = VALENTINE_CATEGORIES.find(
+        (c) => c.id === seg1Stripped || c.id.replace(/-day$/, '') === seg1Stripped
+      );
       if (matchedValDay) {
         const parsedLang = segments[2] ? normalizeValentineLangParam(segments[2]) : null;
         return withPage({
@@ -471,6 +493,7 @@ export function parseLocationToRoute(pathname: string, hash = ''): ParsedSeoRout
         };
       }
     }
+    return { route: 'valentine-week' };
   }
 
   for (const vCat of VALENTINE_CATEGORIES) {
@@ -495,9 +518,11 @@ export function parseLocationToRoute(pathname: string, hash = ''): ParsedSeoRout
   if (cleanSlug.startsWith('feelings-shayari/')) {
     const langSeg = cleanSlug.slice('feelings-shayari/'.length).replace(/\/+$/, '');
     const parsedHubLang = parseStatic35LangToken(langSeg);
-    if (parsedHubLang) {
-      return withPage({ route: 'feelings', feelingsCat: 'all', staticLang: parsedHubLang });
-    }
+    return withPage({
+      route: 'feelings',
+      feelingsCat: 'all',
+      staticLang: parsedHubLang || 'hi'
+    });
   }
 
   // Helper to resolve any Feelings / Maafi category token
@@ -620,6 +645,27 @@ export function parseLocationToRoute(pathname: string, hash = ''): ParsedSeoRout
           });
         }
       }
+      if (
+        pathSegs[0] !== 'feelings' &&
+        pathSegs[0] !== 'religious' &&
+        pathSegs[0] !== 'family-rituals' &&
+        pathSegs[0] !== 'valentine-week' &&
+        pathSegs[0] !== 'maafi'
+      ) {
+        if (pathSegs[1] === 'new-year-shayari' || pathSegs[1] === 'new-year') {
+          return withPage({ route: 'festival', festivalCat: 'new-year', staticLang: 'hi' });
+        }
+        if (
+          pathSegs[1] === 'christmas-shayari' ||
+          pathSegs[1] === 'christmas' ||
+          pathSegs[1] === 'christmas-day-shayari'
+        ) {
+          return withPage({ route: 'festival', festivalCat: 'christmas', staticLang: 'hi' });
+        }
+        if (pathSegs[1] === 'diwali-shayari' || pathSegs[1] === 'diwali') {
+          return withPage({ route: 'festival', festivalCat: 'diwali', staticLang: 'hi' });
+        }
+      }
     }
   }
 
@@ -728,6 +774,15 @@ export function parseLocationToRoute(pathname: string, hash = ''): ParsedSeoRout
         route: 'feelings',
         feelingsCat: resolvedFeelCat,
         staticLang: parsedLang || 'hi'
+      });
+    }
+
+    const langHubCandidate = parseStatic35LangToken(subPath);
+    if (langHubCandidate && !feelSegs[2]) {
+      return withPage({
+        route: 'feelings',
+        feelingsCat: 'all',
+        staticLang: langHubCandidate
       });
     }
   }
@@ -1006,9 +1061,9 @@ export function getSeoMetadataForState(params: {
           valentinePageSuffix: pageSuffix,
           langCode: langMeta.hreflang,
           h1,
-          section: '125 Christmas Wishes, Shayari & Messages 2027',
+          section: '200 Christmas Wishes, Shayari & Messages 2027',
           keywords: [
-            '125 Best Christmas Wishes 2027',
+            '200 Best Christmas Wishes 2027',
             'Merry Christmas Shayari',
             'Santa Claus Quotes',
             'Christmas Family Wishes',
@@ -1348,22 +1403,25 @@ export function getSeoMetadataForState(params: {
     const activeValCat = valentineCat
       ? VALENTINE_CATEGORIES.find((c) => c.id === valentineCat)
       : undefined;
-    const langMeta = valentineLang ? VALENTINE_LANGUAGE_MAP.get(valentineLang) : undefined;
+    const langCode = (valentineLang || 'hi') as ValentineLangCode;
+    const langMeta = VALENTINE_LANGUAGE_MAP.get(langCode);
     const hasCustomLang = !!(langMeta && langMeta.code !== 'hi');
+    const v36 = getValentine36Copy(langCode);
 
     if (activeValCat) {
+      const vCat = v36.categories[activeValCat.id];
       const basePath = `/valentine-week/${activeValCat.id}-shayari`;
       const langBasePath = hasCustomLang ? `${basePath}/${langMeta!.slug}` : basePath;
       const canonicalPath = buildPaginatedCleanPath(langBasePath, activePage);
       const valentinePageSuffix = activePage >= 2 ? `/page/${activePage}` : undefined;
 
-      const valDayBaseTopic = hasCustomLang
-        ? `${activeValCat.shortName} Shayari in ${langMeta!.englishName}`
-        : `${activeValCat.shortName} Shayari`;
-      const valDayTopic =
-        activePage >= 2 ? `${valDayBaseTopic} - Page ${activePage}` : valDayBaseTopic;
-      const titleText = formatTopicSeoTitle(valDayTopic, hasCustomLang ? langMeta : undefined);
-      const descriptionText = formatTopicSeoDescription(valDayTopic, hasCustomLang ? langMeta : undefined);
+      const titleText =
+        activePage >= 2
+          ? `${vCat.seoTitle.replace(/\s*\|\s*ZQ Feelings.*$/, '')} - Page ${activePage} | ZQ Feelings`
+          : vCat.seoTitle;
+      const descriptionText =
+        activePage >= 2 ? `${vCat.seoDescription} (Page ${activePage})` : vCat.seoDescription;
+      const h1Text = activePage >= 2 ? `${vCat.h1} - Page ${activePage}` : vCat.h1;
 
       return {
         title: titleText,
@@ -1372,10 +1430,8 @@ export function getSeoMetadataForState(params: {
         valentineBasePath: basePath,
         valentinePageSuffix,
         langCode: langMeta?.hreflang || 'hi',
-        h1: hasCustomLang
-          ? `${activeValCat.shortName} Shayari in ${langMeta!.englishName}`
-          : `${activeValCat.shortName} Shayari`,
-        section: `${activeValCat.shortName} Shayari`,
+        h1: h1Text,
+        section: vCat.dayShayari,
         keywords: [
           `${activeValCat.shortName} Shayari`,
           `Best ${activeValCat.shortName} Shayari 2026`,
@@ -1391,40 +1447,23 @@ export function getSeoMetadataForState(params: {
           ...(hasCustomLang ? [{ name: langMeta!.englishName, path: langBasePath }] : []),
           ...(activePage >= 2 ? [{ name: `Page ${activePage}`, path: canonicalPath }] : [])
         ],
-        faqs: hasCustomLang
-          ? [
-              {
-                question: `When is ${activeValCat.shortName} celebrated and can I read wishes in ${langMeta!.englishName}?`,
-                answer: `${activeValCat.shortName} is celebrated on ${activeValCat.dateLabel}. All 40 original ${activeValCat.shortName} wishes are pre-translated in ${langMeta!.englishName} (${langMeta!.nativeLabel}) and 36 languages on ZQ Feelings.`
-              }
-            ]
-          : [
-              {
-                question: `${activeValCat.shortName} कब मनाया जाता है?`,
-                answer: `${activeValCat.shortName} हर साल ${activeValCat.dateLabel} को मनाया जाता है। ZQ Feelings पर आपको ${activeValCat.shortName} की 40 मौलिक शायरियाँ 36 भाषाओं और स्टाइलिश फ़ॉन्ट्स में मिलती हैं।`
-              },
-              {
-                question: `क्या मैं ${activeValCat.shortName} Shayari को 36 भाषाओं में पढ़ और शेयर कर सकता हूँ?`,
-                answer: `जी हाँ, सभी 40 ${activeValCat.shortName} शायरियाँ 16 भारतीय और 20 वैश्विक भाषाओं (कुल 36 प्री-ट्रांसलेटेड भाषाओं) में क्लीन URL, कॉपी, फोटो कार्ड डाउनलोड, WhatsApp और Facebook शेयर के साथ उपलब्ध हैं।`
-              }
-            ]
+        faqs: [
+          { question: vCat.faq1Q, answer: vCat.faq1A },
+          { question: vCat.faq2Q, answer: vCat.faq2A }
+        ]
       };
     }
 
     const baseHubPath = '/valentine-week';
     const canonicalHubPath = hasCustomLang ? `${baseHubPath}/${langMeta!.slug}` : baseHubPath;
-    const valHubTopic = hasCustomLang
-      ? `Valentine Week Shayari in ${langMeta!.englishName}`
-      : 'Valentine Week Shayari';
+
     return {
-      title: formatTopicSeoTitle(valHubTopic, hasCustomLang ? langMeta : undefined),
-      description: formatTopicSeoDescription(valHubTopic, hasCustomLang ? langMeta : undefined),
+      title: v36.hub.seoTitle,
+      description: v36.hub.seoDescription,
       canonicalPath: canonicalHubPath,
       valentineBasePath: baseHubPath,
       langCode: langMeta?.hreflang || 'hi',
-      h1: hasCustomLang
-        ? `Valentine Week Special in ${langMeta!.englishName} - 15 Days - 600 Shayari`
-        : 'Valentine Week Special - 7 Feb to 21 Feb - 15 Days - 600 Shayari',
+      h1: v36.hub.h1,
       section: 'Valentine Week Special Shayari',
       keywords: [
         'Valentine Week Special',
@@ -1438,18 +1477,7 @@ export function getSeoMetadataForState(params: {
         { name: 'Valentine Week Special', path: baseHubPath },
         ...(hasCustomLang ? [{ name: langMeta!.englishName, path: canonicalHubPath }] : [])
       ],
-      faqs: [
-        {
-          question: 'Valentine Week में 7 Feb से 21 Feb तक कौन-कौन से 15 दिन आते हैं?',
-          answer:
-            '7 Feb Rose Day, 8 Feb Propose Day, 9 Feb Chocolate Day, 10 Feb Teddy Day, 11 Feb Promise Day, 12 Feb Hug Day, 13 Feb Kiss Day, 14 Feb Valentine Day और 15 से 21 Feb तक Slap, Kick, Perfume, Flirting, Confession, Missing व Breakup Day।'
-        },
-        {
-          question: 'ZQ Feelings पर Valentine Week की कुल कितनी मौलिक शायरियाँ हैं?',
-          answer:
-            'यहाँ 15 दिनों के लिए 40-40 यानी कुल 600 सौ-प्रतिशत ओरिजिनल शायरियाँ 35 भाषाओं, 20 स्टाइलिश फ़ॉन्ट्स, फोटो कार्ड डाउनलोड और WhatsApp/Facebook शेयर के साथ उपलब्ध हैं।'
-        }
-      ]
+      faqs: [...v36.hub.faqs]
     };
   }
 

@@ -115,6 +115,7 @@ export const Static35TopLanguageSelector: React.FC<Static35TopLanguageSelectorPr
 
 interface Static35BottomLanguageBarProps {
   sectionLabel: string;
+  preTranslatedSectionLabel?: string;
   activeLang: ValentineLangCode;
   isLoadingLang?: boolean;
   buildHref: (lang: ValentineLangCode) => string;
@@ -123,6 +124,7 @@ interface Static35BottomLanguageBarProps {
 
 export const Static35BottomLanguageBar: React.FC<Static35BottomLanguageBarProps> = ({
   sectionLabel,
+  preTranslatedSectionLabel,
   activeLang,
   isLoadingLang = false,
   buildHref,
@@ -149,7 +151,11 @@ export const Static35BottomLanguageBar: React.FC<Static35BottomLanguageBarProps>
           </span>
           <span>
             {ui.readIn35LangsLabel}{' '}
-            <TranslatedText text={sectionLabel} />
+            {preTranslatedSectionLabel ? (
+              preTranslatedSectionLabel
+            ) : (
+              <TranslatedText text={sectionLabel} />
+            )}
           </span>
         </p>
         {isLoadingLang && (

@@ -31,8 +31,10 @@ import { VALENTINE_BASE_SHAYARIS } from '../data/valentineWeekBase';
 import {
   ensureValentineLanguageLoaded,
   getValentineShayariLines,
+  getValentineShayariTitle,
   isValentineLanguageReady
 } from '../data/valentineWeekLoader';
+import { getValentine36Copy } from '../data/valentineWeek36Seo';
 import {
   FONT_OPTIONS,
   getFontsForLanguage,
@@ -114,9 +116,19 @@ function dateToHindi(dateLabel: string): string {
   return dateLabel.replace(/\bFeb\b/g, 'फ़रवरी');
 }
 
-function useValentineUiText(hindi: string, english: string, hinglish?: string): string {
+function useValentineUiText(
+  hindi: string,
+  english: string,
+  hinglish?: string,
+  staticResolved?: string
+): string {
   const { globalLanguage } = useGlobalLanguage();
-  const translated = useTranslatedText(hindi, english);
+  const shouldTranslate =
+    !staticResolved && globalLanguage !== 'default' && globalLanguage !== 'hinglish';
+  const translated = useTranslatedText(shouldTranslate ? hindi : '', shouldTranslate ? english : '');
+  if (staticResolved) {
+    return staticResolved;
+  }
   if (hinglish && (globalLanguage === 'default' || globalLanguage === 'hinglish')) {
     return hinglish;
   }
@@ -146,6 +158,9 @@ const ValentineShayariCardItem: React.FC<ValentineShayariCardItemProps> = ({
   const effectiveApiCode = useDynamicGlobalLang
     ? activeLanguageOption?.apiCode || langCode
     : langCode;
+
+  const v36 = !useDynamicGlobalLang ? getValentine36Copy(effectiveApiCode) : null;
+  const v36Cat = v36 ? v36.categories[category.id] : null;
 
   const availableFonts = useMemo(() => {
     const target = effectiveApiCode === 'hi-Latn' ? 'hinglish' : effectiveApiCode;
@@ -218,33 +233,33 @@ const ValentineShayariCardItem: React.FC<ValentineShayariCardItemProps> = ({
     [rawLines, selectedFont]
   );
 
-  const dynamicTitleTranslated = useTranslatedText(item.titleHindi, item.title);
-  const cardTitle =
-    effectiveApiCode === 'hi' || (!useDynamicGlobalLang && (langCode === 'bho' || langCode === 'bgc'))
-      ? item.titleHindi
-      : effectiveApiCode === 'hi-Latn' || globalLanguage === 'hinglish' || globalLanguage === 'default'
-        ? convertHindiTitleToHinglish(item.titleHindi)
-        : effectiveApiCode === 'en-US' || effectiveApiCode === 'en-GB'
-          ? item.title
-          : dynamicTitleTranslated;
+  const dynamicTitleTranslated = useTranslatedText(
+    useDynamicGlobalLang ? item.titleHindi : '',
+    useDynamicGlobalLang ? item.title : ''
+  );
+  const cardTitle = !useDynamicGlobalLang
+    ? getValentineShayariTitle(item, effectiveApiCode as ValentineLangCode)
+    : dynamicTitleTranslated || item.titleHindi;
 
   const catHindiShort = category.hindiName.replace(/\s*शायरी$/i, '').trim();
   const translatedShortCategory = useValentineUiText(
     catHindiShort,
     category.shortName,
-    category.shortName
+    category.shortName,
+    v36Cat?.shortName
   );
   const translatedDateLabel = useValentineUiText(
     dateToHindi(category.dateLabel),
     category.dateLabel,
-    category.dateLabel
+    category.dateLabel,
+    v36Cat?.dateLabel
   );
   const labelStylishFonts = ui.stylishFontsLabel;
   const labelSwipe = ui.scrollStylesHint;
   const labelCopy = ui.copyBtn;
   const labelCopied = ui.copiedBtn;
   const labelShare = ui.shareBtn;
-  const labelShared = useValentineUiText('शेयर किया', 'Shared', 'Shared');
+  const labelShared = useValentineUiText('शेयर किया', 'Shared', 'Shared', v36?.ui?.sharedLabel);
 
   const dedicatedCategoryPath = buildValentineCleanPath(category.id, langCode, false);
   const sharePageUrl =
@@ -266,12 +281,16 @@ const ValentineShayariCardItem: React.FC<ValentineShayariCardItemProps> = ({
     setTimeout(() => setCopied(false), 2200);
   };
 
+  const dayShayariTitle = v36Cat?.dayShayari || `${category.shortName} Shayari`;
+  const dayDateLabel = v36Cat?.dateLabel || category.dateLabel;
+  const shareSpecialBrand = v36?.ui?.shareSpecialTag || 'ZQ Feelings - Valentine Week Special';
+
   const handleNativeShare = async () => {
     if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
       try {
         await navigator.share({
-          title: `40+ Best ${category.shortName} Shayari 2026 | ZQ Feelings`,
-          text: `${displayLines.join('\n')}\n\n❤️ ZQ Feelings`,
+          title: v36Cat?.seoTitle || `40+ Best ${category.shortName} Shayari 2026 | ZQ Feelings`,
+          text: `${displayLines.join('\n')}\n\n❤️ ${shareSpecialBrand}`,
           url: sharePageUrl
         });
         return;
@@ -287,17 +306,17 @@ const ValentineShayariCardItem: React.FC<ValentineShayariCardItemProps> = ({
   };
 
   const whatsappShareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(
-    `${category.icon} *${category.shortName} Shayari (${category.dateLabel})* ${category.icon}\n\n${displayLines
+    `${category.icon} *${dayShayariTitle} (${dayDateLabel})* ${category.icon}\n\n${displayLines
       .map((l) => `"${l}"`)
-      .join('\n')}\n\n💖 *ZQ Feelings - Valentine Week Special*\n${sharePageUrl}`
+      .join('\n')}\n\n💖 *${shareSpecialBrand}*\n${sharePageUrl}`
   )}`;
 
   const facebookShareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
     sharePageUrl
   )}&quote=${encodeURIComponent(
-    `${category.icon} ${category.shortName} Shayari (${category.dateLabel})\n\n${displayLines.join(
+    `${category.icon} ${dayShayariTitle} (${dayDateLabel})\n\n${displayLines.join(
       '\n'
-    )}\n\n💖 ZQ Feelings - Valentine Week Special`
+    )}\n\n💖 ${shareSpecialBrand}`
   )}`;
 
   const handleLike = () => {
@@ -858,14 +877,17 @@ const DedicatedBottomDayCard: React.FC<DedicatedBottomDayCardProps> = ({
   onSelectCategory
 }) => {
   const { ui } = useGlobalLanguage();
+  const v36 = getValentine36Copy(activeLang);
+  const vCat36 = v36?.categories[vCat.id];
   const catHindiShort = vCat.hindiName.replace(/\s*शायरी$/i, '').trim();
-  const translatedName = useValentineUiText(catHindiShort, vCat.shortName, vCat.shortName);
+  const translatedName = useValentineUiText(catHindiShort, vCat.shortName, vCat.shortName, vCat36?.shortName);
   const translatedDate = useValentineUiText(
     dateToHindi(vCat.dateLabel),
     vCat.dateLabel,
-    vCat.dateLabel
+    vCat.dateLabel,
+    vCat36?.dateLabel
   );
-  const translatedCountLabel = `${vCat.count} ${ui.shayariNoun}`;
+  const translatedCountLabel = v36?.ui?.count40 || `${vCat.count} ${ui.shayariNoun}`;
 
   return (
     <a
@@ -912,6 +934,8 @@ const ValentineHubCategoryCard: React.FC<ValentineHubCategoryCardProps> = ({
   onSelectCategory
 }) => {
   const { globalLanguage, ui } = useGlobalLanguage();
+  const v36 = getValentine36Copy(activeLang);
+  const vCat36 = v36?.categories[cat.id];
   const showHinglishSecondary = globalLanguage === 'default' || globalLanguage === 'hinglish';
   const isValentinePart = cat.partLabel === 'Valentine Week';
   const borderAccent = isValentinePart
@@ -925,23 +949,26 @@ const ValentineHubCategoryCard: React.FC<ValentineHubCategoryCardProps> = ({
     : 'bg-pink-50 text-pink-800 border-pink-200';
 
   const catHindiShort = cat.hindiName.replace(/\s*शायरी$/i, '').trim();
-  const translatedShortName = useValentineUiText(catHindiShort, cat.shortName, cat.shortName);
-  const translatedDate = useValentineUiText(dateToHindi(cat.dateLabel), cat.dateLabel, cat.dateLabel);
+  const translatedShortName = useValentineUiText(catHindiShort, cat.shortName, cat.shortName, vCat36?.shortName);
+  const translatedDate = useValentineUiText(dateToHindi(cat.dateLabel), cat.dateLabel, cat.dateLabel, vCat36?.dateLabel);
   const translatedSecondaryTitle = useValentineUiText(
     cat.hindiName,
     `${cat.shortName} Shayari`,
-    convertHindiTitleToHinglish(cat.hindiName)
+    convertHindiTitleToHinglish(cat.hindiName),
+    vCat36?.dayShayari
   );
   const translatedSubtitle = useValentineUiText(
     cat.subtitle,
     VALENTINE_ENGLISH_SUBTITLES[cat.id],
-    convertHindiLineToHinglish(cat.subtitle)
+    convertHindiLineToHinglish(cat.subtitle),
+    vCat36?.subtitle
   );
-  const translatedCountBadge = `${cat.count} ${ui.shayariNoun}`;
+  const translatedCountBadge = v36?.ui?.count40 || `${cat.count} ${ui.shayariNoun}`;
   const translatedOpenCta = useValentineUiText(
     '40 शायरी खोलें',
     'Open 40 Shayari',
-    'Open 40 Shayari'
+    'Open 40 Shayari',
+    v36?.hub?.open40Cta
   );
 
   return (
@@ -1017,30 +1044,35 @@ const ValentineAccordionSection: React.FC<ValentineAccordionSectionProps> = ({
   onToggleFavorite,
   onOpenCardModal
 }) => {
+  const v36 = !useDynamicGlobalLang ? getValentine36Copy(activeLang) : null;
+  const vCat36 = v36?.categories[cat.id];
   const translatedDayBadge = useValentineUiText(
     `दिन ${cat.order} • ${dateToHindi(cat.dateLabel)}`,
     `Day ${cat.order} • ${cat.dateLabel}`,
-    `Day ${cat.order} • ${cat.dateLabel}`
+    `Day ${cat.order} • ${cat.dateLabel}`,
+    v36 ? `${v36.ui.dayWord} ${cat.order} • ${vCat36?.dateLabel || cat.dateLabel}` : undefined
   );
-  const translatedCountBadge = useValentineUiText('40 शायरी', '40 Shayari', '40 Shayari');
+  const translatedCountBadge = useValentineUiText('40 शायरी', '40 Shayari', '40 Shayari', v36?.ui?.count40);
   const translatedHeading = useValentineUiText(
     `${cat.hindiName} (${dateToHindi(cat.dateLabel)})`,
     cat.heading,
-    `${cat.shortName} Shayari (${cat.dateLabel})`
+    `${cat.shortName} Shayari (${cat.dateLabel})`,
+    vCat36 ? `${vCat36.dayShayari} (${vCat36.dateLabel})` : undefined
   );
   const translatedSubtitle = useValentineUiText(
     cat.subtitle,
     VALENTINE_ENGLISH_SUBTITLES[cat.id],
-    convertHindiLineToHinglish(cat.subtitle)
+    convertHindiLineToHinglish(cat.subtitle),
+    vCat36?.subtitle
   );
-  const labelDedicatedPage = useValentineUiText('अलग पेज खोलें', 'Dedicated Page', 'Dedicated Page');
-  const labelClose = useValentineUiText('बंद करें', 'Close', 'Close');
-  const labelPreviewHere = useValentineUiText('यहीं पढ़ें', 'Preview Here', 'Preview Here');
-  const labelShowing = useValentineUiText('दिखाया जा रहा है', 'Showing', 'Showing');
-  const labelOf = useValentineUiText('में से', 'of', 'of');
-  const labelShayariIn = useValentineUiText('शायरी भाषा:', 'Shayari in', 'Shayari in');
-  const labelPage1 = useValentineUiText('पेज 1 (1–20)', 'Page 1 (1–20)', 'Page 1 (1–20)');
-  const labelPage2 = useValentineUiText('पेज 2 (21–40)', 'Page 2 (21–40)', 'Page 2 (21–40)');
+  const labelDedicatedPage = useValentineUiText('अलग पेज खोलें', 'Dedicated Page', 'Dedicated Page', v36?.ui?.dedicatedPage);
+  const labelClose = useValentineUiText('बंद करें', 'Close', 'Close', v36?.ui?.closeBtn);
+  const labelPreviewHere = useValentineUiText('यहीं पढ़ें', 'Preview Here', 'Preview Here', v36?.ui?.previewHere);
+  const labelShowing = useValentineUiText('दिखाया जा रहा है', 'Showing', 'Showing', v36?.ui?.showing);
+  const labelOf = useValentineUiText('में से', 'of', 'of', v36?.ui?.of);
+  const labelShayariIn = useValentineUiText('शायरी भाषा:', 'Shayari in', 'Shayari in', v36?.ui?.shayariIn);
+  const labelPage1 = useValentineUiText('पेज 1 (1–20)', 'Page 1 (1–20)', 'Page 1 (1–20)', v36?.ui?.page1Label);
+  const labelPage2 = useValentineUiText('पेज 2 (21–40)', 'Page 2 (21–40)', 'Page 2 (21–40)', v36?.ui?.page2Label);
 
   return (
     <section
@@ -1401,6 +1433,10 @@ export const ValentineWeekPage: React.FC<ValentineWeekPageProps> = ({
     (VALENTINE_LANGUAGE_MAP.get(defaultLang) || VALENTINE_LANGUAGES[0]).nativeLabel;
 
   // Mode 1 (Dedicated Day Page) strings
+  const activeDedLang = (activeCatMeta ? categoryLangOverrides[activeCatMeta.id] : undefined) || defaultLang;
+  const v36Ded = !useDynamicGlobalLang ? getValentine36Copy(activeDedLang) : null;
+  const vCat36Ded = activeCatMeta && v36Ded ? v36Ded.categories[activeCatMeta.id] : null;
+
   const activeHindiShort = activeCatMeta
     ? activeCatMeta.hindiName.replace(/\s*शायरी$/i, '').trim()
     : 'वैलेंटाइन डे';
@@ -1418,140 +1454,167 @@ export const ValentineWeekPage: React.FC<ValentineWeekPageProps> = ({
   const dedBreadcrumbAll15 = useValentineUiText(
     '🌹 वैलेंटाइन वीक स्पेशल (सभी 15 दिन)',
     '🌹 Valentine Week Special (All 15 Days)',
-    '🌹 Valentine Week Special (All 15 Days)'
+    '🌹 Valentine Week Special (All 15 Days)',
+    v36Ded?.ui?.breadcrumbAll15
   );
   const dedDateUniqueCount = useValentineUiText(
     `${dateToHindi(activeDateLabel)} • 40 अनमोल शायरी`,
     `${activeDateLabel} • 40 Unique Shayari`,
-    `${activeDateLabel} • 40 Unique Shayari`
+    `${activeDateLabel} • 40 Unique Shayari`,
+    vCat36Ded && v36Ded ? `${vCat36Ded.dateLabel} • ${v36Ded.ui.unique40Suffix}` : undefined
   );
   const dedHeroBadge = useValentineUiText(
     `दिन ${activeOrder} (15 में से) • ${dateToHindi(activeDateLabel)} • 40 मौलिक शायरी`,
     `Day ${activeOrder} of 15 • ${activeDateLabel} • 40 Original Shayari`,
-    `Day ${activeOrder} of 15 • ${activeDateLabel} • 40 Original Shayari`
+    `Day ${activeOrder} of 15 • ${activeDateLabel} • 40 Original Shayari`,
+    vCat36Ded && v36Ded ? `${v36Ded.ui.dayWord} ${activeOrder} ${v36Ded.ui.of15Word} • ${vCat36Ded.dateLabel} • ${v36Ded.ui.original40Word}` : undefined
   );
   const dedHeroH1 = useValentineUiText(
     activeHindiName,
     `${activeShortName} Shayari`,
-    `${activeShortName} Shayari`
+    `${activeShortName} Shayari`,
+    vCat36Ded?.h1
   );
   const dedHeroDesc = useValentineUiText(
     `${activeHindiName} (${dateToHindi(activeDateLabel)}) — ${activeHindiSubtitle}`,
     `${activeShortName} Shayari (${activeDateLabel}) — ${activeEngSubtitle}`,
-    `${convertHindiTitleToHinglish(activeHindiName)} (${activeDateLabel}) — ${convertHindiLineToHinglish(activeHindiSubtitle)}`
+    `${convertHindiTitleToHinglish(activeHindiName)} (${activeDateLabel}) — ${convertHindiLineToHinglish(activeHindiSubtitle)}`,
+    vCat36Ded?.heroDesc
   );
   const dedTranslatedShort = useValentineUiText(
     activeHindiShort,
     activeShortName,
-    activeShortName
+    activeShortName,
+    vCat36Ded?.shortName
   );
   const dedSectionH2 = useValentineUiText(
     `40+ बेस्ट ${activeHindiName} 2026`,
     `40+ Best ${activeShortName} Shayari 2026`,
-    `40+ Best ${activeShortName} Shayari 2026`
+    `40+ Best ${activeShortName} Shayari 2026`,
+    vCat36Ded?.sectionH2
   );
-  const dedPage1Label = useValentineUiText('पेज 1 (1–20)', 'Page 1 (1–20)', 'Page 1 (1–20)');
-  const dedPage2Label = useValentineUiText('पेज 2 (21–40)', 'Page 2 (21–40)', 'Page 2 (21–40)');
-  const dedShowingPrefix = useValentineUiText('दिखा रहे हैं', 'Showing', 'Showing');
-  const dedShowingSuffix = useValentineUiText('में से 40 अनमोल शायरी', 'of 40 Unique Shayari', 'of 40 Unique Shayari');
-  const dedPrevPageBtn = useValentineUiText('← पेज 1 (1–20)', '← Page 1 (1–20)', '← Page 1 (1–20)');
-  const dedNextPageBtn = useValentineUiText('अगली 20 (21–40) →', 'Next 20 (21–40) →', 'Next 20 (21–40) →');
+  const dedPage1Label = useValentineUiText('पेज 1 (1–20)', 'Page 1 (1–20)', 'Page 1 (1–20)', v36Ded?.ui?.page1Label);
+  const dedPage2Label = useValentineUiText('पेज 2 (21–40)', 'Page 2 (21–40)', 'Page 2 (21–40)', v36Ded?.ui?.page2Label);
+  const dedShowingPrefix = useValentineUiText('दिखा रहे हैं', 'Showing', 'Showing', v36Ded?.ui?.showing);
+  const dedShowingSuffix = useValentineUiText('में से 40 अनमोल शायरी', 'of 40 Unique Shayari', 'of 40 Unique Shayari', v36Ded?.ui?.of40Suffix);
+  const dedPrevPageBtn = useValentineUiText('← पेज 1 (1–20)', '← Page 1 (1–20)', '← Page 1 (1–20)', v36Ded?.ui?.prevPageBtn);
+  const dedNextPageBtn = useValentineUiText('अगली 20 (21–40) →', 'Next 20 (21–40) →', 'Next 20 (21–40) →', v36Ded?.ui?.nextPageBtn);
   const dedExploreTitle = useValentineUiText(
     '❤️ वैलेंटाइन वीक स्पेशल - सभी 15 दिन (7 फरवरी से 21 फरवरी)',
     '❤️ Valentine Week Special - All 15 Days (7 Feb to 21 Feb)',
-    '❤️ Valentine Week Special - All 15 Days (7 Feb to 21 Feb)'
+    '❤️ Valentine Week Special - All 15 Days (7 Feb to 21 Feb)',
+    v36Ded?.ui?.exploreTitle
   );
   const dedAllHubLink = useValentineUiText(
     'सभी 600 शायरी हब',
     'All 600 Shayari Hub',
-    'All 600 Shayari Hub'
+    'All 600 Shayari Hub',
+    v36Ded?.ui?.allHubLink
   );
   const dedFaqHeading = useValentineUiText(
     `❓ ${activeHindiName} — अक्सर पूछे जाने वाले प्रश्न (FAQ)`,
     `❓ ${activeShortName} Shayari — Frequently Asked Questions (FAQ)`,
-    `❓ ${activeShortName} Shayari — Frequently Asked Questions (FAQ)`
+    `❓ ${activeShortName} Shayari — Frequently Asked Questions (FAQ)`,
+    vCat36Ded && v36Ded ? `❓ ${vCat36Ded.dayShayari} — ${v36Ded.ui.faqHeadingWord}` : undefined
   );
   const dedFaqQ1 = useValentineUiText(
     `1. ${activeHindiShort} कब मनाया जाता है?`,
     `1. When is ${activeShortName} celebrated?`,
-    `1. ${activeShortName} kab manaya jata hai?`
+    `1. ${activeShortName} kab manaya jata hai?`,
+    vCat36Ded?.faq1Q
   );
   const dedFaqA1 = useValentineUiText(
     `${activeHindiShort} हर साल ${dateToHindi(activeDateLabel)} को मनाया जाता है। यहाँ आपको ${activeHindiShort} की 40 मौलिक शायरियाँ कई भाषाओं और स्टाइलिश फ़ॉन्ट्स में मिलती हैं।`,
     `${activeShortName} is celebrated every year on ${activeDateLabel}. Here you get 40 original ${activeShortName} shayaris in multiple languages and 20 stylish fonts.`,
-    `${activeShortName} har saal ${activeDateLabel} ko manaya jata hai. Yahan aapko ${activeShortName} ki 40 original shayariyan 35 languages aur 20 stylish fonts me milti hain.`
+    `${activeShortName} har saal ${activeDateLabel} ko manaya jata hai. Yahan aapko ${activeShortName} ki 40 original shayariyan 35 languages aur 20 stylish fonts me milti hain.`,
+    vCat36Ded?.faq1A
   );
   const dedFaqQ2 = useValentineUiText(
     `2. क्या मैं ${activeHindiName} को हिंदी, तमिल, अंग्रेज़ी और अन्य भाषाओं में पढ़ सकता हूँ?`,
     `2. Can I read ${activeShortName} Shayari in Hindi, Tamil, English and other languages?`,
-    `2. Kya main ${activeShortName} Shayari ko Hindi, Tamil, English aur baaki languages me padh sakta hu?`
+    `2. Kya main ${activeShortName} Shayari ko Hindi, Tamil, English aur baaki languages me padh sakta hu?`,
+    vCat36Ded?.faq2Q
   );
   const dedFaqA2 = useValentineUiText(
     `जी हाँ, ZQ Feelings पर सभी 40 ${activeHindiShort} शायरियाँ 15 भारतीय और 20 वैश्विक भाषाओं (कुल 35 प्री-ट्रांसलेटेड भाषाओं) में क्लीन URL के साथ उपलब्ध हैं।`,
     `Yes, on ZQ Feelings all 40 ${activeShortName} shayaris are available across 15 Indian and 20 global pre-translated languages with clean URLs.`,
-    `Ji haan, ZQ Feelings par sabhi 40 ${activeShortName} shayariyan 15 Indian aur 20 Global languages (total 35 pre-translated languages) me clean URL ke saath available hain.`
+    `Ji haan, ZQ Feelings par sabhi 40 ${activeShortName} shayariyan 15 Indian aur 20 Global languages (total 35 pre-translated languages) me clean URL ke saath available hain.`,
+    vCat36Ded?.faq2A
   );
 
   // Mode 2 (Hub Page) strings
+  const v36Hub = !useDynamicGlobalLang ? getValentine36Copy(defaultLang) : null;
   const hubHeroBadge = useValentineUiText(
     '7 फरवरी – 21 फरवरी • 15 खास दिन • 600 दिल से लिखी शायरियाँ',
     '7 Feb – 21 Feb • 15 Special Days • 600 Heartfelt Shayari',
-    '7 Feb – 21 Feb • 15 Special Days • 600 Heartfelt Shayari'
+    '7 Feb – 21 Feb • 15 Special Days • 600 Heartfelt Shayari',
+    v36Hub?.hub?.heroBadge
   );
   const hubHeroH1 = useValentineUiText(
     'वैलेंटाइन वीक स्पेशल - 7 फरवरी से 21 फरवरी - 15 दिन - 600 शायरी',
     'Valentine Week Special - 7 Feb to 21 Feb - 15 Days - 600 Shayari',
-    'Valentine Week Special - 7 Feb to 21 Feb - 15 Days - 600 Shayari'
+    'Valentine Week Special - 7 Feb to 21 Feb - 15 Days - 600 Shayari',
+    v36Hub?.hub?.h1
   );
   const hubHeroDesc = useValentineUiText(
     'Rose Day की पहली सुर्ख पंखुड़ी से लेकर Valentine Day के सच्चे हमसफ़र और 21 Feb के आत्मसम्मान तक — दिल से लिखी 600 अनमोल शायरियाँ, 35 भाषाएँ, 20 स्टाइलिश फ़ॉन्ट्स, एक क्लिक कॉपी और शेयर के साथ।',
     'From the first crimson petal of Rose Day to the lifelong companion of Valentine Day and self-respect on 21 Feb — 600 original shayaris across 35 languages, 20 stylish fonts, one-click Copy and Share.',
-    'Rose Day ki pehli surkh pankhudi se lekar Valentine Day ke sacche humsafar aur 21 Feb ke aatmasammaan tak — dil se likhi 600 anmol shayariyan, 35 languages, 20 stylish fonts, 1-click Copy aur Share ke saath.'
+    'Rose Day ki pehli surkh pankhudi se lekar Valentine Day ke sacche humsafar aur 21 Feb ke aatmasammaan tak — dil se likhi 600 anmol shayariyan, 35 languages, 20 stylish fonts, 1-click Copy aur Share ke saath.',
+    v36Hub?.hub?.heroDesc
   );
   const hubBtnCollapseAll = useValentineUiText(
     'सभी 15 दिन बंद करें',
     'Collapse All 15 Days',
-    'Collapse All 15 Days'
+    'Collapse All 15 Days',
+    v36Hub?.hub?.collapseAll
   );
   const hubBtnExpandAll = useValentineUiText(
     'सभी 15 दिन खोलें',
     'Expand All 15 Days',
-    'Expand All 15 Days'
+    'Expand All 15 Days',
+    v36Hub?.hub?.expandAll
   );
   const hubCardsTitle = useValentineUiText(
     'वैलेंटाइन वीक के 15 खास पेज (7 फरवरी – 21 फरवरी)',
     '15 Dedicated Valentine Week Pages (7 Feb – 21 Feb)',
-    '15 Dedicated Valentine Week Pages (7 Feb – 21 Feb)'
+    '15 Dedicated Valentine Week Pages (7 Feb – 21 Feb)',
+    v36Hub?.hub?.cardsTitle
   );
   const hubCardsCount = useValentineUiText(
     '15 दिन × 40 = 600 शायरी',
     '15 Days × 40 = 600 Shayari',
-    '15 Days × 40 = 600 Shayari'
+    '15 Days × 40 = 600 Shayari',
+    v36Hub?.hub?.cardsCount
   );
   const hubFaqTitle = useValentineUiText(
     '❓ वैलेंटाइन वीक शायरी (7 फरवरी – 21 फरवरी) — अक्सर पूछे जाने वाले प्रश्न',
     '❓ Valentine Week Shayari (7 Feb – 21 Feb) — FAQs',
-    '❓ Valentine Week Shayari (7 Feb – 21 Feb) — FAQs'
+    '❓ Valentine Week Shayari (7 Feb – 21 Feb) — FAQs',
+    v36Hub?.hub?.faqTitle
   );
   const hubFaqQ1 = useValentineUiText(
     '1. Valentine Week में 7 Feb से 21 Feb तक कौन-कौन से 15 दिन आते हैं?',
     '1. Which 15 days are included in Valentine Week from 7 Feb to 21 Feb?',
-    '1. Valentine Week me 7 Feb se 21 Feb tak kaun-kaun se 15 days aate hain?'
+    '1. Valentine Week me 7 Feb se 21 Feb tak kaun-kaun se 15 days aate hain?',
+    v36Hub?.hub?.faqs[0]?.question
   );
   const hubFaqA1 = useValentineUiText(
     '7 Feb Rose Day, 8 Feb Propose Day, 9 Feb Chocolate Day, 10 Feb Teddy Day, 11 Feb Promise Day, 12 Feb Hug Day, 13 Feb Kiss Day, 14 Feb Valentine Day और 15 से 21 Feb तक Slap, Kick, Perfume, Flirting, Confession, Missing व Breakup Day।',
     '7 Feb Rose Day, 8 Feb Propose Day, 9 Feb Chocolate Day, 10 Feb Teddy Day, 11 Feb Promise Day, 12 Feb Hug Day, 13 Feb Kiss Day, 14 Feb Valentine Day, and from 15 to 21 Feb Slap, Kick, Perfume, Flirting, Confession, Missing, and Breakup Day.',
-    '7 Feb Rose Day, 8 Feb Propose Day, 9 Feb Chocolate Day, 10 Feb Teddy Day, 11 Feb Promise Day, 12 Feb Hug Day, 13 Feb Kiss Day, 14 Feb Valentine Day aur 15 se 21 Feb tak Slap, Kick, Perfume, Flirting, Confession, Missing aur Breakup Day.'
+    '7 Feb Rose Day, 8 Feb Propose Day, 9 Feb Chocolate Day, 10 Feb Teddy Day, 11 Feb Promise Day, 12 Feb Hug Day, 13 Feb Kiss Day, 14 Feb Valentine Day aur 15 se 21 Feb tak Slap, Kick, Perfume, Flirting, Confession, Missing aur Breakup Day.',
+    v36Hub?.hub?.faqs[0]?.answer
   );
   const hubFaqQ2 = useValentineUiText(
     '2. ZQ Feelings पर Valentine Week की कुल कितनी मौलिक शायरियाँ हैं?',
     '2. How many total original Valentine Week shayaris are on ZQ Feelings?',
-    '2. ZQ Feelings par Valentine Week ki total kitni original shayariyan hain?'
+    '2. ZQ Feelings par Valentine Week ki total kitni original shayariyan hain?',
+    v36Hub?.hub?.faqs[1]?.question
   );
   const hubFaqA2 = useValentineUiText(
     'यहाँ 15 दिनों के लिए 40-40 यानी कुल 600 सौ-प्रतिशत ओरिजिनल शायरियाँ 35 भाषाओं, 20 स्टाइलिश फ़ॉन्ट्स, फोटो कार्ड डाउनलोड और WhatsApp/Facebook शेयर के साथ उपलब्ध हैं।',
     'Here you get 40 original shayaris for each of the 15 days — 600 shayaris in total across 35 languages, 20 stylish fonts, Photo Card download, and WhatsApp/Facebook share.',
-    'Yahan 15 dinon ke liye 40-40 yaani total 600 bilkul original shayariyan 35 languages, 20 stylish fonts, Photo Card download aur WhatsApp/Facebook share ke saath available hain.'
+    'Yahan 15 dinon ke liye 40-40 yaani total 600 bilkul original shayariyan 35 languages, 20 stylish fonts, Photo Card download aur WhatsApp/Facebook share ke saath available hain.',
+    v36Hub?.hub?.faqs[1]?.answer
   );
 
   // ============================================================================
@@ -1567,7 +1630,7 @@ export const ValentineWeekPage: React.FC<ValentineWeekPageProps> = ({
 
     return (
       <div
-        dir={effectiveRtl ? 'rtl' : 'ltr'}
+        dir={useDynamicGlobalLang ? (effectiveRtl ? 'rtl' : 'ltr') : (pageLangMeta.rtl ? 'rtl' : 'ltr')}
         className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-8 bg-white"
       >
         {/* Top Breadcrumb Bar */}
@@ -1820,7 +1883,7 @@ export const ValentineWeekPage: React.FC<ValentineWeekPageProps> = ({
 
   return (
     <div
-      dir={effectiveRtl ? 'rtl' : 'ltr'}
+      dir={useDynamicGlobalLang ? (effectiveRtl ? 'rtl' : 'ltr') : (activeDefaultLangMeta.rtl ? 'rtl' : 'ltr')}
       className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-8 bg-white"
     >
       {/* HERO BANNER — RED-PINK VALENTINE THEME */}

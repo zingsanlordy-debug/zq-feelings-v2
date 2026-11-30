@@ -2,10 +2,14 @@ import {
   ValentineBaseShayari,
   ValentineLangCode
 } from './valentineWeekMeta';
+import { VALENTINE_TITLES_INLINE } from './valentineTitlesInline';
+import { convertHindiTitleToHinglish } from '../utils/globalTranslations';
 
 export type StaticLangMap = Record<string, readonly [string, string]>;
+export type StaticTitleMap = Record<string, string>;
 
 const loadedLanguageMaps = new Map<ValentineLangCode, StaticLangMap>();
+const loadedTitleMaps = new Map<ValentineLangCode, StaticTitleMap>();
 const inflightPackPromises = new Map<string, Promise<void>>();
 
 const BASE_INLINE_LANGS = new Set<ValentineLangCode>([
@@ -24,19 +28,34 @@ const GLOBAL_2_LANGS = new Set<ValentineLangCode>(['ja', 'ko', 'zh-CN', 'th', 'v
 const GLOBAL_3_LANGS = new Set<ValentineLangCode>(['ar', 'fa', 'tr', 'ru']);
 
 function registerPackData(
-  packRecord: Record<string, Record<string, readonly [string, string]>>
+  packRecord: Record<string, Record<string, readonly [string, string]>>,
+  titleRecord?: Record<string, Record<string, string>>
 ): void {
   for (const [langKey, entries] of Object.entries(packRecord)) {
     loadedLanguageMaps.set(langKey as ValentineLangCode, entries);
   }
+  if (titleRecord) {
+    for (const [langKey, titles] of Object.entries(titleRecord)) {
+      loadedTitleMaps.set(langKey as ValentineLangCode, titles);
+    }
+  }
+}
+
+function capFirstTitle(title: string): string {
+  const trimmed = title.trim();
+  if (!trimmed) return trimmed;
+  return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
 }
 
 /**
- * Loads the pre-translated static bundle for `lang` from local code-split chunks.
+ * Loads the pre-translated static bundle (lines + titles) for `lang` from local code-split chunks.
  * Makes ZERO external API or machine-translation calls at runtime.
  */
 export async function ensureValentineLanguageLoaded(lang: ValentineLangCode): Promise<void> {
-  if (BASE_INLINE_LANGS.has(lang) || loadedLanguageMaps.has(lang)) {
+  if (
+    BASE_INLINE_LANGS.has(lang) ||
+    (loadedLanguageMaps.has(lang) && loadedTitleMaps.has(lang))
+  ) {
     return;
   }
 
@@ -46,32 +65,47 @@ export async function ensureValentineLanguageLoaded(lang: ValentineLangCode): Pr
   if (INDIC_1_LANGS.has(lang)) {
     packKey = 'indic1';
     loader = async () => {
-      const mod = await import('./valentineWeekIndic1');
-      registerPackData(mod.VALENTINE_PACK_INDIC_1);
+      const [mod, titleMod] = await Promise.all([
+        import('./valentineWeekIndic1'),
+        import('./valentineTitlesIndic1')
+      ]);
+      registerPackData(mod.VALENTINE_PACK_INDIC_1, titleMod.VALENTINE_TITLES_INDIC_1);
     };
   } else if (INDIC_2_LANGS.has(lang)) {
     packKey = 'indic2';
     loader = async () => {
-      const mod = await import('./valentineWeekIndic2');
-      registerPackData(mod.VALENTINE_PACK_INDIC_2);
+      const [mod, titleMod] = await Promise.all([
+        import('./valentineWeekIndic2'),
+        import('./valentineTitlesIndic2')
+      ]);
+      registerPackData(mod.VALENTINE_PACK_INDIC_2, titleMod.VALENTINE_TITLES_INDIC_2);
     };
   } else if (GLOBAL_1_LANGS.has(lang)) {
     packKey = 'global1';
     loader = async () => {
-      const mod = await import('./valentineWeekGlobal1');
-      registerPackData(mod.VALENTINE_PACK_GLOBAL_1);
+      const [mod, titleMod] = await Promise.all([
+        import('./valentineWeekGlobal1'),
+        import('./valentineTitlesGlobal1')
+      ]);
+      registerPackData(mod.VALENTINE_PACK_GLOBAL_1, titleMod.VALENTINE_TITLES_GLOBAL_1);
     };
   } else if (GLOBAL_2_LANGS.has(lang)) {
     packKey = 'global2';
     loader = async () => {
-      const mod = await import('./valentineWeekGlobal2');
-      registerPackData(mod.VALENTINE_PACK_GLOBAL_2);
+      const [mod, titleMod] = await Promise.all([
+        import('./valentineWeekGlobal2'),
+        import('./valentineTitlesGlobal2')
+      ]);
+      registerPackData(mod.VALENTINE_PACK_GLOBAL_2, titleMod.VALENTINE_TITLES_GLOBAL_2);
     };
   } else if (GLOBAL_3_LANGS.has(lang)) {
     packKey = 'global3';
     loader = async () => {
-      const mod = await import('./valentineWeekGlobal3');
-      registerPackData(mod.VALENTINE_PACK_GLOBAL_3);
+      const [mod, titleMod] = await Promise.all([
+        import('./valentineWeekGlobal3'),
+        import('./valentineTitlesGlobal3')
+      ]);
+      registerPackData(mod.VALENTINE_PACK_GLOBAL_3, titleMod.VALENTINE_TITLES_GLOBAL_3);
     };
   }
 
@@ -91,7 +125,10 @@ export async function ensureValentineLanguageLoaded(lang: ValentineLangCode): Pr
 }
 
 export function isValentineLanguageReady(lang: ValentineLangCode): boolean {
-  return BASE_INLINE_LANGS.has(lang) || loadedLanguageMaps.has(lang);
+  return (
+    BASE_INLINE_LANGS.has(lang) ||
+    (loadedLanguageMaps.has(lang) && loadedTitleMaps.has(lang))
+  );
 }
 
 /**
@@ -121,6 +158,36 @@ export function getValentineShayariLines(
         return found;
       }
       return lang.startsWith('en') ? item['en-US'] : item.hi;
+    }
+  }
+}
+
+/**
+ * Synchronously resolves ONLY the selected language's pre-translated card title for a Valentine shayari.
+ */
+export function getValentineShayariTitle(
+  item: ValentineBaseShayari,
+  lang: ValentineLangCode
+): string {
+  switch (lang) {
+    case 'hi':
+      return item.titleHindi;
+    case 'hi-Latn':
+      return convertHindiTitleToHinglish(item.titleHindi);
+    case 'en-US':
+    case 'en-GB':
+      return capFirstTitle(item.title);
+    case 'bho':
+      return VALENTINE_TITLES_INLINE.bho?.[item.id] || item.titleHindi;
+    case 'bgc':
+      return VALENTINE_TITLES_INLINE.bgc?.[item.id] || item.titleHindi;
+    default: {
+      const titlePack = loadedTitleMaps.get(lang);
+      const found = titlePack?.[item.id];
+      if (found && found.trim()) {
+        return found;
+      }
+      return lang.startsWith('en') ? capFirstTitle(item.title) : item.titleHindi;
     }
   }
 }
