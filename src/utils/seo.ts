@@ -89,13 +89,13 @@ export function formatTopicSeoTitle(
   if (!cleanTopic) return HOME_SEO_TITLE;
   if (langMeta && langMeta.code !== 'hi') {
     const hasInLang = /\bin\s+[a-z]/i.test(cleanTopic);
-    const base = hasInLang ? cleanTopic : `${cleanTopic} in ${langMeta.englishName}`;
-    return `${base} - Best ${langMeta.nativeLabel} Wishes & Poetry | ZQ Feelings`;
+    const base = hasInLang ? cleanTopic : `${cleanTopic} For Girl & Boy In ${langMeta.englishName}`;
+    return `${base} 2 Line | ZQ Feelings`;
   }
   if (/\bshayari$/i.test(cleanTopic)) {
-    return `${cleanTopic} in Hindi - Best ${cleanTopic} & Wishes | ZQ Feelings`;
+    return `${cleanTopic} For Girl & Boy In Hindi 2 Line | ZQ Feelings`;
   }
-  return `${cleanTopic} Shayari in Hindi - Best ${cleanTopic} Shayari & Wishes | ZQ Feelings`;
+  return `${cleanTopic} Shayari For Girl & Boy In Hindi 2 Line | ZQ Feelings`;
 }
 
 export function formatTopicSeoDescription(
@@ -108,8 +108,8 @@ export function formatTopicSeoDescription(
   }
   const baseDesc =
     langMeta && langMeta.code !== 'hi'
-      ? `Best ${cleanTopic} (${langMeta.nativeLabel}). Heart Touching 2 Line Shayari, Wishes & Status collection in ${langMeta.englishName} on Dil Ki Awaaz.`
-      : `Best ${cleanTopic} Shayari. Heart Touching 2 Line Shayari, Wishes & Status collection on Dil Ki Awaaz.`;
+      ? `Best ${cleanTopic} for Girl & Boy in ${langMeta.englishName} (${langMeta.nativeLabel}). Heart Touching 2 Line Shayari, Wishes & Status collection on Dil Ki Awaaz.`
+      : `Best ${cleanTopic} Shayari for Girl & Boy in Hindi. Heart Touching 2 Line Shayari, Wishes & Status collection on Dil Ki Awaaz.`;
   if (baseDesc.length > 200) {
     return baseDesc.slice(0, 197) + '...';
   }
