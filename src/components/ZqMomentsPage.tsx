@@ -1173,7 +1173,7 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
               <input
                 ref={fileInputRef}
                 type="file"
-                accept={ALLOWED_MOMENT_PHOTO_ACCEPT}
+                accept="image/*"
                 multiple
                 onChange={handleSelectPhotos}
                 className="hidden"
@@ -1182,7 +1182,7 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
               <input
                 ref={cameraInputRef}
                 type="file"
-                accept={ALLOWED_MOMENT_PHOTO_ACCEPT}
+                accept="image/*"
                 capture="environment"
                 onChange={handleSelectPhotos}
                 className="hidden"
@@ -1197,12 +1197,12 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
               )}
 
               {draftPhotos.length < 9 && (
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <button
                     type="button"
                     disabled={isCheckingPhotos || isPosting}
                     onClick={() => fileInputRef.current?.click()}
-                    className="min-h-[52px] px-4 py-3 rounded-2xl border border-dashed border-[#d94f70]/60 bg-[#fff8f9] hover:bg-[#fff0f3] text-[#d94f70] text-[16px] font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
+                    className="min-h-[52px] px-4 py-3 rounded-2xl border border-dashed border-[#d94f70]/60 bg-[#fff8f9] hover:bg-[#fff0f3] text-[#d94f70] text-[16px] font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap shadow-xs"
                   >
                     {isCheckingPhotos ? (
                       <>
@@ -1219,12 +1219,7 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
                       <>
                         <ImagePlus className="w-5 h-5 shrink-0" />
                         <span>
-                          {isHinglishMode ? (
-                            'Gallery'
-                          ) : (
-                            <TranslatedText text="गैलरी" english="Gallery" />
-                          )}{' '}
-                          ({draftPhotos.length}/9)
+                          📷 Gallery Se Photo Chunein ({draftPhotos.length}/9)
                         </span>
                       </>
                     )}
@@ -1234,15 +1229,11 @@ export const ZqMomentsPage: React.FC<ZqMomentsPageProps> = () => {
                     type="button"
                     disabled={isCheckingPhotos || isPosting}
                     onClick={() => cameraInputRef.current?.click()}
-                    className="min-h-[52px] px-4 py-3 rounded-2xl border border-dashed border-[#d94f70]/60 bg-[#fff8f9] hover:bg-[#fff0f3] text-[#d94f70] text-[16px] font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
+                    className="min-h-[52px] px-4 py-3 rounded-2xl border border-dashed border-[#d94f70]/60 bg-[#fff8f9] hover:bg-[#fff0f3] text-[#d94f70] text-[16px] font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap shadow-xs"
                   >
                     <Camera className="w-5 h-5 shrink-0" />
                     <span>
-                      {isHinglishMode ? (
-                        'Camera'
-                      ) : (
-                        <TranslatedText text="कैमरा" english="Camera" />
-                      )}
+                      📸 Camera Se Photo Lo
                     </span>
                   </button>
                 </div>
