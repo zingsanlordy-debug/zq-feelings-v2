@@ -6,7 +6,7 @@ import {
   STATIC35_CODE_BY_GLOBAL_ID,
   buildFeelingsCleanPath
 } from '../data/static35/static35Meta';
-import { buildValentineCleanPath } from '../data/valentineWeekMeta';
+import { buildValentineCleanPath, ValentineLangCode } from '../data/valentineWeekMeta';
 
 export type AppRoute =
   | 'home'
@@ -31,7 +31,7 @@ export type AppRoute =
 
 interface HeaderProps {
   currentRoute: AppRoute;
-  onNavigate: (route: AppRoute) => void;
+  onNavigate: (route: AppRoute, category?: string, page?: number, staticLang?: ValentineLangCode) => void;
   searchQuery?: string;
   onSearchChange?: (q: string) => void;
   favoritesCount?: number;
@@ -330,6 +330,31 @@ export const Header: React.FC<HeaderProps> = ({
             <p className="hidden sm:block text-[18px] font-medium text-slate-900 leading-[1.8]">
               {fullHomeDescription}
             </p>
+          </div>
+
+          {/* 3. TWO QUICK ACCESS BUTTONS JUST BELOW MAIN DESCRIPTION */}
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1 max-w-5xl mx-auto">
+            <a
+              href="/christmas-shayari"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('festival', 'christmas');
+              }}
+              className="min-h-[46px] px-5 py-2.5 rounded-2xl bg-gradient-to-r from-red-600 to-emerald-600 hover:from-red-700 hover:to-emerald-700 text-white text-[15px] sm:text-[16px] font-bold inline-flex items-center gap-2 shadow-sm cursor-pointer transition-transform hover:scale-105"
+            >
+              <span>🎄 Christmas Day Shayari</span>
+            </a>
+
+            <a
+              href="/new-year-shayari"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('festival', 'new-year');
+              }}
+              className="min-h-[46px] px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-blue-600 hover:from-amber-600 hover:to-blue-700 text-white text-[15px] sm:text-[16px] font-bold inline-flex items-center gap-2 shadow-sm cursor-pointer transition-transform hover:scale-105"
+            >
+              <span>🎉 New Year Shayari 2027</span>
+            </a>
           </div>
         </div>
       )}

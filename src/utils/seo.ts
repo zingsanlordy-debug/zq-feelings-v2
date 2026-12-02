@@ -365,9 +365,8 @@ export function parseLocationToRoute(pathname: string, hash = ''): ParsedSeoRout
         }
       } else if (base.route === 'festival') {
         if (base.festivalCat === 'diwali') safePage = Math.min(safePage, 5);
-        else if (base.festivalCat === 'christmas' || base.festivalCat === 'new-year') {
-          safePage = Math.min(safePage, 10);
-        }
+        else if (base.festivalCat === 'christmas') safePage = Math.min(safePage, 10);
+        else if (base.festivalCat === 'new-year') safePage = Math.min(safePage, 11);
       }
       if (safePage >= 2) {
         return { ...base, page: safePage };

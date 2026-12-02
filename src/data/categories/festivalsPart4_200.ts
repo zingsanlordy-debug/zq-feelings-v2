@@ -4099,83 +4099,83 @@ export const FESTIVALS_REPUBLIC_DAY_175_TO_200: Shayari[] = buildFestivalShayari
 
 const NEW_YEAR_EXTRA_175: RawFestEntry[] = [
   {
-    "title": "आने वाला हर सवेरा — नववर्ष शुभ संदेश",
-    "titleEnglish": "May every coming sunrise — New Year Wish",
+    "title": "तेरे हाथ में अपना हाथ — न्यू ईयर रोमांटिक शायरी",
+    "titleEnglish": "Holding your hand — New Year Couple Wish",
     "linesHindi": [
-      "आने वाला हर सवेरा आपके आँगन में सेहत और सुकून की धूप लाए",
-      "नए साल का हर एक पन्ना आपकी मुस्कान की सबसे सुंदर कहानी सुनाए"
+      "तेरे हाथ में अपना हाथ देकर इस साल को भी खास बनाना है",
+      "नया साल तो बहाना है, ताउम्र बस तेरे संग ही मुस्कुराना है"
     ],
     "linesHinglish": [
-      "Aane waala har savera aapke aangan mein sehat aur sukoon ki dhoop laaye",
-      "Naye saal ka har ek panna aapki muskaan ki sabse sundar kahaani sunaaye"
+      "Tere haath mein apna haath dekar is saal ko bhi khaas banana hai",
+      "Naya saal toh bahaana hai, taa-umr bas tere sang hi muskurana hai"
     ],
     "linesEnglish": [
-      "May every coming sunrise bring steady health and calm sunlight to your door",
-      "May every page of the New Year tell sweet stories of smiles forevermore"
+      "Holding your hand to make this coming year as special as can be",
+      "New Year is just a sweet excuse, I want your smiles forever with me"
     ]
   },
   {
-    "title": "दुआ है कि इस — नववर्ष शुभ संदेश",
-    "titleEnglish": "I pray this fresh — New Year Wish",
+    "title": "घड़ी की सुईयां चाहे जो भी — न्यू ईयर दिल से",
+    "titleEnglish": "Clock hands shift — New Year Love Shayari",
     "linesHindi": [
-      "दुआ है कि इस नए साल आपकी मेहनत को मिले आसमान जैसी ऊँचाई",
-      "और आपके घर में सदा गूंजती रहे माँ की ममता और हँसी की शहनाई"
+      "घड़ी की सुईयां चाहे जो भी साल बदलें, मेरे दिल का हाल तो बस तू ही रहे",
+      "इस नए साल की पहली दुआ में खुदा से सिर्फ तेरा साथ माँगा है"
     ],
     "linesHinglish": [
-      "Dua hai ki is naye saal aapki mehnat ko mile aasmaan jaisi oonchaai",
-      "Aur aapke ghar mein sada goonjti rahe maa ki mamta aur hansi ki shehnaai"
+      "Ghadi ki suiyaan chahe jo bhi saal badlein, mere dil ka haal toh bas tu hi rahe",
+      "Is naye saal ki pehli dua mein khuda se sirf tera saath maanga hai"
     ],
     "linesEnglish": [
-      "I pray this fresh year lifts your earnest efforts as high as open skies",
-      "And fills your household endlessly with gentle love and joyful cries"
+      "Though clock hands shift and calendar pages turn, my heart beats only for you",
+      "My first prayer in this New Year asks God to keep us side by side anew"
     ]
   },
   {
-    "title": "नए बरस की पहली — नववर्ष शुभ संदेश",
-    "titleEnglish": "May January s very — New Year Wish",
+    "title": "तेरी बाहों में सिमटकर — नववर्ष प्रेम संदेश",
+    "titleEnglish": "In your arms — New Year Romantic Wish",
     "linesHindi": [
-      "नए बरस की पहली किरण से रोशन हो जाएं आपके सारे अधूरे ख्वाब",
-      "हर कठिन राह आसान लगे और हर सवाल का मिले मीठा सा जवाब"
+      "तेरी बाहों में सिमटकर जब नया साल आए, तो दुनिया की हर ख़ुशी फीकी लगे",
+      "तू साथ है तो हर दिन जश्न है, नया साल तो बस एक तारीख है"
     ],
     "linesHinglish": [
-      "Naye baras ki pehli kiran se roshan ho jaayein aapke saare adhoore khwaab",
-      "Har kathin raah aasaan lage aur har sawaal ka mile meetha sa jawaab"
+      "Teri baahon mein simatkar jab naya saal aaye, toh duniya ki har khushi feeki lage",
+      "Tu saath hai toh har din jashn hai, naya saal toh bas et taarik hai"
     ],
     "linesEnglish": [
-      "May January’s very first sunbeam brighten every half-spun dream you hold",
-      "May steep roads flatten softly as gentle answers gently unfold"
+      "When I welcome the New Year held safely in your arms, the world fades away",
+      "With you beside me every single day is celebration, not just New Year's Day"
     ]
   },
   {
-    "title": "फूलों सा महके आपका — नववर्ष शुभ संदेश",
-    "titleEnglish": "May your days stay — New Year Wish",
+    "title": "सिलसिला प्यार का यूँ ही — न्यू ईयर हमसफ़र शायरी",
+    "titleEnglish": "Our stream of romance — New Year Couple Poem",
     "linesHindi": [
-      "फूलों सा महके आपका जीवन, चाँद सी शीतल रहे आपकी हर शाम",
-      "दिल की गहराइयों से स्वीकार करें नए साल की ये पावन सलाम"
+      "सिलसिला प्यार का यूँ ही उम्र भर चले, हर नए साल में तू ही मेरा हमसफर मिले",
+      "तेरे बिना अधूरी है मेरी हर ख़ुशी, तू मिल जाए तो हर गम संभल मिले"
     ],
     "linesHinglish": [
-      "Phoolon sa mehke aapka jeevan, chaand si sheetal rahe aapki har shaam",
-      "Dil ki gehraaiyon se sweekaar karein naye saal ki yeh paavan salaam"
+      "Silsila pyaar ka yoon hi umr bhar chale, har naye saal mein tu hi mera humsafar mile",
+      "Tere bina adhoori hai meri har khushi, tu mil jaye toh har gham sambhal mile"
     ],
     "linesEnglish": [
-      "May your days stay fragrant like spring gardens and your evenings calm as moonlight",
-      "Receive from the bottom of my heart these warmest New Year wishes bright"
+      "May our stream of romance flow across our lives forevermore",
+      "May you remain my soulmate through every calendar year we explore"
     ]
   },
   {
-    "title": "बीते कल की कोई — नववर्ष शुभ संदेश",
-    "titleEnglish": "May yesterday s weariness — New Year Wish",
+    "title": "इस नए साल में तुझे — न्यू ईयर वादा शायरी",
+    "titleEnglish": "On this New Year threshold — New Year Promise",
     "linesHindi": [
-      "बीते कल की कोई भी थकान आपके नए कदमों को कभी न रोके",
-      "नए साल में किस्मत ख़ुद आकर आपके दरवाज़े पर खुशियाँ झोंके"
+      "इस नए साल में तुझे एक और वादा देते हैं",
+      "खुशी हो या गम, हर पल तेरे साथ मुस्कुराकर जीने का इरादा देते हैं"
     ],
     "linesHinglish": [
-      "Beete kal ki koi bhi thakaan aapke naye kadmon ko kabhi na roke",
-      "Naye saal mein kismat khud aakar aapke darwaaze par khushiyaan jhonke"
+      "Is naye saal mein tujhe ek aur vaada dete hain",
+      "Khushi ho ya gham, har pal tere sang muskuraane ka iraada dete hain"
     ],
     "linesEnglish": [
-      "May yesterday’s weariness never weigh down a single forward stride",
-      "May gentle grace knock upon your doorway bringing joyful tides inside"
+      "On this New Year threshold, I give you yet another sweet vow",
+      "In joy or in sorrow, I promise to walk beside you, then and now"
     ]
   },
   {
